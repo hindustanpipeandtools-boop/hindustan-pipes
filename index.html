@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f36931">
+  <title>Hindustan Pipes Fitting | Hardware Store</title>
+  <style>
+    :root{--ink:#191d1c;--muted:#606660;--line:#dedfd8;--orange:#ff733c;--rust:#ae3c13;--paper:#fafaf6}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.45 system-ui,-apple-system,sans-serif}
+    header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
+    .wrap{max-width:1280px;width:calc(100% - 32px);margin:auto}
+    .top{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 0;flex-wrap:wrap}
+    .logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit}
+    .mark{width:38px;height:38px;border-radius:9px;background:var(--orange);display:grid;place-items:center;color:#fff;font-weight:900;font-size:18px}
+    .search{flex:1;min-width:200px;max-width:460px;display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#f5f6f1}
+    .search input{flex:1;border:0;background:none;padding:10px 12px;font-size:15px;outline:none}
+    .actions{display:flex;gap:10px;align-items:center}
+    .btn{border:0;border-radius:8px;padding:9px 14px;font-weight:700;cursor:pointer;font-size:14px}
+    .btn-dark{background:#202522;color:#fff}
+    .btn-orange{background:var(--orange);color:#171d19}
+    .hero{margin:20px 0;background:#141d20;color:#fff;border-radius:14px;padding:34px 28px;display:flex;flex-direction:column;gap:10px}
+    .hero h1{margin:0;font-size:clamp(28px,4vw,46px);line-height:1.05}
+    .hero h1 span{color:var(--orange)}
+    .cats{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px;margin:18px 0}
+    .cat{border:1px solid var(--line);background:#fff;padding:8px 16px;border-radius:999px;font-weight:600;cursor:pointer;white-space:nowrap}
+    .cat.active{background:var(--orange);border-color:var(--orange);color:#171d19}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;margin-bottom:40px}
+    .card{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+    .card img{width:100%;height:170px;object-fit:contain;padding:12px;background:#fff}
+    .cbody{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
+    .dept{font-size:11px;font-weight:700;text-transform:uppercase;color:#66705f;letter-spacing:.06em}
+    .title{font-weight:700;font-size:16px}
+    .price-row{margin-top:auto;display:flex;align-items:center;justify-content:space-between;padding-top:10px}
+    .price{font-size:19px;font-weight:800}
+    .old{font-size:13px;color:var(--muted);text-decoration:line-through;margin-left:5px}
+    footer{border-top:1px solid var(--line);padding:20px 0;color:var(--muted);font-size:13px}
+    dialog{border:0;border-radius:14px;padding:0;width:min(440px,calc(100% - 24px));box-shadow:0 18px 50px #0003}
+    dialog::backdrop{background:#0008}
+    .dhead{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:1px solid var(--line)}
+    .dbody{padding:16px 18px}
+    .citem{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);gap:10px}
+    input.field{width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;margin-bottom:10px;font-size:14px}
+    .empty{grid-column:1/-1;text-align:center;padding:40px;background:#fff;border:1px solid var(--line);border-radius:12px;color:var(--muted)}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap top">
+      <a href="#" class="logo">
+        <span class="mark">H</span>
+        <div>
+          <div style="font-weight:900;line-height:1">HINDUSTAN</div>
+          <small style="letter-spacing:.16em;font-size:10px;color:var(--muted)">PIPES &amp; TOOLS</small>
+        </div>
+      </a>
+      <div class="search">
+        <input id="searchInput" type="search" placeholder="Search pipes, fittings, valves, tools…">
+      </div>
+      <div class="actions">
+        <a href="admin.html" class="btn" style="border:1px solid var(--line);text-decoration:none;color:inherit">Admin</a>
+        <button id="cartBtn" class="btn btn-dark">Cart (<span id="cartCount">0</span>)</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <small style="color:#ffad84;font-weight:700;letter-spacing:.12em;text-transform:uppercase">Kanpur Hardware Store</small>
+      <h1>Built for the job.<br><span>Delivered fast.</span></h1>
+      <p style="margin:0;color:#dee3df;max-width:520px">Live Firebase catalog with Cloudinary images for Hindustan Pipes &amp; Tools.</p>
+    </section>
+
+    <div class="cats" id="catBar">
+      <button class="cat active" data-cat="All">All</button>
+      <button class="cat" data-cat="Pipes">Pipes</button>
+      <button class="cat" data-cat="Fittings">Fittings</button>
+      <button class="cat" data-cat="Valves">Valves</button>
+      <button class="cat" data-cat="Tools">Tools</button>
+    </div>
+
+    <div class="grid" id="productGrid">
+      <div class="empty">Loading live products from Firebase…</div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px">
+      <b>Hindustan Pipes &amp; Tools</b>
+      <span>Support: hindustanpipeandtools@gmail.com</span>
+    </div>
+  </footer>
+
+  <dialog id="cartDialog">
+    <div class="dhead">
+      <h3 style="margin:0">Your Cart</h3>
+      <button id="closeCart" class="btn" style="background:#eee">✕</button>
+    </div>
+    <div class="dbody">
+      <div id="cartItems"></div>
+      <div style="display:flex;justify-content:space-between;font-weight:800;font-size:18px;margin:14px 0">
+        <span>Total</span><span id="cartTotal">₹0</span>
+      </div>
+      <input id="custName" class="field" placeholder="Your Name" required>
+      <input id="custPhone" class="field" placeholder="Phone Number" required>
+      <input id="custAddr" class="field" placeholder="Delivery Address (Kanpur)">
+      <button id="checkoutBtn" class="btn btn-orange" style="width:100%">Place Order</button>
+    </div>
+  </dialog>
+
+  <script type="module">
+    import { db, auth, collection, addDoc, onSnapshot, query, orderBy, serverTimestamp, signInAnonymously } from "./firebase-config.js";
+
+    signInAnonymously(auth).catch(() => {});
+
+    let allProducts = [];
+    let activeCat = "All";
+    let searchTerm = "";
+    const cart = JSON.parse(localStorage.getItem("hpf_cart") || "[]");
+
+    const grid = document.getElementById("productGrid");
+    const cartCount = document.getElementById("cartCount");
+
+    function saveCart() {
+      localStorage.setItem("hpf_cart", JSON.stringify(cart));
+      cartCount.textContent = cart.reduce((s, i) => s + i.qty, 0);
+    }
+
+    function renderProducts() {
+      const list = allProducts.filter(p => {
+        const matchCat = activeCat === "All" || (p.category || "").toLowerCase() === activeCat.toLowerCase();
+        const matchSearch = !searchTerm || (p.name || "").toLowerCase().includes(searchTerm);
+        return matchCat && matchSearch;
+      });
+      if (!list.length) {
+        grid.innerHTML = `<div class="empty">Abhi koi product nahi mila. Admin panel se naye products add karein.</div>`;
+        return;
+      }
+      grid.innerHTML = list.map(p => `
+        <article class="card">
+          <img src="${p.image || ""}" alt="${p.name}">
+          <div class="cbody">
+            <span class="dept">${p.category || "Hardware"}</span>
+            <div class="title">${p.name}</div>
+            <small style="color:var(--muted)">${p.unit || "Per piece"}</small>
+            <div class="price-row">
+              <div><span class="price">₹${p.price}</span>${p.oldPrice ? `<span class="old">₹${p.oldPrice}</span>` : ""}</div>
+              <button class="btn btn-orange" data-add="${p.id}">Add</button>
+            </div>
+          </div>
+        </article>
+      `).join("");
+
+      grid.querySelectorAll("[data-add]").forEach(btn => {
+        btn.onclick = () => {
+          const prod = allProducts.find(x => x.id === btn.dataset.add);
+          if (!prod) return;
+          const existing = cart.find(x => x.id === prod.id);
+          if (existing) existing.qty += 1;
+          else cart.push({ id: prod.id, name: prod.name, price: prod.price, qty: 1 });
+          saveCart();
+          btn.textContent = "Added ✓";
+          setTimeout(() => btn.textContent = "Add", 900);
+        };
+      });
+    }
+
+    const q = query(collection(db, "products"), orderBy("name"));
+    onSnapshot(q, snap => {
+      allProducts = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+      renderProducts();
+    }, err => {
+      grid.innerHTML = `<div class="empty">Firebase connect karne ke liye <code>firebase-config.js</code> mein apna apiKey aur appId daalein.<br><small>${err.message}</small></div>`;
+    });
+
+    document.getElementById("catBar").onclick = e => {
+      const b = e.target.closest("[data-cat]");
+      if (!b) return;
+      document.querySelectorAll(".cat").forEach(x => x.classList.remove("active"));
+      b.classList.add("active");
+      activeCat = b.dataset.cat;
+      renderProducts();
+    };
+
+    document.getElementById("searchInput").oninput = e => {
+      searchTerm = e.target.value.trim().toLowerCase();
+      renderProducts();
+    };
+
+    const dlg = document.getElementById("cartDialog");
+    function renderCart() {
+      const box = document.getElementById("cartItems");
+      if (!cart.length) {
+        box.innerHTML = `<p style="color:var(--muted)">Cart khaali hai.</p>`;
+        document.getElementById("cartTotal").textContent = "₹0";
+        return;
+      }
+      box.innerHTML = cart.map((i, idx) => `
+        <div class="citem">
+          <div><b>${i.name}</b><br><small>₹${i.price} × ${i.qty}</small></div>
+          <button class="btn" style="background:#ffe3d1" data-rm="${idx}">Remove</button>
+        </div>
+      `).join("");
+      const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+      document.getElementById("cartTotal").textContent = `₹${total}`;
+      box.querySelectorAll("[data-rm]").forEach(b => {
+        b.onclick = () => { cart.splice(Number(b.dataset.rm), 1); saveCart(); renderCart(); };
+      });
+    }
+
+    document.getElementById("cartBtn").onclick = () => { renderCart(); dlg.showModal(); };
+    document.getElementById("closeCart").onclick = () => dlg.close();
+
+    document.getElementById("checkoutBtn").onclick = async () => {
+      if (!cart.length) return alert("Cart khaali hai!");
+      const name = document.getElementById("custName").value.trim();
+      const phone = document.getElementById("custPhone").value.trim();
+      const address = document.getElementById("custAddr").value.trim();
+      if (!name || !phone) return alert("Naam aur phone number daalein.");
+
+      const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+      try {
+        await addDoc(collection(db, "orders"), {
+          userId: auth.currentUser?.uid || "guest",
+          customerName: name,
+          phone,
+          address,
+          items: cart,
+          total,
+          status: "pending",
+          createdAt: serverTimestamp()
+        });
+        alert("Order successfully place ho gaya!");
+        cart.length = 0;
+        saveCart();
+        dlg.close();
+      } catch (err) {
+        alert("Order error: " + err.message);
+      }
+    };
+
+    saveCart();
+  </script>
+</body>
+</html>
