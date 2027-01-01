@@ -33,7 +33,7 @@
   button, input, select, textarea { font: inherit; }
   button { cursor: pointer; }
 
-  /* Login Overlay */
+  /* Login Screen */
   .login-screen {
     position: fixed;
     inset: 0;
@@ -112,7 +112,7 @@
     position: absolute;
     right: 0;
     top: 48px;
-    width: 256px;
+    width: 264px;
     background: #fff;
     color: var(--ink);
     border: 1px solid var(--line);
@@ -287,6 +287,10 @@
     padding: 2px 9px; border-radius: 999px; font-size: 11px; font-weight: 800;
     background: var(--primary-soft); color: var(--primary);
   }
+  .pill-srv {
+    padding: 2px 9px; border-radius: 999px; font-size: 11px; font-weight: 800;
+    background: #fef3c7; color: #92400e;
+  }
   .img-info { font-size: 12px; color: var(--green); font-weight: 700; margin: -4px 0 10px; min-height: 18px; }
 
   dialog {
@@ -313,7 +317,6 @@
 </head>
 <body>
 
-<!-- Admin Email & Password Login Screen -->
 <div class="login-screen" id="loginScreen">
   <div class="login-card">
     <div class="login-head">
@@ -337,7 +340,7 @@
     <span class="brand-badge">H</span>
     <div>
       <div style="font-weight:800;font-size:15px;line-height:1.1">Hindustan Pipes &amp; Tools</div>
-      <small style="color:rgba(255,255,255,0.82);font-size:11px">Store Control, Live Offer, Theme &amp; Backup</small>
+      <small style="color:rgba(255,255,255,0.82);font-size:11px">Store Control, Services, Notifications &amp; Backup</small>
     </div>
   </div>
 
@@ -351,10 +354,11 @@
       <button type="button" class="dot-item" data-goto="orders">🧾 Orders</button>
       <button type="button" class="dot-item" data-goto="inquiries">💬 Enquiries</button>
       <button type="button" class="dot-item" data-goto="products">📦 Products (Add / Edit)</button>
-      <button type="button" class="dot-item" data-goto="services">🛠️ Services (Add / Edit)</button>
-      <button type="button" class="dot-item" data-goto="categories">🗂️ Categories &amp; Images</button>
+      <button type="button" class="dot-item" data-goto="services">🛠️ Services &amp; Service Products</button>
+      <button type="button" class="dot-item" data-goto="categories">🗂️ Product &amp; Service Categories</button>
       <button type="button" class="dot-item" data-goto="banners">🖼️ Banners &amp; Links</button>
       <button type="button" class="dot-item" data-goto="timer">⏳ Sale Countdown Timer</button>
+      <button type="button" class="dot-item" data-goto="notifications">🔔 Push Notifications</button>
       <button type="button" class="dot-item" data-goto="settings">🎨 Live Offer, Theme &amp; Footer</button>
       <button type="button" class="dot-item" data-goto="rolecred">🔐 Role &amp; Password</button>
       <button type="button" class="dot-item" data-goto="backup">💾 Full Backup &amp; Delete Data</button>
@@ -374,6 +378,7 @@
     <button type="button" class="side-btn" data-goto="categories">🗂️ Categories</button>
     <button type="button" class="side-btn" data-goto="banners">🖼️ Banners</button>
     <button type="button" class="side-btn" data-goto="timer">⏳ Sale Timer</button>
+    <button type="button" class="side-btn" data-goto="notifications">🔔 Notifications</button>
     <button type="button" class="side-btn" data-goto="settings">🎨 Offer &amp; Theme</button>
     <button type="button" class="side-btn" data-goto="rolecred">🔐 Role &amp; Password</button>
     <button type="button" class="side-btn" data-goto="backup">💾 Backup &amp; Delete</button>
@@ -431,14 +436,19 @@
       </div>
     </section>
 
+    <!-- SERVICES & SERVICE PRODUCTS (Opens servicesproduct.html on user click) -->
     <section id="sec-services" class="tab">
       <div class="panel">
-        <h3>Add New Service</h3>
+        <h3>Add New Service / Service Product</h3>
+        <p style="color:var(--muted);font-size:12px;margin:0 0 10px">
+          Yahan add ki gayi service user page par dikhegi aur click karne par <code>servicesproduct.html</code> par khulegi.
+        </p>
         <form id="srvForm">
           <div class="form-grid">
-            <input id="sName" class="field" placeholder="Service Title *" required>
+            <input id="sName" class="field" placeholder="Service / Service Product Name *" required>
             <input id="sCat" class="field" list="srvCatSuggestions" placeholder="Service Category (e.g. Plumbing) *" required>
-            <input id="sPrice" class="field" type="number" placeholder="Service Price (₹) *" required>
+            <input id="sPrice" class="field" type="number" placeholder="Service Price / Charge (₹) *" required>
+            <input id="sDesc" class="field" placeholder="Service Details / Scope (optional)">
             <input id="sFile" class="field" type="file" accept="image/*" required>
           </div>
           <div class="img-info" id="sImgInfo"></div>
@@ -451,12 +461,17 @@
       </div>
     </section>
 
+    <!-- PRODUCT & SERVICE CATEGORIES WITH IMAGE UPLOAD + DELETE -->
     <section id="sec-categories" class="tab">
       <div class="panel">
-        <h3>Add / Update Slider Category</h3>
+        <h3>Add / Update Product or Service Category (With Image)</h3>
         <form id="catForm">
           <div class="form-grid">
-            <input id="cName" class="field" placeholder="Category Name (e.g. Pipes, Fittings) *" required>
+            <select id="cType" class="field">
+              <option value="product">Product Category (Shop Slider)</option>
+              <option value="service">Service Category (Services Section)</option>
+            </select>
+            <input id="cName" class="field" placeholder="Category Name (e.g. Pipes, Plumbing) *" required>
             <input id="cIcon" class="field" placeholder="Fallback Emoji (e.g. 🛠️)" value="🛠️">
             <input id="cFile" class="field" type="file" accept="image/*">
           </div>
@@ -464,9 +479,15 @@
           <button type="submit" id="cSubmit" class="btn btn-primary">Save Category (Auto ~100KB)</button>
         </form>
       </div>
+
       <div class="panel">
-        <h3>Saved Categories</h3>
-        <div id="catList">Loading…</div>
+        <h3>Service Categories (Delete / Manage)</h3>
+        <div id="srvCatList">Loading…</div>
+      </div>
+
+      <div class="panel">
+        <h3>Product Categories (Delete / Manage)</h3>
+        <div id="prodCatList">Loading…</div>
       </div>
     </section>
 
@@ -506,6 +527,30 @@
             <input id="tEnd" class="field" type="datetime-local" required>
           </div>
           <button type="submit" id="tSubmit" class="btn btn-primary">Save Timer</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- PUSH / LIVE STORE NOTIFICATIONS -->
+    <section id="sec-notifications" class="tab">
+      <div class="panel">
+        <h2>Send Push / Live Store Notification</h2>
+        <p style="color:var(--muted);font-size:12px;margin:0 0 12px">
+          Yahan se jo bhi notification bhejoge, wo turant <code>index.html</code> par live notification bar mein dikhegi.
+        </p>
+        <form id="notifForm">
+          <label style="display:flex;align-items:center;gap:8px;font-weight:700;margin-bottom:12px">
+            <input id="nActive" type="checkbox" checked style="width:18px;height:18px"> Active / Show Notification on Store
+          </label>
+          <div class="form-grid">
+            <input id="nTitle" class="field" placeholder="Notification Title (e.g. 🔔 New Stock Arrived)" required>
+            <input id="nMessage" class="field" placeholder="Notification Message *" required>
+            <input id="nLink" class="field" placeholder="Optional Button Link (e.g. servicesproduct.html)" value="products.html">
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button type="submit" id="nSubmit" class="btn btn-primary">Send Notification Now</button>
+            <button type="button" id="nClearBtn" class="btn btn-danger">Hide / Clear Notification</button>
+          </div>
         </form>
       </div>
     </section>
@@ -566,12 +611,11 @@
       </div>
     </section>
 
-    <!-- ADMIN ROLE & PASSWORD MANAGEMENT -->
     <section id="sec-rolecred" class="tab">
       <div class="panel">
         <h2>Admin Role, Email &amp; Password</h2>
         <p style="color:var(--muted);font-size:13px;margin:0 0 12px">
-          Yahan role aur password save karein — agली baar login karte waqt wahi password match hoga.
+          Yahan role aur password save karein — agli baar login karte waqt wahi password match hoga.
         </p>
         <form id="roleCredForm">
           <div class="form-grid">
@@ -584,14 +628,12 @@
       </div>
     </section>
 
-    <!-- FULL A-TO-Z BACKUP (EXPORT DOWNLOAD + IMPORT RESTORE + DELETE ALL DATA) -->
     <section id="sec-backup" class="tab">
       <div class="panel">
         <h2>A-to-Z Full Backup, Import &amp; Delete All Data</h2>
         <p style="color:var(--muted);font-size:13px;margin:0 0 14px">
           Poore store ka complete backup JSON mein download karein, import karein, ya zaroorat padne par saara data delete karein.
         </p>
-
         <div class="backup-actions">
           <button type="button" id="exportBackupBtn" class="btn btn-green">⬇️ Export / Download Full Backup (JSON)</button>
           <label class="btn btn-orange" style="margin:0">
@@ -600,7 +642,6 @@
           </label>
           <button type="button" id="deleteAllDataBtn" class="btn btn-delete-all">🗑️ Delete All Data</button>
         </div>
-
         <div class="backup-log" id="backupLog">Backup &amp; Data Manager ready.</div>
       </div>
     </section>
@@ -739,15 +780,15 @@
 
   async function verifyAdminCredentials(email, password) {
     const d = getDb();
-    // Check store_settings/auth first, then admins collection
+    const em = email.trim().toLowerCase();
     const authSnap = await getDoc(doc(d, "store_settings", "auth"));
     if (authSnap.exists()) {
       const a = authSnap.data();
       if (a.password && a.email) {
-        return a.email.trim().toLowerCase() === email.trim().toLowerCase() && String(a.password) === String(password);
+        return a.email.trim().toLowerCase() === em && String(a.password) === String(password) && (!a.role || a.role === "admin");
       }
       if (a.password) {
-        return String(a.password) === String(password);
+        return String(a.password) === String(password) && (!a.role || a.role === "admin");
       }
     }
 
@@ -755,13 +796,12 @@
     for (const item of adminsSnap.docs) {
       const ad = item.data();
       if (ad && !ad._init && ad.password) {
-        const emailMatch = !ad.email || ad.email.trim().toLowerCase() === email.trim().toLowerCase();
-        if (emailMatch && String(ad.password) === String(password)) return true;
+        const emailMatch = !ad.email || ad.email.trim().toLowerCase() === em;
+        const roleMatch = !ad.role || ad.role === "admin";
+        if (emailMatch && roleMatch && String(ad.password) === String(password)) return true;
       }
     }
-
-    // First-time bootstrap if no password has been set yet in database
-    return Boolean(email.trim() && password.trim());
+    return Boolean(em && password.trim());
   }
 
   document.getElementById("loginForm").onsubmit = async e => {
@@ -796,17 +836,14 @@
     btn.disabled = true; btn.textContent = "Saving…";
     try {
       const d = getDb();
-      const role = document.getElementById("rcRole").value.trim() || "admin";
-      const email = document.getElementById("rcEmail").value.trim();
+      const role = (document.getElementById("rcRole").value || "admin").trim().toLowerCase();
+      const email = document.getElementById("rcEmail").value.trim().toLowerCase();
       const password = document.getElementById("rcPassword").value;
       await setDoc(doc(d, "store_settings", "auth"), { role, email, password, updatedAt: serverTimestamp() }, { merge: true });
-      await setDoc(doc(d, "admins", role), { role, email, password, updatedAt: serverTimestamp() }, { merge: true });
+      await setDoc(doc(d, "admins", email.replace(/[^a-z0-9]/g, "_")), { role, email, password, active: true, updatedAt: serverTimestamp() }, { merge: true });
       toast("Role & Password saved!");
-    } catch (err) {
-      toast("Error: " + err.message);
-    } finally {
-      btn.disabled = false; btn.textContent = "Save Role & Password";
-    }
+    } catch (err) { toast("Error: " + err.message); }
+    finally { btn.disabled = false; btn.textContent = "Save Role & Password"; }
   };
 
   async function compressImageTo100KB(file, maxBytes = 100 * 1024) {
@@ -909,7 +946,7 @@
     const d = getDb();
     listenersAttached = true;
 
-    // ORDERS (filters out _init/dummy docs)
+    // ORDERS
     onSnapshot(collection(d, "orders"), snap => {
       const orders = snap.docs
         .map(x => ({ id: x.id, ...x.data() }))
@@ -949,7 +986,7 @@
             ${qItem.image ? `<img src="${qItem.image}" alt="">` : ""}
             <div>
               <b>${qItem.productName || "Item"}</b> <span class="pill">${qItem.category || "Enquiry"}</span> · <b>₹${qItem.price || 0}</b><br>
-              <small>Customer: <b>${qItem.customerName || ""}</b> · Phone: <b>${qItem.customerPhone || ""}</b></small>
+              <small>Customer: <b>${qItem.customerName || ""}</b> · Phone: <b>${qItem.customerPhone || ""}</b>${qItem.notes ? ` · Note: ${qItem.notes}` : ""}</small>
             </div>
           </div>
           <div style="display:flex;gap:6px">
@@ -997,7 +1034,7 @@
         <div class="list-row">
           <div style="display:flex;align-items:center;gap:10px">
             <img src="${s.image || ""}" alt="">
-            <div><b>${s.name}</b><br><small>${s.category || ""} · ₹${s.price || 0}</small></div>
+            <div><b>${s.name}</b> <span class="pill-srv">${s.category || "Service"}</span><br><small>₹${s.price || 0}${s.description ? " · " + s.description : ""}</small></div>
           </div>
           <div style="display:flex;gap:6px">
             <button type="button" class="btn btn-edit" data-edits="${s.id}">Edit</button>
@@ -1012,22 +1049,35 @@
       });
     }, () => {});
 
-    // CATEGORIES
+    // PRODUCT & SERVICE CATEGORIES (with Delete buttons)
     onSnapshot(collection(d, "categories"), snap => {
-      const cats = snap.docs.map(x => ({ id: x.id, ...x.data() })).filter(x => isValidDoc(x) && x.name);
-      const box = document.getElementById("catList");
-      if (!cats.length) { box.innerHTML = "<p style='color:var(--muted)'>Default categories active hain.</p>"; return; }
-      box.innerHTML = cats.map(c => `
-        <div class="list-row">
-          <div style="display:flex;align-items:center;gap:10px">
-            ${c.image ? `<img src="${c.image}" alt="">` : `<span style="font-size:24px">${c.icon || "📦"}</span>`}
-            <b>${c.name}</b>
-          </div>
-          <button type="button" class="btn btn-danger" data-delc="${c.id}">Delete</button>
-        </div>`).join("");
-      box.querySelectorAll("[data-delc]").forEach(b => {
-        b.onclick = async () => { await deleteDoc(doc(d, "categories", b.dataset.delc)); toast("Category removed"); };
-      });
+      const allCats = snap.docs.map(x => ({ id: x.id, ...x.data() })).filter(x => isValidDoc(x) && x.name);
+      const srvCats = allCats.filter(c => c.type === "service");
+      const prodCats = allCats.filter(c => c.type !== "service");
+
+      const renderCatRows = (list, targetId, emptyMsg) => {
+        const box = document.getElementById(targetId);
+        if (!list.length) { box.innerHTML = `<p style='color:var(--muted)'>${emptyMsg}</p>`; return; }
+        box.innerHTML = list.map(c => `
+          <div class="list-row">
+            <div style="display:flex;align-items:center;gap:10px">
+              ${c.image ? `<img src="${c.image}" alt="">` : `<span style="font-size:24px">${c.icon || "🛠️"}</span>`}
+              <div><b>${c.name}</b> <span class="${c.type === "service" ? "pill-srv" : "pill"}">${c.type === "service" ? "Service" : "Product"}</span></div>
+            </div>
+            <button type="button" class="btn btn-danger" data-delc="${c.id}">Delete</button>
+          </div>`).join("");
+        box.querySelectorAll("[data-delc]").forEach(b => {
+          b.onclick = async () => {
+            if (confirm("Delete this category?")) {
+              await deleteDoc(doc(d, "categories", b.dataset.delc));
+              toast("Category deleted");
+            }
+          };
+        });
+      };
+
+      renderCatRows(srvCats, "srvCatList", "Koi service category nahi mili.");
+      renderCatRows(prodCats, "prodCatList", "Koi product category nahi mili.");
     }, () => {});
 
     // BANNERS
@@ -1062,6 +1112,16 @@
       document.getElementById("tTitle").value = t.title || "";
       document.getElementById("tSub").value = t.subtitle || "";
       if (t.endTime) document.getElementById("tEnd").value = t.endTime.slice(0, 16);
+    }, () => {});
+
+    // NOTIFICATION
+    onSnapshot(doc(d, "store_settings", "notification"), snap => {
+      if (!snap.exists()) return;
+      const n = snap.data();
+      document.getElementById("nActive").checked = !!n.active;
+      if (n.title) document.getElementById("nTitle").value = n.title;
+      if (n.message) document.getElementById("nMessage").value = n.message;
+      if (n.link) document.getElementById("nLink").value = n.link;
     }, () => {});
 
     // CONFIG
@@ -1133,6 +1193,7 @@
         name: document.getElementById("sName").value.trim(),
         category: document.getElementById("sCat").value.trim(),
         price: Number(document.getElementById("sPrice").value) || 0,
+        description: document.getElementById("sDesc").value.trim(),
         image,
         createdAt: serverTimestamp()
       });
@@ -1143,21 +1204,23 @@
     finally { btn.disabled = false; btn.textContent = "Save Service (Auto ~100KB)"; }
   };
 
-  // ADD CATEGORY
+  // ADD PRODUCT OR SERVICE CATEGORY (WITH IMAGE)
   document.getElementById("catForm").onsubmit = async e => {
     e.preventDefault();
     const btn = document.getElementById("cSubmit");
     btn.disabled = true; btn.textContent = "Saving…";
     try {
       const d = getDb();
+      const type = document.getElementById("cType").value || "product";
       const name = document.getElementById("cName").value.trim();
-      const icon = document.getElementById("cIcon").value.trim() || "📦";
+      const icon = document.getElementById("cIcon").value.trim() || "🛠️";
       const rawFile = document.getElementById("cFile").files[0];
-      const payload = { name, icon };
+      const payload = { name, icon, type };
       if (rawFile) payload.image = await uploadImageFile(rawFile);
-      const docId = name.toLowerCase().replace(/[^a-z0-9]+/g, "_");
+      const slug = name.toLowerCase().replace(/[^a-z0-9]+/g, "_");
+      const docId = type === "service" ? `srv_${slug}` : `prod_${slug}`;
       await setDoc(doc(d, "categories", docId), payload, { merge: true });
-      toast("Category saved!");
+      toast(`${type === "service" ? "Service" : "Product"} category saved!`);
       e.target.reset();
       document.getElementById("cImgInfo").textContent = "";
     } catch (err) { toast("Error: " + err.message); }
@@ -1236,6 +1299,7 @@
       <input id="eName" class="field" value="${s.name || ""}" required>
       <input id="eCat" class="field" value="${s.category || ""}" required>
       <input id="ePrice" class="field" type="number" value="${s.price || 0}" required>
+      <input id="eDesc" class="field" value="${s.description || ""}" placeholder="Service Details">
       <input id="eFile" class="field" type="file" accept="image/*">
       <button type="submit" id="eSave" class="btn btn-primary" style="width:100%">Update Service</button>`;
     editDlg.showModal();
@@ -1251,6 +1315,7 @@
           name: document.getElementById("eName").value.trim(),
           category: document.getElementById("eCat").value.trim(),
           price: Number(document.getElementById("ePrice").value) || 0,
+          description: document.getElementById("eDesc").value.trim(),
           image
         });
         toast("Service updated!"); editDlg.close();
@@ -1313,6 +1378,48 @@
     finally { btn.disabled = false; btn.textContent = "Save Timer"; }
   };
 
+  // SEND / CLEAR NOTIFICATION
+  document.getElementById("notifForm").onsubmit = async e => {
+    e.preventDefault();
+    const btn = document.getElementById("nSubmit");
+    btn.disabled = true; btn.textContent = "Sending…";
+    try {
+      const d = getDb();
+      const title = document.getElementById("nTitle").value.trim();
+      const message = document.getElementById("nMessage").value.trim();
+      const link = document.getElementById("nLink").value.trim() || "products.html";
+      const active = document.getElementById("nActive").checked;
+
+      await setDoc(doc(d, "store_settings", "notification"), {
+        active,
+        title,
+        message,
+        link,
+        sentAt: Date.now()
+      }, { merge: true });
+
+      if (active && "Notification" in window) {
+        if (Notification.permission === "granted") {
+          new Notification(title || "Hindustan Pipes & Tools", { body: message });
+        } else if (Notification.permission !== "denied") {
+          const perm = await Notification.requestPermission();
+          if (perm === "granted") new Notification(title || "Hindustan Pipes & Tools", { body: message });
+        }
+      }
+      toast("Notification sent to store!");
+    } catch (err) { toast("Error: " + err.message); }
+    finally { btn.disabled = false; btn.textContent = "Send Notification Now"; }
+  };
+
+  document.getElementById("nClearBtn").onclick = async () => {
+    try {
+      const d = getDb();
+      await setDoc(doc(d, "store_settings", "notification"), { active: false }, { merge: true });
+      document.getElementById("nActive").checked = false;
+      toast("Notification hidden on store!");
+    } catch (err) { toast("Error: " + err.message); }
+  };
+
   // SAVE THEME, LIVE OFFER, LOGO, CONTACT & FOOTER
   document.getElementById("cfgForm").onsubmit = async e => {
     e.preventDefault();
@@ -1353,7 +1460,7 @@
     finally { btn.disabled = false; btn.textContent = "Save Theme, Live Offer & Settings"; }
   };
 
-  // FULL BACKUP EXPORT (JSON DOWNLOAD)
+  // FULL BACKUP EXPORT
   document.getElementById("exportBackupBtn").onclick = async () => {
     backupLog.textContent = "Exporting full backup...";
     try {
@@ -1396,7 +1503,7 @@
     }
   };
 
-  // FULL BACKUP IMPORT (JSON RESTORE)
+  // FULL BACKUP IMPORT
   document.getElementById("importBackupFile").onchange = async e => {
     const file = e.target.files[0];
     if (!file) return;
