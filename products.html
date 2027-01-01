@@ -560,6 +560,10 @@
     if (cfg.whatsapp) storeWhatsapp = String(cfg.whatsapp).replace(/\D/g, "");
   }, () => {});
 
+  function getFullProductUrl(prod) {
+    return `product.html?id=${encodeURIComponent(prod.id)}`;
+  }
+
   function renderOpenedProduct(prod) {
     const panel = document.getElementById("openedProductPanel");
     if (!prod) {
@@ -576,7 +580,12 @@
     document.getElementById("opUnit").textContent = prod.unit || "Per piece";
     document.getElementById("opPrice").textContent = `₹${prod.price || 0}`;
     document.getElementById("opGst").textContent = `GST ${prod.gst ?? 18}%`;
-    document.getElementById("opFullPageLink").href = `product.html?id=${encodeURIComponent(prod.id)}`;
+    const fullLink = document.getElementById("opFullPageLink");
+    fullLink.href = getFullProductUrl(prod);
+    fullLink.onclick = e => {
+      e.preventDefault();
+      window.location.href = getFullProductUrl(prod);
+    };
 
     const oldEl = document.getElementById("opOld");
     const offEl = document.getElementById("opOff");
