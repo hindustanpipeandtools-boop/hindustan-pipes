@@ -1,3 +1,15 @@
+
+
+
+
+Divine Batteries
+Pro
+
+
+products
+
+Export
+
 <!doctype html>
 <html lang="en-IN">
 <head>
@@ -41,7 +53,7 @@
     --green: #16a34a;
     --blue: #0b6ef3;
     --blinkit-yellow: #f8cb46;
-    --shadow: 0 10px 28px rgba(20, 29, 32, 0.08);
+    --shadow: 0 12px 30px rgba(20, 29, 32, 0.08);
     --display: "Arial Narrow", "Impact", system-ui, sans-serif;
   }
   *, *::before, *::after { box-sizing: border-box; }
@@ -51,7 +63,7 @@
     background: var(--paper);
     color: var(--ink);
     font: 15px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
-    padding-bottom: 92px;
+    padding-bottom: 94px;
     overflow-x: hidden;
   }
   a { color: inherit; text-decoration: none; }
@@ -71,17 +83,17 @@
     top: 0;
     z-index: 40;
     background: rgba(255, 255, 255, 0.96);
-    backdrop-filter: blur(10px);
+    backdrop-filter: blur(12px);
     border-bottom: 1px solid var(--line);
     padding: 10px 0;
-    box-shadow: 0 4px 14px rgba(20, 29, 32, 0.05);
+    box-shadow: 0 4px 16px rgba(20, 29, 32, 0.05);
   }
   .head-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
   .logo { display: inline-flex; align-items: center; gap: 10px; min-width: 0; }
   .brandmark {
-    width: 38px; height: 38px; border-radius: 10px;
+    width: 38px; height: 38px; border-radius: 11px;
     background: var(--orange); display: grid; place-items: center;
-    overflow: hidden; flex: none;
+    overflow: hidden; flex: none; box-shadow: 0 4px 12px rgba(20, 29, 32, 0.14);
   }
   .brandmark svg { width: 23px; height: 23px; fill: #141d20; }
   .brandmark img { width: 100%; height: 100%; object-fit: cover; display: block; }
@@ -90,27 +102,18 @@
 
   .head-actions { display: flex; align-items: center; gap: 8px; }
   .pill-link {
-    background: #f3f4ee; border: 1px solid var(--line); border-radius: 9px;
-    padding: 7px 11px; font-size: 12px; font-weight: 800; white-space: nowrap;
+    background: #f4f5f0; border: 1px solid var(--line); border-radius: 10px;
+    padding: 7px 12px; font-size: 12px; font-weight: 800; white-space: nowrap;
+    transition: background .15s, border-color .15s;
   }
-  .cart-icon-btn {
-    position: relative;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 40px;
-    height: 40px;
-    border-radius: 10px;
-    background: var(--dark);
-    color: #fff;
-  }
+  .pill-link:hover { background: var(--orange-soft); border-color: var(--orange); }
 
   /* Search & Filter Strip */
   .filter-bar {
     margin-top: 14px;
     background: #fff;
     border: 1px solid var(--line);
-    border-radius: 16px;
+    border-radius: 18px;
     padding: 14px;
     box-shadow: var(--shadow);
     display: flex;
@@ -129,12 +132,14 @@
     display: flex;
     align-items: center;
     gap: 8px;
-    background: #f3f4ee;
+    background: #f4f5f0;
     border: 1px solid #dfe2d8;
-    border-radius: 10px;
+    border-radius: 11px;
     padding: 0 12px;
-    height: 42px;
+    height: 43px;
+    transition: border-color .15s, background .15s;
   }
+  .search-input-box:focus-within { background: #fff; border-color: var(--orange); }
   .search-input-box input {
     flex: 1; border: 0; background: transparent; outline: none; font-size: 14px; color: var(--ink);
   }
@@ -147,27 +152,29 @@
   }
   .cat-pill {
     flex: none;
-    padding: 7px 13px;
+    padding: 7px 14px;
     border-radius: 999px;
     background: #f4f5f0;
     border: 1px solid var(--line);
     font-size: 12px;
     font-weight: 800;
     color: var(--ink);
+    transition: all .15s ease;
   }
   .cat-pill.active {
     background: var(--orange);
     color: #fff;
     border-color: var(--orange);
+    box-shadow: 0 4px 12px rgba(20, 29, 32, 0.14);
   }
 
-  /* Opened Product Detail Panel (shown when a product is selected/opened) */
+  /* Opened Product Detail Panel */
   .opened-product-panel {
     display: none;
     margin-top: 16px;
     background: #fff;
     border: 2px solid var(--orange);
-    border-radius: 18px;
+    border-radius: 20px;
     padding: 18px;
     box-shadow: var(--shadow);
     grid-template-columns: 320px 1fr;
@@ -177,7 +184,7 @@
   .opened-product-panel.visible { display: grid; }
   .op-img-box {
     position: relative;
-    background: #f8f9f5;
+    background: linear-gradient(180deg, #fafbf7 0%, #f1f3ec 100%);
     border: 1px solid var(--line);
     border-radius: 14px;
     padding: 28px 14px 14px;
@@ -219,7 +226,9 @@
   .btn {
     border-radius: 10px; min-height: 38px; padding: 8px 14px; font-size: 12px; font-weight: 800;
     display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+    transition: transform .14s, filter .14s;
   }
+  .btn:active { transform: scale(.98); }
   .btn-cart { background: var(--orange); color: #fff; }
   .btn-wa { background: var(--wa); color: #fff; }
   .btn-share { background: #eef2ff; color: #1d4ed8; border: 1px solid #c7d2fe; }
@@ -235,32 +244,55 @@
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 14px;
   }
+
+  /* Blank Card with Spinning Circle Loader while loading */
+  .blank-loader-card {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    min-height: 270px;
+    display: grid;
+    place-items: center;
+    box-shadow: 0 6px 18px rgba(20, 29, 32, 0.04);
+  }
+  .circle-spinner {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 3.5px solid var(--orange-soft);
+    border-top-color: var(--orange);
+    animation: spinCircle .75s linear infinite;
+  }
+  @keyframes spinCircle {
+    to { transform: rotate(360deg); }
+  }
+
   .pcard {
-    background: #fff; border: 1px solid var(--line); border-radius: 14px;
+    background: #fff; border: 1px solid var(--line); border-radius: 16px;
     display: flex; flex-direction: column; min-width: 0; position: relative;
-    box-shadow: 0 4px 14px rgba(20, 29, 32, 0.04);
+    box-shadow: 0 6px 18px rgba(20, 29, 32, 0.05);
     transition: box-shadow .18s, border-color .18s, transform .18s;
   }
-  .pcard:hover { border-color: var(--orange); box-shadow: var(--shadow); transform: translateY(-2px); }
+  .pcard:hover { border-color: var(--orange); box-shadow: var(--shadow); transform: translateY(-3px); }
   .pcard.selected-card { border-color: var(--orange); box-shadow: 0 0 0 2px var(--orange); }
   .pcard-link { display: flex; flex-direction: column; flex: 1; min-width: 0; cursor: pointer; }
   .picwrap {
     position: relative; padding: 34px 10px 10px; height: 175px;
     display: grid; place-items: center; border-bottom: 1px solid #f2f3ee;
-    background: #fff; border-radius: 14px 14px 0 0;
+    background: #fff; border-radius: 16px 16px 0 0;
   }
   .picwrap img { max-height: 126px; max-width: 100%; width: auto; height: auto; object-fit: contain; display: block; }
   .discount {
     position: absolute; left: 8px; top: 8px; background: var(--orange-soft);
     color: var(--orange-dark); font-size: 10px; font-weight: 900;
-    padding: 3px 7px; border-radius: 6px; line-height: 1.2; white-space: nowrap; z-index: 2;
+    padding: 3px 8px; border-radius: 6px; line-height: 1.2; white-space: nowrap; z-index: 2;
   }
   .share-corner-btn {
     position: absolute; top: 6px; right: 6px; border-radius: 50%;
     width: 30px; height: 30px; background: #f5f6f0; border: 1px solid var(--line);
     display: grid; place-items: center; color: #1e293b; font-size: 13px; z-index: 3;
   }
-  .pbody { display: flex; flex-direction: column; flex: 1; padding: 10px 11px 12px; gap: 4px; min-width: 0; }
+  .pbody { display: flex; flex-direction: column; flex: 1; padding: 10px 12px 12px; gap: 4px; min-width: 0; }
   .dept {
     font-size: 10px; font-weight: 800; letter-spacing: .05em; color: #5c6655;
     text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
@@ -281,7 +313,7 @@
     padding: 0 10px 10px; margin-top: auto;
   }
   .add-btn, .enq-btn {
-    border-radius: 8px; min-height: 34px; font-size: 11px; font-weight: 800;
+    border-radius: 9px; min-height: 35px; font-size: 11px; font-weight: 800;
     display: inline-flex; align-items: center; justify-content: center; gap: 3px;
     padding: 4px 6px; white-space: nowrap;
   }
@@ -289,8 +321,8 @@
   .enq-btn { background: var(--wa); color: #fff; }
 
   .empty {
-    grid-column: 1 / -1; padding: 28px 16px; text-align: center;
-    background: #fff; border: 1px dashed var(--line); border-radius: 12px; color: var(--muted);
+    grid-column: 1 / -1; padding: 30px 16px; text-align: center;
+    background: #fff; border: 1px dashed var(--line); border-radius: 14px; color: var(--muted);
   }
 
   /* Enquiry Modal */
@@ -342,6 +374,7 @@
   @media (max-width: 900px) { .opened-product-panel.visible { grid-template-columns: 1fr; } }
   @media (max-width: 720px) {
     .productgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .blank-loader-card { min-height: 220px; }
     .picwrap { height: 150px; padding: 32px 8px 8px; }
     .picwrap img { max-height: 106px; }
     .pbody { padding: 8px 9px 10px; }
@@ -385,7 +418,7 @@
     <div class="cat-pills" id="catPills"></div>
   </section>
 
-  <!-- Opened Product Detail Box (shown when a product is opened via ?id=... or clicked) -->
+  <!-- Opened Product Detail Box -->
   <section class="opened-product-panel" id="openedProductPanel" aria-live="polite">
     <div class="op-img-box">
       <span class="op-off" id="opOff" style="display:none"></span>
@@ -417,14 +450,17 @@
     </div>
   </section>
 
-  <!-- All Products Section (always shown below opened product, or directly when products.html is opened) -->
+  <!-- All Products Section -->
   <section class="section">
     <div class="section-head">
       <h2 id="catalogHeading">All Products</h2>
       <span id="resultCount" style="font-size:12px;font-weight:700;color:var(--muted)"></span>
     </div>
     <div id="grid" class="productgrid">
-      <div class="empty">Loading products...</div>
+      <div class="blank-loader-card"><div class="circle-spinner"></div></div>
+      <div class="blank-loader-card"><div class="circle-spinner"></div></div>
+      <div class="blank-loader-card"><div class="circle-spinner"></div></div>
+      <div class="blank-loader-card"><div class="circle-spinner"></div></div>
     </div>
   </section>
 </main>
@@ -695,7 +731,6 @@
       `;
     }).join("");
 
-    // Clicking a product card opens it in the detail panel above + shows all products below
     grid.querySelectorAll("[data-open]").forEach(el => {
       el.onclick = () => {
         const prod = allProducts.find(x => x.id === el.dataset.open);
@@ -738,8 +773,6 @@
     allProducts = snap.docs.map(d => ({ id: d.id, ...d.data() })).filter(p => !p._init && p.name);
     renderCatPills();
 
-    // If opened with ?id=..., open that product full detail above all products;
-    // if opened directly (no ?id=), show all products cleanly without forcing single-item top box
     if (initialId) {
       const targetProd = allProducts.find(x => x.id === initialId) || null;
       if (targetProd) renderOpenedProduct(targetProd);
