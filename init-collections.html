@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Auto Collection Setup | Hindustan Pipes &amp; Tools</title>
+<title>Create Collections | Hindustan Pipes &amp; Tools</title>
 <style>
   body {
     margin: 0;
@@ -23,18 +23,10 @@
   }
   h1 { margin: 0 0 8px; font-size: 20px; }
   p { margin: 0 0 14px; color: #5b625b; }
-  .field {
-    width: 100%;
-    padding: 10px 12px;
-    border: 1px solid #d5d9cf;
-    border-radius: 9px;
-    margin-bottom: 10px;
-    box-sizing: border-box;
-  }
   .btn {
     border: 0;
     border-radius: 9px;
-    padding: 11px 16px;
+    padding: 11px 18px;
     font-weight: 700;
     cursor: pointer;
     background: #ff733c;
@@ -50,49 +42,33 @@
     font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
     font-size: 12px;
     white-space: pre-wrap;
-    min-height: 140px;
+    min-height: 150px;
   }
 </style>
 </head>
 <body>
   <div class="box">
-    <h1>Hindustan Pipes &amp; Tools — Auto Collection Setup</h1>
-    <p>Admin account se sign in karke saare collections aur initial store settings create karein.</p>
-
-    <form id="setupForm">
-      <input type="email" id="admEmail" class="field" placeholder="Admin Email *" required>
-      <input type="password" id="admPass" class="field" placeholder="Admin Password *" required>
-      <button type="submit" id="runBtn" class="btn">Create / Verify All Collections</button>
-    </form>
-
-    <div class="log" id="logBox">Ready. Admin credentials daal kar button click karein.</div>
+    <h1>Hindustan Pipes &amp; Tools — Create All Collections</h1>
+    <p>Bina kisi email ya password ke ek click mein saare collections aur starter documents ban jayenge.</p>
+    <button type="button" id="createBtn" class="btn">Create All Collections Now</button>
+    <div class="log" id="logBox">Button click karein...</div>
   </div>
 
   <script type="module">
-    import {
-      db, auth, collection, doc, setDoc, addDoc, serverTimestamp,
-      signInWithEmailAndPassword
-    } from "./store-config.js";
+    import { db, collection, doc, setDoc, addDoc, serverTimestamp } from "./store-config.js";
 
-    const logEl = document.getElementById("logBox");
-    function log(msg) {
-      logEl.textContent += "\n" + msg;
-      logEl.scrollTop = logEl.scrollHeight;
-    }
+    const logBox = document.getElementById("logBox");
+    const log = msg => {
+      logBox.textContent += "\n" + msg;
+      logBox.scrollTop = logBox.scrollHeight;
+    };
 
-    document.getElementById("setupForm").onsubmit = async (e) => {
-      e.preventDefault();
-      const btn = document.getElementById("runBtn");
+    document.getElementById("createBtn").onclick = async () => {
+      const btn = document.getElementById("createBtn");
       btn.disabled = true;
-      logEl.textContent = "Starting setup...";
+      logBox.textContent = "Creating collections...";
 
       try {
-        const email = document.getElementById("admEmail").value.trim();
-        const pass = document.getElementById("admPass").value;
-        await signInWithEmailAndPassword(auth, email, pass);
-        log("✓ Admin authenticated.");
-
-        // 1. store_settings/config
         await setDoc(doc(db, "store_settings", "config"), {
           phone: "+918840364550",
           whatsapp: "918840364550",
@@ -100,43 +76,40 @@
           footerAddress: "Shop No. 79/23, Latouche Rd, near Hamraz compilx, Hatia, Kanpur, Uttar Pradesh 208001",
           footerNote: "Quality Pipes, Fittings & Workshop Tools · All Rights Reserved",
           saleBadge: "⚡ LIVE OFFER",
-          saleText: "Hindustan Pipe And tools Company · Shop No. 79/23, Latouche Rd, near Hamraz compilx, Hatia, Kanpur 208001"
+          saleText: "Hindustan Pipe And tools Company · Shop No. 79/23, Latouche Rd, near Hamraz compilx, Hatia, Kanpur 208001",
+          logoUrl: ""
         }, { merge: true });
-        log("✓ Collection 'store_settings' (config) initialized.");
+        log("✓ Created: store_settings / config");
 
-        // 2. store_settings/timer
         await setDoc(doc(db, "store_settings", "timer"), {
           enabled: false,
           title: "🔥 Limited Time Hardware Offer",
           subtitle: "Special discount prices ending soon — order now!",
           endTime: ""
         }, { merge: true });
-        log("✓ Collection 'store_settings' (timer) initialized.");
+        log("✓ Created: store_settings / timer");
 
-        // 3. categories (starter docs)
-        const starterCats = [
+        const cats = [
           { id: "pipes", name: "Pipes", icon: "🛠️" },
           { id: "fittings", name: "Fittings", icon: "🔩" },
           { id: "valves", name: "Valves", icon: "🚰" },
           { id: "tools", name: "Tools", icon: "🔧" },
           { id: "sanitary", name: "Sanitary", icon: "🚿" }
         ];
-        for (const c of starterCats) {
+        for (const c of cats) {
           await setDoc(doc(db, "categories", c.id), { name: c.name, icon: c.icon }, { merge: true });
         }
-        log("✓ Collection 'categories' initialized.");
+        log("✓ Created: categories");
 
-        // 4. Touch collections so Firestore creates them cleanly if empty
-        const touched = ["products", "services", "banners", "orders", "inquiries"];
-        for (const colName of touched) {
+        for (const colName of ["products", "services", "banners", "orders", "inquiries", "admins"]) {
           const ref = await addDoc(collection(db, colName), {
             _init: true,
             createdAt: serverTimestamp()
           });
-          log(`✓ Collection '${colName}' verified (init doc id: ${ref.id}).`);
+          log(`✓ Created: ${colName} (doc: ${ref.id})`);
         }
 
-        log("\nDONE! Ab admin.html se apna actual data add karein.");
+        log("\nSab collections ban gaye! Firestore refresh karke check karein.");
       } catch (err) {
         log("✗ Error: " + err.message);
       } finally {
