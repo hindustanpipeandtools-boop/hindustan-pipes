@@ -1,3 +1,15 @@
+
+
+
+
+Divine Batteries
+Pro
+
+
+index
+
+Export
+
 <!doctype html>
 <html lang="en-IN">
 <head>
@@ -6,10 +18,31 @@
 <meta name="theme-color" id="metaThemeColor" content="#ff733c">
 <meta name="description" content="Hindustan Pipe And tools Company, Shop No. 79/23, Latouche Rd, near Hamraz compilx, Hatia, Kanpur, Uttar Pradesh 208001.">
 <title>Hindustan Pipes &amp; Tools | Hardware &amp; Services Kanpur</title>
+<script>
+  // Instant theme apply from localStorage before first paint (prevents old theme flash)
+  (function() {
+    try {
+      var cached = JSON.parse(localStorage.getItem("hpt_theme_cache") || "null");
+      if (cached) {
+        if (cached.themeAccent) {
+          document.documentElement.style.setProperty("--orange", cached.themeAccent);
+          document.documentElement.style.setProperty("--orange-dark", cached.themeAccent);
+        }
+        if (cached.themeSoft) {
+          document.documentElement.style.setProperty("--orange-soft", cached.themeSoft);
+        }
+        var meta = document.getElementById("metaThemeColor");
+        if (meta && (cached.themeMeta || cached.themeAccent)) {
+          meta.setAttribute("content", cached.themeMeta || cached.themeAccent);
+        }
+      }
+    } catch (e) {}
+  })();
+</script>
 <style>
   :root {
     --ink: #181c1b;
-    --muted: #626862;
+    --muted: #5c635c;
     --line: #e2e5dd;
     --paper: #f6f7f2;
     --card: #ffffff;
@@ -32,18 +65,22 @@
     background: var(--paper);
     color: var(--ink);
     font: 15px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
-    padding-bottom: 88px;
+    padding-bottom: 92px;
+    overflow-x: hidden;
   }
   a { color: inherit; text-decoration: none; }
   button, input, select { font: inherit; }
   button { cursor: pointer; color: inherit; border: none; background: none; }
   h1, h2, h3, p { margin: 0; }
-  h2 { font-size: clamp(1.3rem, 2.1vw, 1.8rem); line-height: 1.15; letter-spacing: -.03em; }
+  h2 { font-size: clamp(1.25rem, 2.1vw, 1.75rem); line-height: 1.2; letter-spacing: -.02em; }
   svg.icon { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; flex: none; }
 
-  .wrap { max-width: 1400px; width: calc(100% - 6%); margin: auto; }
+  .wrap { max-width: 1400px; width: calc(100% - 24px); margin: auto; }
+  @media (min-width: 721px) {
+    .wrap { width: calc(100% - 6%); }
+  }
 
-  /* 1. Brand Header (scrolls out of view naturally when scrolling) */
+  /* 1. Brand Header */
   .top-brand-bar {
     background: #ffffff;
     padding: 12px 0 8px;
@@ -54,7 +91,7 @@
     justify-content: space-between;
     gap: 12px;
   }
-  .logo { display: inline-flex; align-items: center; gap: 10px; }
+  .logo { display: inline-flex; align-items: center; gap: 10px; min-width: 0; }
   .brandmark {
     width: 40px;
     height: 40px;
@@ -63,15 +100,16 @@
     display: grid;
     place-items: center;
     overflow: hidden;
+    flex: none;
     transform: rotate(-2deg);
     box-shadow: 0 5px 14px rgba(20, 29, 32, 0.16);
     transition: background .25s ease;
   }
   .brandmark svg { width: 25px; height: 25px; fill: #141d20; }
   .brandmark img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .word { display: flex; flex-direction: column; }
-  .word strong { font: 800 22px/0.92 var(--display); letter-spacing: -.02em; }
-  .word small { font: 700 9px/1.2 system-ui, sans-serif; letter-spacing: .18em; color: var(--muted); margin-top: 2px; }
+  .word { display: flex; flex-direction: column; min-width: 0; }
+  .word strong { font: 800 21px/0.95 var(--display); letter-spacing: -.01em; }
+  .word small { font: 700 9px/1.2 system-ui, sans-serif; letter-spacing: .16em; color: var(--muted); margin-top: 2px; }
 
   .header-right-btns { display: flex; align-items: center; gap: 8px; flex: none; }
   .map-icon-btn {
@@ -87,7 +125,6 @@
     transition: transform .15s, background .15s;
   }
   .map-icon-btn:hover { background: #dbeafe; }
-  .map-icon-btn:active { transform: scale(.96); }
 
   .cart-icon-btn {
     position: relative;
@@ -100,16 +137,13 @@
     background: var(--dark);
     color: #fff;
     flex: none;
-    transition: transform .15s, background .15s;
   }
-  .cart-icon-btn:hover { background: #233136; }
-  .cart-icon-btn:active { transform: scale(.96); }
   .cart-badge {
     position: absolute;
-    top: -5px;
-    right: -5px;
-    min-width: 21px;
-    height: 21px;
+    top: -6px;
+    right: -6px;
+    min-width: 22px;
+    height: 22px;
     padding: 0 5px;
     border-radius: 999px;
     background: var(--blinkit-yellow);
@@ -122,7 +156,7 @@
     line-height: 1;
   }
 
-  /* 2. Pure CSS Sticky Search Bar */
+  /* 2. Sticky Search Bar */
   .sticky-search-bar {
     position: sticky;
     top: 0;
@@ -166,25 +200,23 @@
     padding: 0 16px;
     height: 33px;
     border-radius: 8px;
-    transition: background .2s ease;
   }
-  .search-submit:hover { filter: brightness(0.95); }
 
-  main { padding: 16px 0 32px; }
+  main { padding: 14px 0 32px; }
 
-  /* Animated Live Offer Strip (editable from Admin) */
+  /* Editable Live Offer Strip */
   .sale-anim-bar {
-    margin-bottom: 16px;
+    margin-bottom: 14px;
     border-radius: 14px;
     background: linear-gradient(120deg, #141d20, var(--orange), #141d20);
     background-size: 220% 220%;
     animation: gradShift 5s ease infinite;
     color: #fff;
-    padding: 11px 16px;
+    padding: 10px 14px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 12px;
+    gap: 10px;
     overflow: hidden;
     border: 1px solid rgba(255, 255, 255, 0.25);
     box-shadow: var(--shadow);
@@ -200,31 +232,27 @@
     font-size: 11px;
     font-weight: 900;
     text-transform: uppercase;
-    letter-spacing: .08em;
+    letter-spacing: .06em;
     padding: 4px 10px;
     border-radius: 999px;
     white-space: nowrap;
-    animation: popPulse 1.8s ease-in-out infinite;
+    flex: none;
   }
-  @keyframes popPulse {
-    0%, 100% { transform: scale(1); }
-    50% { transform: scale(1.06); }
-  }
-  .sale-marquee { flex: 1; overflow: hidden; white-space: nowrap; }
+  .sale-marquee { flex: 1; overflow: hidden; white-space: nowrap; min-width: 0; }
   .sale-marquee-track {
     display: inline-block;
     padding-left: 100%;
     font-weight: 800;
-    font-size: 14px;
+    font-size: 13px;
     color: #fff;
-    animation: marqueeMove 13s linear infinite;
+    animation: marqueeMove 14s linear infinite;
   }
   @keyframes marqueeMove {
     0% { transform: translateX(0); }
     100% { transform: translateX(-100%); }
   }
 
-  /* Hero Banner Carousel */
+  /* Hero Banner */
   .hero {
     isolation: isolate;
     position: relative;
@@ -232,7 +260,7 @@
     border-radius: 16px;
     background: var(--dark);
     color: #fff;
-    min-height: 290px;
+    min-height: 270px;
     display: flex;
     align-items: center;
     box-shadow: var(--shadow);
@@ -242,37 +270,36 @@
     z-index: -3;
     inset: 0;
     background: #141d20 center/cover no-repeat;
-    transition: background-image .35s ease;
   }
   .hero::before {
     content: "";
     position: absolute;
     z-index: -2;
     inset: 0;
-    background: linear-gradient(90deg, #141d20 0%, rgba(20, 29, 32, 0.92) 45%, rgba(20, 29, 32, 0.42) 80%, rgba(20, 29, 32, 0.15) 100%);
+    background: linear-gradient(90deg, #141d20 0%, rgba(20, 29, 32, 0.9) 45%, rgba(20, 29, 32, 0.42) 80%, rgba(20, 29, 32, 0.15) 100%);
   }
-  .herocopy { padding: 28px clamp(20px, 4vw, 52px); max-width: 620px; }
+  .herocopy { padding: 26px clamp(18px, 4vw, 48px); max-width: 620px; }
   .eyebrow {
     color: var(--blinkit-yellow);
     text-transform: uppercase;
     font-size: 11px;
-    letter-spacing: .13em;
+    letter-spacing: .12em;
     font-weight: 800;
     display: flex;
     align-items: center;
     gap: 8px;
     margin-bottom: 8px;
   }
-  .eyebrow::before { content: ""; width: 22px; height: 3px; background: var(--orange); }
+  .eyebrow::before { content: ""; width: 20px; height: 3px; background: var(--orange); }
   h1 {
-    font: 800 clamp(36px, 4.8vw, 64px)/0.95 var(--display);
+    font: 800 clamp(32px, 4.8vw, 60px)/0.98 var(--display);
     letter-spacing: -.02em;
     text-transform: uppercase;
   }
   h1 span { display: block; color: var(--orange); }
-  .sub { margin: 12px 0 18px; color: #dee3df; font-size: 14px; max-width: 460px; }
+  .sub { margin: 10px 0 16px; color: #dee3df; font-size: 14px; max-width: 460px; }
   .primary {
-    border-radius: 8px;
+    border-radius: 9px;
     background: var(--orange);
     min-height: 40px;
     color: #fff;
@@ -283,39 +310,37 @@
     align-items: center;
     justify-content: center;
     gap: 6px;
-    transition: background .2s ease;
   }
-  .primary:hover { filter: brightness(0.95); }
   .slidecontrols {
     position: absolute;
-    right: 18px;
-    bottom: 16px;
+    right: 14px;
+    bottom: 14px;
     display: flex;
     align-items: center;
-    gap: 7px;
+    gap: 6px;
     z-index: 3;
   }
   .slidecontrols button.arrow {
     border: 1px solid #ffffff66;
     color: #fff;
     border-radius: 50%;
-    width: 32px;
-    height: 32px;
+    width: 30px;
+    height: 30px;
     display: grid;
     place-items: center;
     background: rgba(20, 29, 32, 0.72);
   }
   .dots { display: flex; gap: 5px; margin-right: 4px; }
   .dot { width: 8px; height: 8px; border-radius: 999px; background: rgba(255,255,255,0.45); padding: 0; }
-  .dot.active { width: 20px; background: var(--orange); }
+  .dot.active { width: 18px; background: var(--orange); }
 
   /* Sale Countdown Timer */
   .timer-strip {
-    margin-top: 16px;
+    margin-top: 14px;
     background: linear-gradient(135deg, #141d20, #232b30);
     color: #fff;
     border-radius: 14px;
-    padding: 13px 18px;
+    padding: 13px 16px;
     display: none;
     align-items: center;
     justify-content: space-between;
@@ -324,27 +349,57 @@
     border: 2px solid var(--orange);
     box-shadow: var(--shadow);
   }
-  .timer-left strong { display: block; font-size: 16px; }
+  .timer-left strong { display: block; font-size: 15px; }
   .timer-left small { color: #e5e7eb; font-size: 12px; }
-  .timer-boxes { display: flex; gap: 7px; }
+  .timer-boxes { display: flex; gap: 6px; }
   .tbox {
     background: rgba(255,255,255,0.1);
     border: 1px solid rgba(255,255,255,0.2);
     border-radius: 9px;
-    min-width: 50px;
-    padding: 5px 7px;
+    min-width: 48px;
+    padding: 5px 6px;
     text-align: center;
   }
-  .tbox b { display: block; font-size: 17px; color: var(--blinkit-yellow); line-height: 1.1; }
+  .tbox b { display: block; font-size: 16px; color: var(--blinkit-yellow); line-height: 1.1; }
   .tbox span { font-size: 9px; text-transform: uppercase; color: #d1d5db; }
 
-  .section { margin-top: 26px; }
+  /* Trust / Highlights Strip */
+  .trust-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 16px;
+  }
+  .trust-card {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 12px 10px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    box-shadow: 0 4px 12px rgba(20, 29, 32, 0.04);
+  }
+  .trust-ico {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: var(--orange-soft);
+    display: grid;
+    place-items: center;
+    font-size: 18px;
+    flex: none;
+  }
+  .trust-card b { display: block; font-size: 12px; line-height: 1.2; color: var(--ink); }
+  .trust-card small { display: block; font-size: 11px; color: var(--muted); line-height: 1.2; }
+
+  .section { margin-top: 24px; }
   .sectionhead {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 12px;
-    margin-bottom: 14px;
+    gap: 10px;
+    margin-bottom: 12px;
     flex-wrap: wrap;
   }
   .subaction { font-size: 13px; color: var(--orange-dark); font-weight: 800; }
@@ -352,216 +407,207 @@
   /* Slider Category Row */
   .cat-slider {
     display: flex;
-    gap: 12px;
+    gap: 10px;
     overflow-x: auto;
     scroll-snap-type: x mandatory;
-    padding: 4px 2px 12px;
+    padding: 4px 2px 10px;
     scrollbar-width: thin;
   }
-  .cat-slider::-webkit-scrollbar { height: 6px; }
-  .cat-slider::-webkit-scrollbar-thumb { background: #d4d8ce; border-radius: 999px; }
   .cat-slide {
-    --tint: var(--orange-soft);
-    flex: 0 0 124px;
+    flex: 0 0 108px;
     scroll-snap-align: start;
     border: 1px solid #dcded5;
-    background: var(--tint);
+    background: #fff;
     border-radius: 14px;
-    padding: 12px 10px;
+    padding: 10px 8px;
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 7px;
+    gap: 6px;
     font-weight: 700;
-    font-size: 13px;
+    font-size: 12px;
     text-align: center;
     box-shadow: 0 4px 12px rgba(20, 29, 32, 0.04);
-    transition: transform .16s, border-color .16s;
   }
-  .cat-slide img {
-    width: 68px;
-    height: 62px;
-    object-fit: contain;
-    mix-blend-mode: multiply;
-  }
-  .cat-slide .cat-fallback {
-    width: 68px;
-    height: 62px;
-    display: grid;
-    place-items: center;
-    font-size: 28px;
-  }
-  .cat-slide:hover { transform: translateY(-3px); border-color: var(--orange); }
-  .cat-slide[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--orange) inset; border-color: var(--orange); }
+  .cat-slide img { width: 58px; height: 54px; object-fit: contain; }
+  .cat-slide .cat-fallback { width: 58px; height: 54px; display: grid; place-items: center; font-size: 26px; background: var(--orange-soft); border-radius: 10px; }
+  .cat-slide[aria-pressed="true"] { background: var(--orange-soft); border-color: var(--orange); color: var(--orange-dark); }
 
   /* Services Section */
   .services-box {
     background: #fff;
     border: 1px solid var(--line);
     border-radius: 16px;
-    padding: 18px;
+    padding: 16px;
     box-shadow: var(--shadow);
   }
   .srv-cat-grid {
     display: grid;
     grid-template-columns: repeat(6, minmax(0, 1fr));
-    gap: 10px;
-    margin-bottom: 18px;
+    gap: 8px;
+    margin-bottom: 14px;
   }
   .srv-cat-chip {
     border: 1px solid var(--line);
     background: #f8f9f5;
     border-radius: 12px;
-    padding: 10px 8px;
+    padding: 9px 6px;
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 5px;
-    font-size: 12px;
+    gap: 4px;
+    font-size: 11px;
     font-weight: 700;
     text-align: center;
-    transition: .16s;
   }
-  .srv-cat-chip img { width: 44px; height: 44px; object-fit: contain; border-radius: 8px; }
-  .srv-cat-chip .srv-ico { font-size: 22px; line-height: 1; }
+  .srv-cat-chip .srv-ico { font-size: 20px; line-height: 1; }
   .srv-cat-chip.active { background: var(--orange-soft); border-color: var(--orange); color: var(--orange-dark); }
 
-  .srv-stack { display: flex; flex-direction: column; gap: 12px; }
+  .srv-stack { display: flex; flex-direction: column; gap: 10px; }
   .srv-card {
     display: grid;
-    grid-template-columns: 112px 1fr auto;
-    gap: 14px;
+    grid-template-columns: 96px 1fr auto;
+    gap: 12px;
     align-items: center;
     background: #fafbf7;
     border: 1px solid var(--line);
     border-radius: 14px;
-    padding: 12px;
-    transition: transform .16s, box-shadow .16s;
+    padding: 10px;
   }
-  .srv-card:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(20, 29, 32, 0.06); }
-  .srv-card img {
-    width: 112px;
-    height: 92px;
-    object-fit: cover;
-    border-radius: 10px;
-    background: #fff;
-    border: 1px solid var(--line);
-  }
-  .srv-meta { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
-  .srv-tag { font-size: 11px; font-weight: 800; text-transform: uppercase; color: var(--orange-dark); letter-spacing: .05em; }
-  .srv-title { font-size: 16px; font-weight: 800; color: var(--ink); }
-  .srv-price { font-size: 18px; font-weight: 900; color: var(--green); }
-  .srv-actions { display: flex; gap: 8px; flex-wrap: wrap; }
-  .srv-enq-btn {
-    background: var(--wa);
-    color: #fff;
-    border-radius: 9px;
-    padding: 9px 14px;
-    font-size: 12px;
-    font-weight: 800;
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-  }
-  .srv-share-btn {
-    background: #eef2ff;
-    border: 1px solid #c7d2fe;
-    color: #1d4ed8;
-    border-radius: 9px;
-    padding: 9px 12px;
-    font-size: 12px;
-    font-weight: 800;
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-  }
+  .srv-card img { width: 96px; height: 80px; object-fit: cover; border-radius: 10px; background: #fff; border: 1px solid var(--line); }
+  .srv-meta { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+  .srv-tag { font-size: 10px; font-weight: 800; text-transform: uppercase; color: var(--orange-dark); letter-spacing: .04em; }
+  .srv-title { font-size: 14px; font-weight: 800; color: var(--ink); word-break: break-word; }
+  .srv-price { font-size: 16px; font-weight: 900; color: var(--green); }
+  .srv-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+  .srv-enq-btn { background: var(--wa); color: #fff; border-radius: 8px; padding: 8px 12px; font-size: 12px; font-weight: 800; }
+  .srv-share-btn { background: #eef2ff; border: 1px solid #c7d2fe; color: #1d4ed8; border-radius: 8px; padding: 8px 10px; font-size: 12px; font-weight: 800; }
 
-  /* Product Grid */
+  /* Product Grid & Cards — Fixed Clipping on Mobile */
   .productgrid {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 15px;
+    gap: 14px;
   }
   .pcard {
     background: #fff;
     border: 1px solid var(--line);
-    border-radius: 12px;
-    overflow: hidden;
+    border-radius: 14px;
     display: flex;
     flex-direction: column;
+    min-width: 0;
+    position: relative;
+    box-shadow: 0 4px 14px rgba(20, 29, 32, 0.04);
     transition: box-shadow .18s, border-color .18s, transform .18s;
   }
   .pcard:hover { border-color: var(--orange); box-shadow: var(--shadow); transform: translateY(-2px); }
+  .pcard-link {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-width: 0;
+  }
   .picwrap {
     position: relative;
-    padding: 14px;
-    height: 185px;
+    padding: 34px 10px 10px;
+    height: 175px;
     display: grid;
     place-items: center;
     border-bottom: 1px solid #f2f3ee;
+    background: #fff;
+    border-radius: 14px 14px 0 0;
   }
-  .picwrap img { max-height: 154px; width: auto; object-fit: contain; }
+  .picwrap img { max-height: 126px; max-width: 100%; width: auto; height: auto; object-fit: contain; display: block; }
   .discount {
     position: absolute;
-    left: 10px;
-    top: 10px;
+    left: 8px;
+    top: 8px;
     background: var(--orange-soft);
     color: var(--orange-dark);
-    font-size: 11px;
-    font-weight: 800;
+    font-size: 10px;
+    font-weight: 900;
     padding: 3px 7px;
-    border-radius: 5px;
+    border-radius: 6px;
+    line-height: 1.2;
+    white-space: nowrap;
+    z-index: 2;
   }
   .share-corner-btn {
     position: absolute;
-    top: 8px;
-    right: 8px;
+    top: 6px;
+    right: 6px;
     border-radius: 50%;
-    width: 34px;
-    height: 34px;
+    width: 30px;
+    height: 30px;
     background: #f5f6f0;
     border: 1px solid var(--line);
     display: grid;
     place-items: center;
     color: #1e293b;
-    font-size: 14px;
-    transition: background .15s, transform .15s;
+    font-size: 13px;
+    z-index: 3;
   }
-  .share-corner-btn:hover { background: var(--orange-soft); transform: scale(1.06); }
-
-  .pbody { display: flex; flex-direction: column; flex: 1; padding: 12px 14px 14px; gap: 4px; }
-  .dept { font-size: 11px; font-weight: 800; letter-spacing: .06em; color: #66705f; text-transform: uppercase; }
-  .ptitle { font-size: 15px; font-weight: 700; line-height: 1.3; }
-  .unit { font-size: 12px; color: var(--muted); }
-  .prices { display: flex; align-items: baseline; gap: 6px; margin-top: 6px; }
-  .price { font-size: 19px; font-weight: 800; }
-  .old { font-size: 12px; color: var(--muted); text-decoration: line-through; }
+  .pbody {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 10px 11px 12px;
+    gap: 4px;
+    min-width: 0;
+  }
+  .dept {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: .05em;
+    color: #5c6655;
+    text-transform: uppercase;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .ptitle {
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.32;
+    color: var(--ink);
+    word-break: break-word;
+    overflow-wrap: anywhere;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    min-height: 2.64em;
+  }
+  .unit { font-size: 11px; color: var(--muted); }
+  .prices { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+  .price { font-size: 17px; font-weight: 900; color: var(--ink); }
+  .old { font-size: 11px; color: var(--muted); text-decoration: line-through; }
 
   .btn-row {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 8px;
+    gap: 6px;
+    padding: 0 10px 10px;
     margin-top: auto;
-    padding-top: 12px;
   }
   .add-btn, .enq-btn {
-    border-radius: 7px;
-    min-height: 36px;
-    font-size: 12px;
+    border-radius: 8px;
+    min-height: 34px;
+    font-size: 11px;
     font-weight: 800;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 4px;
+    gap: 3px;
+    padding: 4px 6px;
+    white-space: nowrap;
   }
   .add-btn { border: 1px solid var(--orange); background: var(--orange-soft); color: var(--orange-dark); }
-  .add-btn:hover { filter: brightness(0.97); }
   .enq-btn { background: var(--wa); color: #fff; }
-  .enq-btn:hover { filter: brightness(0.95); }
 
   .empty {
     grid-column: 1 / -1;
-    padding: 32px 18px;
+    padding: 28px 16px;
     text-align: center;
     background: #fff;
     border: 1px dashed var(--line);
@@ -571,72 +617,35 @@
 
   /* Live Store Map Card */
   .map-section {
-    margin-top: 28px;
+    margin-top: 26px;
     background: #fff;
     border: 1px solid var(--line);
     border-radius: 16px;
-    padding: 18px;
+    padding: 16px;
     box-shadow: var(--shadow);
   }
-  .map-top {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 12px;
-    flex-wrap: wrap;
-    margin-bottom: 14px;
-  }
-  .map-frame-wrap {
-    border-radius: 12px;
-    overflow: hidden;
-    border: 1px solid var(--line);
-    height: 300px;
-    background: #eef1ea;
-  }
+  .map-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
+  .map-frame-wrap { border-radius: 12px; overflow: hidden; border: 1px solid var(--line); height: 280px; background: #eef1ea; }
   .map-frame-wrap iframe { width: 100%; height: 100%; border: 0; display: block; }
 
-  /* Attractive Centered Footer */
+  /* Centered Footer */
   .styled-footer {
-    margin-top: 32px;
+    margin-top: 28px;
     background: linear-gradient(180deg, #ffffff 0%, #f1f3eb 100%);
     border-top: 2px solid var(--line);
-    padding: 34px 0 38px;
+    padding: 28px 0 34px;
     text-align: center;
   }
-  .footer-center {
-    max-width: 680px;
-    margin: 0 auto;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 8px;
-  }
-  .footer-brand-title {
-    font: 800 32px/1 var(--display);
-    letter-spacing: .04em;
-    text-transform: uppercase;
-    color: var(--ink);
-  }
+  .footer-center { max-width: 680px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: 7px; }
+  .footer-brand-title { font: 800 28px/1 var(--display); letter-spacing: .04em; text-transform: uppercase; color: var(--ink); }
   .footer-brand-title span { color: var(--orange); }
-  .footer-addr { font-size: 14px; font-weight: 600; color: #374151; }
-  .footer-contacts {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 4px;
-    margin-top: 4px;
-    font-size: 14px;
-    font-weight: 700;
-    color: var(--ink);
-  }
-  .footer-copy { margin-top: 8px; font-size: 12px; color: var(--muted); }
+  .footer-addr { font-size: 13px; font-weight: 600; color: #374151; }
+  .footer-contacts { display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 13px; font-weight: 700; color: var(--ink); }
+  .footer-copy { margin-top: 6px; font-size: 12px; color: var(--muted); }
 
   /* Enquiry Modal */
   dialog {
-    border: 0;
-    padding: 0;
-    background: #fff;
-    color: var(--ink);
+    border: 0; padding: 0; background: #fff; color: var(--ink);
     box-shadow: 0 18px 60px rgba(0,0,0,0.24);
     width: min(400px, calc(100% - 24px));
     border-radius: 14px;
@@ -645,16 +654,15 @@
   .dhead { display: flex; justify-content: space-between; align-items: center; padding: 14px 18px; border-bottom: 1px solid var(--line); }
   .dbody { padding: 18px; display: flex; flex-direction: column; gap: 10px; }
   .dinput { width: 100%; padding: 10px 12px; border: 1px solid var(--line); border-radius: 9px; outline: none; }
-  .dinput:focus { border-color: var(--orange); }
 
-  /* Floating Circular Call Us Button (Bottom-Left) */
+  /* Floating Call Us Button */
   .call-fab {
     position: fixed;
-    left: 16px;
+    left: 14px;
     bottom: 84px;
     z-index: 60;
-    width: 56px;
-    height: 56px;
+    width: 52px;
+    height: 52px;
     border-radius: 50%;
     background: linear-gradient(135deg, #16a34a, #15803d);
     color: #fff;
@@ -662,30 +670,10 @@
     place-items: center;
     box-shadow: 0 10px 26px rgba(22, 163, 74, 0.45);
     border: 3px solid #fff;
-    animation: callPulse 2s infinite;
   }
-  .call-fab span { font-size: 23px; line-height: 1; }
-  .call-fab-label {
-    position: fixed;
-    left: 80px;
-    bottom: 98px;
-    z-index: 59;
-    background: var(--dark);
-    color: #fff;
-    font-size: 12px;
-    font-weight: 800;
-    padding: 5px 11px;
-    border-radius: 999px;
-    box-shadow: var(--shadow);
-    pointer-events: none;
-  }
-  @keyframes callPulse {
-    0% { box-shadow: 0 0 0 0 rgba(22, 163, 74, 0.55); }
-    70% { box-shadow: 0 0 0 14px rgba(22, 163, 74, 0); }
-    100% { box-shadow: 0 0 0 0 rgba(22, 163, 74, 0); }
-  }
+  .call-fab span { font-size: 22px; line-height: 1; }
 
-  /* Blinkit Android-Style Bottom Navigation Card */
+  /* Bottom Navigation Card */
   .bottom-sticky {
     position: fixed;
     bottom: 0;
@@ -693,7 +681,7 @@
     right: 0;
     z-index: 45;
     padding: 6px 0 10px;
-    background: linear-gradient(to top, rgba(246,247,242,0.96), rgba(246,247,242,0.75) 75%, transparent);
+    background: linear-gradient(to top, rgba(246,247,242,0.98), rgba(246,247,242,0.82) 75%, transparent);
     backdrop-filter: blur(8px);
   }
   .bottom-card {
@@ -705,7 +693,7 @@
     grid-template-columns: repeat(4, 1fr);
     padding: 6px 4px;
   }
-  .bottom-card a, .bottom-card button {
+  .bottom-card a {
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -716,15 +704,10 @@
     gap: 2px;
     padding: 4px 2px;
     border-radius: 10px;
-    white-space: nowrap;
   }
-  .bottom-card a.active, .bottom-card button.active {
-    color: var(--orange);
-    background: var(--orange-soft);
-  }
+  .bottom-card a.active { color: var(--orange); background: var(--orange-soft); }
   .b-ico { font-size: 17px; line-height: 1.1; }
 
-  /* Toast */
   .toast {
     position: fixed;
     bottom: 88px;
@@ -748,27 +731,25 @@
     .srv-cat-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   }
   @media (max-width: 720px) {
-    .word strong { font-size: 19px; }
-    .brandmark { width: 35px; height: 35px; }
-    .map-icon-btn, .cart-icon-btn { width: 38px; height: 38px; }
+    .trust-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
     .productgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-    .picwrap { height: 145px; padding: 10px; }
-    .pbody { padding: 10px; }
-    .btn-row { grid-template-columns: 1fr; gap: 6px; }
-    .srv-card { grid-template-columns: 84px 1fr; }
-    .srv-card img { width: 84px; height: 74px; }
+    .picwrap { height: 150px; padding: 32px 8px 8px; }
+    .picwrap img { max-height: 106px; }
+    .pbody { padding: 8px 9px 10px; }
+    .ptitle { font-size: 13px; }
+    .price { font-size: 16px; }
+    .btn-row { grid-template-columns: 1fr; gap: 5px; padding: 0 8px 9px; }
+    .add-btn, .enq-btn { min-height: 33px; font-size: 11px; }
+    .srv-card { grid-template-columns: 80px 1fr; }
+    .srv-card img { width: 80px; height: 70px; }
     .srv-actions { grid-column: 1 / -1; }
-    .hero { min-height: 235px; }
-    .herocopy { padding: 22px 16px; }
-    .call-fab-label { display: none; }
-    .bottom-card a, .bottom-card button { font-size: 10px; }
-    .footer-brand-title { font-size: 26px; }
+    .hero { min-height: 220px; }
+    .herocopy { padding: 20px 14px; }
   }
 </style>
 </head>
 <body>
 
-<!-- 1. Brand Header (scrolls out of view naturally when scrolling) -->
 <div class="top-brand-bar">
   <div class="wrap brand-row">
     <a href="index.html" class="logo" aria-label="Hindustan Pipes & Tools Home">
@@ -785,7 +766,7 @@
         target="_blank"
         rel="noopener"
         class="map-icon-btn"
-        title="Hindustan Pipe And tools Company, Latouche Rd, Bansmandi, Kanpur"
+        title="Hindustan Pipe And tools Company, Latouche Rd, Kanpur"
         aria-label="Open Shop Location on Google Maps"
       >
         <svg class="icon" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
@@ -799,7 +780,6 @@
   </div>
 </div>
 
-<!-- 2. Pure CSS Sticky Search Bar -->
 <div class="sticky-search-bar">
   <div class="wrap">
     <form class="search-wrap" id="searchForm">
@@ -825,7 +805,7 @@
   <section class="hero" id="hero">
     <div class="hero-media" id="heroMedia"></div>
     <div class="herocopy" aria-live="polite">
-      <div class="eyebrow" id="campaign">Latouche Rd · Bansmandi Main Chauraha · Kanpur</div>
+      <div class="eyebrow" id="campaign">Latouche Rd · Hatia · Kanpur</div>
       <h1><span id="headline1" style="color:#fff">Built for the job.</span><span id="headline2">Delivered fast.</span></h1>
       <p class="sub" id="herosub">Pipes, brass fittings, valves &amp; workshop tools at best rates in Kanpur.</p>
       <a class="primary" id="herobtn" href="products.html">Shop All Products →</a>
@@ -851,6 +831,26 @@
     </div>
   </section>
 
+  <!-- Trust / Store Highlights Strip -->
+  <section class="trust-grid" aria-label="Store highlights">
+    <div class="trust-card">
+      <div class="trust-ico">🚚</div>
+      <div><b>Fast Dispatch</b><small>Kanpur local delivery</small></div>
+    </div>
+    <div class="trust-card">
+      <div class="trust-ico">🛡️</div>
+      <div><b>100% Genuine</b><small>Quality hardware &amp; pipes</small></div>
+    </div>
+    <div class="trust-card">
+      <div class="trust-ico">💰</div>
+      <div><b>Best Rates</b><small>Wholesale &amp; retail prices</small></div>
+    </div>
+    <div class="trust-card">
+      <div class="trust-ico">🔧</div>
+      <div><b>Expert Support</b><small>Call or WhatsApp help</small></div>
+    </div>
+  </section>
+
   <!-- Slider Shop by Category -->
   <section class="section" id="categories-section" aria-labelledby="cathead">
     <div class="sectionhead">
@@ -858,6 +858,17 @@
       <a href="products.html" class="subaction">View all products →</a>
     </div>
     <div id="categories" class="cat-slider"></div>
+  </section>
+
+  <!-- Featured Products (Workshop Essentials) -->
+  <section class="section" id="products" aria-labelledby="prodhead">
+    <div class="sectionhead">
+      <h2 id="prodhead">Workshop essentials</h2>
+      <a href="products.html" class="subaction">See full catalog →</a>
+    </div>
+    <div id="grid" class="productgrid">
+      <div class="empty">Loading products…</div>
+    </div>
   </section>
 
   <!-- Services Section -->
@@ -874,17 +885,6 @@
     </div>
   </section>
 
-  <!-- Featured Products -->
-  <section class="section" id="products" aria-labelledby="prodhead">
-    <div class="sectionhead">
-      <h2 id="prodhead">Workshop essentials</h2>
-      <a href="products.html" class="subaction">See full catalog →</a>
-    </div>
-    <div id="grid" class="productgrid">
-      <div class="empty">Loading products…</div>
-    </div>
-  </section>
-
   <!-- Live Store Map Section -->
   <section class="map-section" id="store-map" aria-labelledby="maphead">
     <div class="map-top">
@@ -898,7 +898,7 @@
         rel="noopener"
         class="primary"
         style="background:var(--blue);color:#fff"
-      >🗺️ Get Directions on Google Maps →</a>
+      >🗺️ Get Directions →</a>
     </div>
     <div class="map-frame-wrap">
       <iframe
@@ -911,7 +911,6 @@
   </section>
 </main>
 
-<!-- Attractive Centered Footer -->
 <footer class="styled-footer">
   <div class="wrap">
     <div class="footer-center">
@@ -926,13 +925,10 @@
   </div>
 </footer>
 
-<!-- Fixed Bottom-Left Circular Call Us Button -->
 <a id="callFab" href="tel:+918840364550" class="call-fab" aria-label="Call Us" title="Call Us Now">
   <span>📞</span>
 </a>
-<div class="call-fab-label">Call Us</div>
 
-<!-- Blinkit Android-Style Bottom Navigation Card -->
 <div class="bottom-sticky">
   <div class="wrap">
     <nav class="bottom-card">
@@ -944,7 +940,6 @@
   </div>
 </div>
 
-<!-- Enquiry Modal -->
 <dialog id="enqDialog">
   <div class="dhead">
     <h3>Send Enquiry</h3>
@@ -961,18 +956,79 @@
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
 <script type="module">
+  import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
   import {
-    db, auth, collection, addDoc, doc, onSnapshot, query, orderBy, serverTimestamp,
-    signInAnonymously, addToCart, updateCartBadge, showToast, startCountdown,
-    ADMIN_WHATSAPP, ADMIN_PHONE_TEL
-  } from "./store-config.js";
+    getFirestore, collection, addDoc, doc, onSnapshot, query, orderBy, serverTimestamp
+  } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-  signInAnonymously(auth).catch(() => {});
+  const firebaseConfig = {
+    apiKey: "AIzaSyB-frmR8pkC17Xq_J7Wtw9rsFVp9w2LoTI",
+    authDomain: "hindustan-pipes.firebaseapp.com",
+    projectId: "hindustan-pipes",
+    storageBucket: "hindustan-pipes.firebasestorage.app",
+    messagingSenderId: "967277393237",
+    appId: "1:967277393237:web:44aa59858b7b40408febdc"
+  };
+  const app = getApps().length ? getApps()[0] : initializeApp(firebaseConfig);
+  const db = getFirestore(app);
+
+  let storeWhatsapp = "918840364550";
+
+  function getCart() {
+    try { return JSON.parse(localStorage.getItem("hpf_cart") || "[]"); } catch (_) { return []; }
+  }
+  function saveCart(cart) {
+    localStorage.setItem("hpf_cart", JSON.stringify(cart));
+    updateCartBadge();
+  }
+  function addToCart(product) {
+    const cart = getCart();
+    const idx = cart.findIndex(x => x.id === product.id);
+    if (idx >= 0) cart[idx].qty = (cart[idx].qty || 1) + 1;
+    else cart.push({
+      id: product.id,
+      name: product.name,
+      price: Number(product.price) || 0,
+      unit: product.unit || "Per piece",
+      image: product.image || "",
+      qty: 1
+    });
+    saveCart(cart);
+  }
+  function updateCartBadge() {
+    const count = getCart().reduce((s, i) => s + (i.qty || 1), 0);
+    document.querySelectorAll(".js-cart-count").forEach(el => { el.textContent = count; });
+  }
+  function showToast(msg) {
+    const t = document.getElementById("toast");
+    if (!t) return;
+    t.textContent = msg;
+    t.classList.add("show");
+    clearTimeout(window.__toastT);
+    window.__toastT = setTimeout(() => t.classList.remove("show"), 2200);
+  }
+  function startCountdown(endTimeIso, elIds) {
+    function tick() {
+      const end = new Date(endTimeIso).getTime();
+      let diff = Math.max(0, end - Date.now());
+      const d = Math.floor(diff / 86400000); diff %= 86400000;
+      const h = Math.floor(diff / 3600000); diff %= 3600000;
+      const m = Math.floor(diff / 60000); diff %= 60000;
+      const s = Math.floor(diff / 1000);
+      const pad = n => String(n).padStart(2, "0");
+      if (document.getElementById(elIds.d)) document.getElementById(elIds.d).textContent = pad(d);
+      if (document.getElementById(elIds.h)) document.getElementById(elIds.h).textContent = pad(h);
+      if (document.getElementById(elIds.m)) document.getElementById(elIds.m).textContent = pad(m);
+      if (document.getElementById(elIds.s)) document.getElementById(elIds.s).textContent = pad(s);
+    }
+    tick();
+    return setInterval(tick, 1000);
+  }
+
   updateCartBadge();
 
-  let storeWhatsapp = ADMIN_WHATSAPP;
-
   function applyLiveTheme(cfg) {
+    if (!cfg) return;
     if (cfg.themeAccent) {
       document.documentElement.style.setProperty("--orange", cfg.themeAccent);
       document.documentElement.style.setProperty("--orange-dark", cfg.themeAccent);
@@ -982,15 +1038,19 @@
     }
     const metaEl = document.getElementById("metaThemeColor");
     const mColor = cfg.themeMeta || cfg.themeAccent;
-    if (metaEl && mColor) {
-      metaEl.setAttribute("content", mColor);
-    }
+    if (metaEl && mColor) metaEl.setAttribute("content", mColor);
+    try {
+      localStorage.setItem("hpt_theme_cache", JSON.stringify({
+        themeAccent: cfg.themeAccent || "",
+        themeSoft: cfg.themeSoft || "",
+        themeMeta: cfg.themeMeta || cfg.themeAccent || ""
+      }));
+    } catch (_) {}
   }
 
   onSnapshot(doc(db, "store_settings", "config"), snap => {
     if (!snap.exists()) return;
     const cfg = snap.data();
-
     applyLiveTheme(cfg);
 
     if (cfg.logoUrl) {
@@ -1003,10 +1063,8 @@
       box.style.background = "#ffffff";
       box.style.border = "1px solid var(--line)";
     }
-
     if (cfg.saleBadge) document.getElementById("saleBadgeText").textContent = cfg.saleBadge;
     if (cfg.saleText) document.getElementById("saleMarqueeText").textContent = cfg.saleText;
-
     if (cfg.phone) {
       document.getElementById("callFab").href = `tel:${cfg.phone}`;
       document.getElementById("footerPhone").textContent = `📞 ${cfg.phone}`;
@@ -1023,10 +1081,9 @@
     window.location.href = q ? `products.html?q=${encodeURIComponent(q)}` : "products.html";
   };
 
-  // Share helper: shares product/service details + image link across social apps / clipboard
   async function shareItemDetails(item, isService = false) {
-    const page = isService ? "services.html" : "products.html";
-    const param = isService ? "service" : "product";
+    const page = isService ? "services.html" : "product.html";
+    const param = isService ? "service" : "id";
     const itemUrl = `${window.location.origin}/${page}?${param}=${encodeURIComponent(item.id)}`;
     const lines = [
       `${item.name}`,
@@ -1039,24 +1096,19 @@
 
     if (navigator.share) {
       try {
-        await navigator.share({
-          title: `${item.name} — Hindustan Pipes & Tools`,
-          text: shareText,
-          url: itemUrl
-        });
+        await navigator.share({ title: `${item.name} — Hindustan Pipes & Tools`, text: shareText, url: itemUrl });
         return;
       } catch (_) {}
     }
-
     try {
       await navigator.clipboard.writeText(shareText);
-      showToast("Product details & image link copy ho gaya! Kisi bhi app mein paste karke share karein.");
+      showToast("Product details & link copied!");
     } catch (_) {
       window.open(`https://wa.me/?text=${encodeURIComponent(shareText)}`, "_blank");
     }
   }
 
-  // Dynamic Banners
+  // Banners
   let banners = [], slideIdx = 0, slideTimer = null;
   function renderBanner() {
     if (!banners.length) return;
@@ -1076,7 +1128,7 @@
   }
   document.getElementById("prevSlide").onclick = () => { if (banners.length) { slideIdx = (slideIdx - 1 + banners.length) % banners.length; renderBanner(); } };
   document.getElementById("nextSlide").onclick = () => { if (banners.length) { slideIdx = (slideIdx + 1) % banners.length; renderBanner(); } };
-  onSnapshot(query(collection(db, "banners"), orderBy("createdAt", "desc")), snap => {
+  onSnapshot(collection(db, "banners"), snap => {
     banners = snap.docs.map(d => ({ id: d.id, ...d.data() })).filter(b => !b._init && b.title && b.active !== false);
     if (banners.length) {
       renderBanner();
@@ -1099,7 +1151,7 @@
     cdInt = startCountdown(t.endTime, { d: "tD", h: "tH", m: "tM", s: "tS" });
   }, () => {});
 
-  // Slider Shop by Category
+  // Categories
   let activeCat = "All";
   const defaultCats = [
     { name: "All", label: "All Items", icon: "🧰", image: "" },
@@ -1134,18 +1186,18 @@
   }
   renderCategories();
   onSnapshot(collection(db, "categories"), snap => {
-    adminCats = snap.docs.map(d => ({ id: d.id, ...d.data() })).filter(c => !c._init && c.name);
+    adminCats = snap.docs.map(d => ({ id: d.id, ...d.data() })).filter(c => !c._init && c.name && c.type !== "service");
     renderCategories();
   }, () => {});
 
   // Services
   const initialSrvCats = [
-    { name: "All", label: "All Services", icon: "🧰", image: "" },
-    { name: "Plumbing", label: "Plumbing", icon: "🔧", image: "" },
-    { name: "Pipe Fitting", label: "Pipe Fitting", icon: "🔩", image: "" },
-    { name: "Leak Repair", label: "Leak Repair", icon: "💧", image: "" },
-    { name: "Tank & Motor", label: "Tank & Motor", icon: "🚰", image: "" },
-    { name: "Tool Rental", label: "Tool Rental", icon: "⚙️", image: "" }
+    { name: "All", label: "All Services", icon: "🧰" },
+    { name: "Plumbing", label: "Plumbing", icon: "🔧" },
+    { name: "Pipe Fitting", label: "Pipe Fitting", icon: "🔩" },
+    { name: "Leak Repair", label: "Leak Repair", icon: "💧" },
+    { name: "Tank & Motor", label: "Tank & Motor", icon: "🚰" },
+    { name: "Tool Rental", label: "Tool Rental", icon: "⚙️" }
   ];
   let activeSrvCat = "All";
   let allServices = [];
@@ -1155,15 +1207,11 @@
     const extraNames = allServices.map(s => s.category).filter(Boolean);
     const map = new Map(initialSrvCats.map(c => [c.name.toLowerCase(), { ...c }]));
     extraNames.forEach(name => {
-      if (!map.has(name.toLowerCase())) {
-        map.set(name.toLowerCase(), { name, label: name, icon: "🛠️", image: "" });
-      }
+      if (!map.has(name.toLowerCase())) map.set(name.toLowerCase(), { name, label: name, icon: "🛠️" });
     });
-    const list = Array.from(map.values());
-    box.innerHTML = list.map(c => {
+    box.innerHTML = Array.from(map.values()).map(c => {
       const active = activeSrvCat.toLowerCase() === c.name.toLowerCase();
-      const media = c.image ? `<img src="${c.image}" alt="${c.label}">` : `<span class="srv-ico">${c.icon || "🛠️"}</span>`;
-      return `<button type="button" class="srv-cat-chip ${active ? "active" : ""}" data-srvcat="${c.name}">${media}<span>${c.label}</span></button>`;
+      return `<button type="button" class="srv-cat-chip ${active ? "active" : ""}" data-srvcat="${c.name}"><span class="srv-ico">${c.icon}</span><span>${c.label}</span></button>`;
     }).join("");
     box.onclick = e => {
       const b = e.target.closest("[data-srvcat]");
@@ -1217,9 +1265,7 @@
     allServices = snap.docs.map(d => ({ id: d.id, ...d.data() })).filter(s => !s._init && s.name);
     renderServiceCats();
     renderServices();
-  }, () => {
-    renderServices();
-  });
+  }, () => renderServices());
 
   // Enquiry Modal
   const enqDialog = document.getElementById("enqDialog");
@@ -1265,12 +1311,11 @@
       `Price: ₹${pendingEnqItem.price || 0}`
     ];
     if (pendingEnqItem.image) lines.push(`Image: ${pendingEnqItem.image}`);
-    const url = `https://wa.me/${storeWhatsapp || ADMIN_WHATSAPP}?text=${encodeURIComponent(lines.join("\n"))}`;
     enqDialog.close();
-    window.open(url, "_blank");
+    window.open(`https://wa.me/${storeWhatsapp}?text=${encodeURIComponent(lines.join("\n"))}`, "_blank");
   };
 
-  // Products Grid (with Add to Cart + Enquiry + Share)
+  // Products Grid (Click opens product.html?id=... + Add to Cart + Enquiry + Share)
   let allProducts = [];
   const grid = document.getElementById("grid");
 
@@ -1284,32 +1329,37 @@
     }
     grid.innerHTML = list.map(p => {
       const off = p.oldPrice && p.oldPrice > p.price ? Math.round(((p.oldPrice - p.price) / p.oldPrice) * 100) : 0;
+      const productUrl = `product.html?id=${encodeURIComponent(p.id)}`;
       return `
         <article class="pcard">
-          <div class="picwrap">
-            ${off > 0 ? `<span class="discount">${off}% OFF</span>` : ""}
-            <button type="button" class="share-corner-btn" data-share="${p.id}" title="Share product" aria-label="Share product">🔗</button>
-            <img src="${p.image || ""}" alt="${p.name}">
-          </div>
-          <div class="pbody">
-            <span class="dept">${p.category || "Hardware"}</span>
-            <div class="ptitle">${p.name}</div>
-            <span class="unit">${p.unit || "Per piece"}</span>
-            <div class="prices">
-              <span class="price">₹${p.price}</span>
-              ${p.oldPrice ? `<span class="old">₹${p.oldPrice}</span>` : ""}
+          ${off > 0 ? `<span class="discount">${off}% OFF</span>` : ""}
+          <button type="button" class="share-corner-btn" data-share="${p.id}" title="Share product" aria-label="Share product">🔗</button>
+          <a href="${productUrl}" class="pcard-link" aria-label="Open ${p.name}">
+            <div class="picwrap">
+              <img src="${p.image || ""}" alt="${p.name}" loading="lazy">
             </div>
-            <div class="btn-row">
-              <button type="button" class="add-btn" data-add="${p.id}">+ Add to Cart</button>
-              <button type="button" class="enq-btn" data-enq="${p.id}">Enquiry</button>
+            <div class="pbody">
+              <span class="dept">${p.category || "Hardware"}</span>
+              <div class="ptitle">${p.name}</div>
+              <span class="unit">${p.unit || "Per piece"}</span>
+              <div class="prices">
+                <span class="price">₹${p.price}</span>
+                ${p.oldPrice ? `<span class="old">₹${p.oldPrice}</span>` : ""}
+              </div>
             </div>
+          </a>
+          <div class="btn-row">
+            <button type="button" class="add-btn" data-add="${p.id}">+ Add to Cart</button>
+            <button type="button" class="enq-btn" data-enq="${p.id}">Enquiry</button>
           </div>
         </article>
       `;
     }).join("");
 
     grid.querySelectorAll("[data-add]").forEach(btn => {
-      btn.onclick = () => {
+      btn.onclick = e => {
+        e.preventDefault();
+        e.stopPropagation();
         const prod = allProducts.find(x => x.id === btn.dataset.add);
         if (!prod) return;
         addToCart(prod);
@@ -1317,13 +1367,17 @@
       };
     });
     grid.querySelectorAll("[data-enq]").forEach(btn => {
-      btn.onclick = () => {
+      btn.onclick = e => {
+        e.preventDefault();
+        e.stopPropagation();
         const prod = allProducts.find(x => x.id === btn.dataset.enq);
         if (prod) startEnquiry(prod);
       };
     });
     grid.querySelectorAll("[data-share]").forEach(btn => {
-      btn.onclick = () => {
+      btn.onclick = e => {
+        e.preventDefault();
+        e.stopPropagation();
         const prod = allProducts.find(x => x.id === btn.dataset.share);
         if (prod) shareItemDetails(prod, false);
       };
