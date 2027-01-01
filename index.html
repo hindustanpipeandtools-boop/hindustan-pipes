@@ -446,33 +446,51 @@
   .cat-slide .cat-fallback { width: 58px; height: 54px; display: grid; place-items: center; font-size: 26px; background: var(--orange-soft); border-radius: 10px; }
   .cat-slide[aria-pressed="true"] { background: var(--orange-soft); border-color: var(--orange); color: var(--orange-dark); }
 
-  /* Services Section (Categories strictly from Admin) */
+  /* Services Section: 3 per row on mobile (two rows of 3) */
   .services-box {
     background: #fff;
     border: 1px solid var(--line);
     border-radius: 16px;
-    padding: 16px;
+    padding: 14px;
     box-shadow: var(--shadow);
   }
   .srv-cat-grid {
-    display: flex;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 8px;
     margin-bottom: 14px;
+  }
+  @media (min-width: 900px) {
+    .srv-cat-grid {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 10px;
+    }
   }
   .srv-cat-chip {
     border: 1px solid var(--line);
     background: #f8f9f5;
     border-radius: 12px;
-    padding: 8px 12px;
-    display: inline-flex;
+    padding: 8px 6px;
+    display: flex;
+    flex-direction: column;
     align-items: center;
-    gap: 7px;
-    font-size: 12px;
-    font-weight: 700;
+    justify-content: center;
+    gap: 5px;
+    font-size: 11px;
+    font-weight: 800;
+    text-align: center;
+    min-width: 0;
+    line-height: 1.2;
   }
-  .srv-cat-chip img { width: 28px; height: 28px; object-fit: cover; border-radius: 6px; }
+  .srv-cat-chip img { width: 32px; height: 32px; object-fit: cover; border-radius: 8px; }
   .srv-cat-chip .srv-ico { font-size: 18px; line-height: 1; }
+  .srv-cat-chip span:last-child {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    word-break: break-word;
+  }
   .srv-cat-chip.active { background: var(--orange-soft); border-color: var(--orange); color: var(--orange-dark); }
 
   .srv-stack { display: flex; flex-direction: column; gap: 10px; }
@@ -683,7 +701,7 @@
   }
   .call-fab span { font-size: 22px; line-height: 1; }
 
-  /* Bottom Navigation Card */
+  /* Bottom Navigation Card (Orders first) */
   .bottom-sticky {
     position: fixed;
     bottom: 0;
@@ -700,23 +718,47 @@
     border-radius: 16px;
     box-shadow: 0 6px 20px rgba(20, 29, 32, 0.08);
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    padding: 6px 4px;
+    grid-template-columns: repeat(5, 1fr);
+    padding: 6px 3px;
   }
   .bottom-card a {
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    font-size: 11px;
+    font-size: 10px;
     font-weight: 700;
     color: var(--muted);
     gap: 2px;
-    padding: 4px 2px;
+    padding: 4px 1px;
     border-radius: 10px;
+    white-space: nowrap;
   }
+  .bottom-card a { position: relative; }
   .bottom-card a.active { color: var(--orange); background: var(--orange-soft); }
-  .b-ico { font-size: 17px; line-height: 1.1; }
+  .b-ico { font-size: 16px; line-height: 1.1; position: relative; display: inline-flex; align-items: center; justify-content: center; }
+  .bottom-card .cart-badge {
+    position: absolute;
+    top: -6px;
+    right: -13px;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 4px;
+    border-radius: 999px;
+    background: #ef4444;
+    color: #ffffff;
+    border: 2px solid #ffffff;
+    font-size: 10px;
+    font-weight: 900;
+    line-height: 1;
+    display: inline-grid;
+    place-items: center;
+    box-shadow: 0 2px 6px rgba(239, 68, 68, 0.45);
+    transition: transform .18s ease;
+  }
+  .bottom-card .cart-badge.bump {
+    transform: scale(1.28);
+  }
 
   .toast {
     position: fixed;
@@ -878,18 +920,7 @@
     <div id="categories" class="cat-slider"></div>
   </section>
 
-  <!-- Featured Products (Workshop Essentials) -->
-  <section class="section" id="products" aria-labelledby="prodhead">
-    <div class="sectionhead">
-      <h2 id="prodhead">Workshop essentials</h2>
-      <a href="products.html" class="subaction">See full catalog →</a>
-    </div>
-    <div id="grid" class="productgrid">
-      <div class="empty">Loading products…</div>
-    </div>
-  </section>
-
-  <!-- Services Section: NO pre-populated categories; strictly shows categories & services added from Admin -->
+  <!-- Services Section: 3 per row on mobile (2 rows of 3), categories strictly from Admin -->
   <section class="section" id="services-section" aria-labelledby="srvhead">
     <div class="sectionhead">
       <h2 id="srvhead">Services</h2>
@@ -900,6 +931,17 @@
       <div class="srv-stack" id="srvStack">
         <div class="empty">Admin se service category aur service add karein.</div>
       </div>
+    </div>
+  </section>
+
+  <!-- Featured Products (Workshop Essentials) below Services -->
+  <section class="section" id="products" aria-labelledby="prodhead">
+    <div class="sectionhead">
+      <h2 id="prodhead">Workshop essentials</h2>
+      <a href="products.html" class="subaction">See full catalog →</a>
+    </div>
+    <div id="grid" class="productgrid">
+      <div class="empty">Loading products…</div>
     </div>
   </section>
 
@@ -947,13 +989,15 @@
   <span>📞</span>
 </a>
 
+<!-- Bottom Navigation Card: Orders first, then Home, Products, Services, Cart -->
 <div class="bottom-sticky">
   <div class="wrap">
     <nav class="bottom-card">
-      <a href="index.html" class="active"><span class="b-ico">🏠</span><span>Home</span></a>
-      <a href="products.html"><span class="b-ico">📦</span><span>Products</span></a>
-      <a href="servicesproduct.html"><span class="b-ico">🛠️</span><span>Services</span></a>
-      <a href="cart.html"><span class="b-ico">🛒</span><span>Cart (<span class="js-cart-count">0</span>)</span></a>
+      <a href="index.html" class="active"><span class="b-ico">&#127968;</span><span>Home</span></a>
+      <a href="products.html"><span class="b-ico">&#128230;</span><span>Products</span></a>
+      <a href="order-status.html"><span class="b-ico">&#129534;</span><span>Orders</span></a>
+      <a href="servicesproduct.html"><span class="b-ico">&#128736;&#65039;</span><span>Services</span></a>
+      <a href="cart.html" id="bottomCartNav"><span class="b-ico">&#128722;<span class="cart-badge js-cart-count">0</span></span><span>Cart</span></a>
     </nav>
   </div>
 </div>
@@ -1007,15 +1051,24 @@
       id: product.id,
       name: product.name,
       price: Number(product.price) || 0,
+      gst: Number(product.gst ?? 18),
       unit: product.unit || "Per piece",
       image: product.image || "",
       qty: 1
     });
     saveCart(cart);
   }
-  function updateCartBadge() {
+  function updateCartBadge(highlight = false) {
     const count = getCart().reduce((s, i) => s + (i.qty || 1), 0);
-    document.querySelectorAll(".js-cart-count").forEach(el => { el.textContent = count; });
+    document.querySelectorAll(".js-cart-count").forEach(el => {
+      el.textContent = count;
+      if (highlight && el.classList.contains("cart-badge")) {
+        el.classList.remove("bump");
+        void el.offsetWidth;
+        el.classList.add("bump");
+        setTimeout(() => el.classList.remove("bump"), 350);
+      }
+    });
   }
   function showToast(msg) {
     const t = document.getElementById("toast");
@@ -1232,7 +1285,7 @@
     renderServiceCats();
   }, () => {});
 
-  // Services: Strictly NO pre-populated categories; only what is added from Admin
+  // Services: strictly from Admin, 3 per row on mobile
   let adminSrvCats = [];
   let activeSrvCat = "";
   let allServices = [];
@@ -1253,11 +1306,7 @@
     box.onclick = e => {
       const b = e.target.closest("[data-srvcat]");
       if (!b) return;
-      if (activeSrvCat.toLowerCase() === b.dataset.srvcat.toLowerCase()) {
-        activeSrvCat = "";
-      } else {
-        activeSrvCat = b.dataset.srvcat;
-      }
+      activeSrvCat = activeSrvCat.toLowerCase() === b.dataset.srvcat.toLowerCase() ? "" : b.dataset.srvcat;
       renderServiceCats();
       renderServices();
     };
@@ -1358,7 +1407,7 @@
     window.open(`https://wa.me/${storeWhatsapp}?text=${encodeURIComponent(lines.join("\n"))}`, "_blank");
   };
 
-  // Products Grid
+  // Products Grid (Direct navigation to product.html?id=...)
   let allProducts = [];
   const grid = document.getElementById("grid");
 
@@ -1406,6 +1455,7 @@
         const prod = allProducts.find(x => x.id === btn.dataset.add);
         if (!prod) return;
         addToCart(prod);
+        updateCartBadge(true);
         showToast(`${prod.name} cart mein add ho gaya!`);
       };
     });
