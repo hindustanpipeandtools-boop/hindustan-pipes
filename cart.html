@@ -1,3 +1,15 @@
+
+
+
+
+Divine Batteries
+Pro
+
+
+cart_fixed
+
+Export
+
 <!doctype html>
 <html lang="en-IN">
 <head>
@@ -64,7 +76,6 @@
     .wrap { width: calc(100% - 6%); }
   }
 
-  /* Header */
   .top-header {
     position: sticky;
     top: 0;
@@ -75,12 +86,7 @@
     padding: 10px 0;
     box-shadow: 0 4px 14px rgba(20, 29, 32, 0.05);
   }
-  .head-row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-  }
+  .head-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
   .logo { display: inline-flex; align-items: center; gap: 10px; min-width: 0; }
   .brandmark {
     width: 38px; height: 38px; border-radius: 10px;
@@ -94,89 +100,56 @@
 
   .head-actions { display: flex; align-items: center; gap: 8px; }
   .pill-link {
-    background: #f3f4ee;
-    border: 1px solid var(--line);
-    border-radius: 9px;
-    padding: 7px 11px;
-    font-size: 12px;
-    font-weight: 800;
-    white-space: nowrap;
+    background: #f3f4ee; border: 1px solid var(--line); border-radius: 9px;
+    padding: 7px 11px; font-size: 12px; font-weight: 800; white-space: nowrap;
   }
 
   main { padding: 16px 0 32px; }
   .page-title { font-size: clamp(1.3rem, 2.2vw, 1.75rem); font-weight: 900; margin-bottom: 14px; }
 
-  .cart-layout {
-    display: grid;
-    grid-template-columns: 1.25fr 1fr;
-    gap: 18px;
-    align-items: start;
-  }
+  .cart-layout { display: grid; grid-template-columns: 1.25fr 1fr; gap: 18px; align-items: start; }
 
   .card {
-    background: #fff;
-    border: 1px solid var(--line);
-    border-radius: 16px;
-    padding: 16px;
-    box-shadow: var(--shadow);
+    background: #fff; border: 1px solid var(--line); border-radius: 16px;
+    padding: 16px; box-shadow: var(--shadow);
   }
   .card h2 {
-    font-size: 16px;
-    font-weight: 900;
-    margin-bottom: 12px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
+    font-size: 16px; font-weight: 900; margin-bottom: 12px;
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
   }
 
-  /* Cart Items */
   .cart-list { display: flex; flex-direction: column; gap: 12px; }
   .cart-item {
-    display: grid;
-    grid-template-columns: 72px 1fr auto;
-    gap: 12px;
-    align-items: center;
-    padding: 10px;
-    background: #fafbf7;
-    border: 1px solid var(--line);
-    border-radius: 12px;
+    display: grid; grid-template-columns: 72px 1fr auto; gap: 12px;
+    align-items: center; padding: 10px; background: #fafbf7;
+    border: 1px solid var(--line); border-radius: 12px;
   }
   .cart-item img {
-    width: 72px; height: 72px;
-    object-fit: contain;
-    background: #fff;
-    border: 1px solid var(--line);
-    border-radius: 10px;
-    padding: 4px;
+    width: 72px; height: 72px; object-fit: contain; background: #fff;
+    border: 1px solid var(--line); border-radius: 10px; padding: 4px;
   }
   .ci-info { min-width: 0; }
   .ci-name {
     font-size: 14px; font-weight: 800; color: var(--ink);
     line-height: 1.3; word-break: break-word; overflow-wrap: anywhere;
   }
-  .ci-unit { font-size: 11px; color: var(--muted); margin-top: 2px; }
-  .ci-price { font-size: 15px; font-weight: 900; color: var(--ink); margin-top: 4px; }
-
-  .ci-controls {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-end;
-    gap: 8px;
+  .ci-meta-row { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin-top: 3px; }
+  .ci-unit { font-size: 11px; color: var(--muted); }
+  .gst-tag {
+    font-size: 10px; font-weight: 800; background: #eef2ff; color: #3730a3;
+    border: 1px solid #c7d2fe; border-radius: 999px; padding: 1px 7px; white-space: nowrap;
   }
+  .ci-price { font-size: 15px; font-weight: 900; color: var(--ink); margin-top: 4px; }
+  .ci-tax-note { font-size: 11px; color: var(--muted); }
+
+  .ci-controls { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
   .qty-box {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    background: #fff;
-    border: 1px solid var(--line);
-    border-radius: 9px;
-    padding: 3px 6px;
+    display: inline-flex; align-items: center; gap: 6px; background: #fff;
+    border: 1px solid var(--line); border-radius: 9px; padding: 3px 6px;
   }
   .qty-btn {
-    width: 26px; height: 26px; border-radius: 6px;
-    background: #f3f4ee; font-weight: 900; font-size: 15px;
-    display: grid; place-items: center;
+    width: 26px; height: 26px; border-radius: 6px; background: #f3f4ee;
+    font-weight: 900; font-size: 15px; display: grid; place-items: center;
   }
   .qty-val { min-width: 22px; text-align: center; font-weight: 900; font-size: 13px; }
   .rm-btn {
@@ -184,140 +157,90 @@
     background: #fee2e2; padding: 4px 8px; border-radius: 6px;
   }
 
-  .empty-cart {
-    text-align: center;
-    padding: 32px 16px;
-    color: var(--muted);
-  }
+  .empty-cart { text-align: center; padding: 32px 16px; color: var(--muted); }
   .empty-cart .big-ico { font-size: 40px; margin-bottom: 8px; }
 
-  /* Bill Summary */
+  /* Bill Summary with Clear GST Breakdown */
   .bill-rows {
-    margin-top: 14px;
-    border-top: 1px dashed var(--line);
-    padding-top: 12px;
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    font-size: 13px;
+    margin-top: 14px; border-top: 1px dashed var(--line); padding-top: 12px;
+    display: flex; flex-direction: column; gap: 7px; font-size: 13px;
   }
-  .bill-row { display: flex; justify-content: space-between; align-items: center; }
+  .bill-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .bill-row.tax-sub { color: #374151; font-size: 12px; }
+  .bill-gst-box {
+    background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px;
+    padding: 8px 10px; display: flex; flex-direction: column; gap: 4px;
+  }
   .bill-total {
     font-size: 17px; font-weight: 900; color: var(--ink);
-    border-top: 1px solid var(--line);
-    padding-top: 8px; margin-top: 4px;
+    border-top: 1px solid var(--line); padding-top: 8px; margin-top: 4px;
   }
 
-  /* Address Form */
-  .form-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
-  }
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
   .field-wrap { display: flex; flex-direction: column; gap: 4px; margin-bottom: 10px; }
   .field-wrap label { font-size: 12px; font-weight: 800; color: #374151; }
   .field {
-    width: 100%;
-    padding: 10px 12px;
-    border: 1px solid var(--line);
-    border-radius: 10px;
-    background: #fff;
-    outline: none;
-    font-size: 14px;
-    color: var(--ink);
+    width: 100%; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px;
+    background: #fff; outline: none; font-size: 14px; color: var(--ink);
   }
   .field:focus { border-color: var(--orange); box-shadow: 0 0 0 3px rgba(255, 115, 60, 0.12); }
 
   .saved-addr-pill {
-    display: none;
-    background: var(--orange-soft);
-    border: 1px solid var(--orange);
-    color: var(--orange-dark);
-    font-size: 12px;
-    font-weight: 700;
-    border-radius: 10px;
-    padding: 8px 11px;
-    margin-bottom: 12px;
-    justify-content: space-between;
-    align-items: center;
-    gap: 8px;
+    display: none; background: var(--orange-soft); border: 1px solid var(--orange);
+    color: var(--orange-dark); font-size: 12px; font-weight: 700; border-radius: 10px;
+    padding: 8px 11px; margin-bottom: 12px; justify-content: space-between; align-items: center; gap: 8px;
   }
 
   .btn {
-    border-radius: 10px;
-    min-height: 44px;
-    padding: 10px 16px;
-    font-size: 14px;
-    font-weight: 800;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-    width: 100%;
+    border-radius: 10px; min-height: 44px; padding: 10px 16px; font-size: 14px; font-weight: 800;
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px; width: 100%;
   }
   .btn:disabled { opacity: .6; cursor: not-allowed; }
   .btn-primary { background: var(--orange); color: #fff; }
   .btn-wa { background: var(--wa); color: #fff; margin-top: 8px; }
-  .btn-outline { background: #fff; border: 1px solid var(--line); color: var(--ink); width: auto; min-height: 34px; padding: 6px 10px; font-size: 12px; }
+  .btn-outline {
+    background: #fff; border: 1px solid var(--line); color: var(--ink);
+    width: auto; min-height: 34px; padding: 6px 10px; font-size: 12px;
+  }
 
   .order-success {
-    display: none;
-    text-align: center;
-    padding: 24px 16px;
-    background: #f0fdf4;
-    border: 1px solid #86efac;
-    border-radius: 14px;
-    color: #14532d;
+    display: none; text-align: center; padding: 24px 16px; background: #f0fdf4;
+    border: 1px solid #86efac; border-radius: 14px; color: #14532d;
   }
   .order-success h3 { font-size: 18px; margin-bottom: 6px; }
 
-  /* Bottom Nav */
   .bottom-sticky {
-    position: fixed;
-    bottom: 0; left: 0; right: 0;
-    z-index: 45;
-    padding: 6px 0 10px;
+    position: fixed; bottom: 0; left: 0; right: 0; z-index: 45; padding: 6px 0 10px;
     background: linear-gradient(to top, rgba(246,247,242,0.98), rgba(246,247,242,0.82) 75%, transparent);
     backdrop-filter: blur(8px);
   }
   .bottom-card {
-    background: #fff;
-    border: 1px solid var(--line);
-    border-radius: 16px;
+    background: #fff; border: 1px solid var(--line); border-radius: 16px;
     box-shadow: 0 6px 20px rgba(20, 29, 32, 0.08);
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    padding: 6px 4px;
+    display: grid; grid-template-columns: repeat(4, 1fr); padding: 6px 4px;
   }
   .bottom-card a {
     display: flex; flex-direction: column; align-items: center; justify-content: center;
-    font-size: 11px; font-weight: 700; color: var(--muted); gap: 2px;
-    padding: 4px 2px; border-radius: 10px;
+    font-size: 11px; font-weight: 700; color: var(--muted); gap: 2px; padding: 4px 2px; border-radius: 10px;
   }
   .bottom-card a.active { color: var(--orange); background: var(--orange-soft); }
   .b-ico { font-size: 17px; line-height: 1.1; }
 
   .toast {
     position: fixed; bottom: 88px; left: 50%; transform: translate(-50%, 10px);
-    opacity: 0; pointer-events: none; z-index: 80;
-    background: var(--dark); color: #fff; border-radius: 999px;
-    padding: 9px 18px; font-size: 13px; font-weight: 700; transition: .18s;
+    opacity: 0; pointer-events: none; z-index: 80; background: var(--dark); color: #fff;
+    border-radius: 999px; padding: 9px 18px; font-size: 13px; font-weight: 700; transition: .18s;
   }
   .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
-  @media (max-width: 860px) {
-    .cart-layout { grid-template-columns: 1fr; }
-  }
+  @media (max-width: 860px) { .cart-layout { grid-template-columns: 1fr; } }
   @media (max-width: 560px) {
     .form-grid { grid-template-columns: 1fr; }
     .cart-item { grid-template-columns: 60px 1fr; }
     .cart-item img { width: 60px; height: 60px; }
     .ci-controls {
-      grid-column: 1 / -1;
-      flex-direction: row;
-      justify-content: space-between;
-      align-items: center;
-      width: 100%;
+      grid-column: 1 / -1; flex-direction: row; justify-content: space-between;
+      align-items: center; width: 100%;
     }
     .pill-link { padding: 6px 8px; font-size: 11px; }
   }
@@ -354,7 +277,7 @@
   </div>
 
   <div class="cart-layout" id="cartLayout">
-    <!-- Left: Cart Items + Bill -->
+    <!-- Left: Cart Items + Bill Summary (With GST Breakdown) -->
     <section class="card">
       <h2>
         <span>Selected Items (<span class="js-cart-count">0</span>)</span>
@@ -363,9 +286,16 @@
       <div class="cart-list" id="cartList"></div>
 
       <div class="bill-rows" id="billBox" style="display:none">
-        <div class="bill-row"><span>Items Subtotal</span><strong id="subTotal">₹0</strong></div>
+        <div class="bill-gst-box">
+          <div class="bill-row tax-sub"><span>Taxable Value (Excl. GST)</span><span id="taxableTotal">₹0.00</span></div>
+          <div class="bill-row tax-sub"><span>CGST Included</span><span id="cgstTotal">₹0.00</span></div>
+          <div class="bill-row tax-sub"><span>SGST Included</span><span id="sgstTotal">₹0.00</span></div>
+          <div class="bill-row" style="font-size:12px;font-weight:800;color:#3730a3">
+            <span>Total GST Included</span><span id="gstTotal">₹0.00</span>
+          </div>
+        </div>
         <div class="bill-row"><span>Delivery Charges</span><span style="color:var(--green);font-weight:800">As per location</span></div>
-        <div class="bill-row bill-total"><span>Total Amount</span><span id="grandTotal">₹0</span></div>
+        <div class="bill-row bill-total"><span>Grand Total (Incl. GST)</span><span id="grandTotal">₹0.00</span></div>
       </div>
     </section>
 
@@ -464,6 +394,7 @@
   const db = getFirestore(app);
 
   let storeWhatsapp = "918840364550";
+  let liveGstMap = {}; // Maps product ID -> live GST %
 
   function getCart() {
     try { return JSON.parse(localStorage.getItem("hpf_cart") || "[]"); } catch (_) { return []; }
@@ -479,6 +410,39 @@
     t.classList.add("show");
     clearTimeout(window.__toastT);
     window.__toastT = setTimeout(() => t.classList.remove("show"), 2400);
+  }
+
+  function getItemGst(item) {
+    if (item && item.gst !== undefined && item.gst !== null && item.gst !== "") {
+      return Number(item.gst);
+    }
+    if (item && item.id && liveGstMap[item.id] !== undefined) {
+      return Number(liveGstMap[item.id]);
+    }
+    return 18;
+  }
+
+  function calculateBill(cart) {
+    let taxableTotal = 0;
+    let gstTotal = 0;
+    let grandTotal = 0;
+    cart.forEach(item => {
+      const qty = Number(item.qty) || 1;
+      const price = Number(item.price) || 0;
+      const gstRate = getItemGst(item);
+      const lineAmt = price * qty;
+      const taxable = lineAmt / (1 + gstRate / 100);
+      const taxAmt = lineAmt - taxable;
+      taxableTotal += taxable;
+      gstTotal += taxAmt;
+      grandTotal += lineAmt;
+    });
+    return {
+      taxableTotal: +taxableTotal.toFixed(2),
+      gstTotal: +gstTotal.toFixed(2),
+      halfGst: +(gstTotal / 2).toFixed(2),
+      grandTotal: +grandTotal.toFixed(2)
+    };
   }
 
   // Theme & Logo Sync
@@ -509,7 +473,17 @@
     if (cfg.whatsapp) storeWhatsapp = String(cfg.whatsapp).replace(/\D/g, "");
   }, () => {});
 
-  // Load saved address from localStorage
+  // Live GST Sync from Products
+  onSnapshot(collection(db, "products"), snap => {
+    snap.docs.forEach(d => {
+      const data = d.data();
+      if (data && !data._init) {
+        liveGstMap[d.id] = Number(data.gst ?? 18);
+      }
+    });
+    renderCart();
+  }, () => {});
+
   function loadSavedAddress() {
     try {
       const addr = JSON.parse(localStorage.getItem("hpf_address") || "null");
@@ -557,18 +531,24 @@
       return;
     }
 
-    let subtotal = 0;
     listEl.innerHTML = cart.map((item, idx) => {
-      const qty = item.qty || 1;
-      const lineTotal = (Number(item.price) || 0) * qty;
-      subtotal += lineTotal;
+      const qty = Number(item.qty) || 1;
+      const price = Number(item.price) || 0;
+      const gstRate = getItemGst(item);
+      const lineTotal = price * qty;
+      const taxable = lineTotal / (1 + gstRate / 100);
+      const taxAmt = lineTotal - taxable;
       return `
         <div class="cart-item">
           <img src="${item.image || ""}" alt="${item.name || "Item"}">
           <div class="ci-info">
             <div class="ci-name">${item.name || "Product"}</div>
-            <div class="ci-unit">${item.unit || "Per piece"}</div>
-            <div class="ci-price">₹${item.price || 0} × ${qty} = ₹${lineTotal}</div>
+            <div class="ci-meta-row">
+              <span class="ci-unit">${item.unit || "Per piece"}</span>
+              <span class="gst-tag">GST ${gstRate}%</span>
+            </div>
+            <div class="ci-price">₹${price.toFixed(2)} × ${qty} = ₹${lineTotal.toFixed(2)}</div>
+            <div class="ci-tax-note">Taxable: ₹${taxable.toFixed(2)} · GST incl.: ₹${taxAmt.toFixed(2)}</div>
           </div>
           <div class="ci-controls">
             <div class="qty-box">
@@ -582,8 +562,12 @@
       `;
     }).join("");
 
-    document.getElementById("subTotal").textContent = `₹${subtotal}`;
-    document.getElementById("grandTotal").textContent = `₹${subtotal}`;
+    const bill = calculateBill(cart);
+    document.getElementById("taxableTotal").textContent = `₹${bill.taxableTotal.toFixed(2)}`;
+    document.getElementById("cgstTotal").textContent = `₹${bill.halfGst.toFixed(2)}`;
+    document.getElementById("sgstTotal").textContent = `₹${bill.halfGst.toFixed(2)}`;
+    document.getElementById("gstTotal").textContent = `₹${bill.gstTotal.toFixed(2)}`;
+    document.getElementById("grandTotal").textContent = `₹${bill.grandTotal.toFixed(2)}`;
     billBox.style.display = "flex";
 
     listEl.querySelectorAll("[data-dec]").forEach(btn => {
@@ -638,7 +622,7 @@
     return { customerName, phone, house, area, address: fullAddress, city, pincode, state, paymentMethod };
   }
 
-  function buildWhatsAppMessage(info, cart, total) {
+  function buildWhatsAppMessage(info, cart, bill) {
     const lines = [
       "Hello Hindustan Pipes & Tools, mera naya order hai:",
       "",
@@ -650,9 +634,16 @@
       "Items:"
     ];
     cart.forEach(i => {
-      lines.push(`- ${i.name} ×${i.qty || 1} = ₹${(Number(i.price) || 0) * (i.qty || 1)}`);
+      const gstRate = getItemGst(i);
+      const lineTotal = (Number(i.price) || 0) * (Number(i.qty) || 1);
+      lines.push(`- ${i.name} ×${i.qty || 1} (GST ${gstRate}%) = ₹${lineTotal.toFixed(2)}`);
     });
-    lines.push("", `Total Amount: ₹${total}`);
+    lines.push(
+      "",
+      `Taxable Value: ₹${bill.taxableTotal.toFixed(2)}`,
+      `GST Included (CGST+SGST): ₹${bill.gstTotal.toFixed(2)}`,
+      `Grand Total: ₹${bill.grandTotal.toFixed(2)}`
+    );
     return lines.join("\n");
   }
 
@@ -670,17 +661,14 @@
 
     try {
       const info = readAddressForm();
-      const total = cart.reduce((s, i) => s + (Number(i.price) || 0) * (i.qty || 1), 0);
+      const bill = calculateBill(cart);
+      const normalizedItems = cart.map(i => ({ ...i, gst: getItemGst(i) }));
 
-      // Save address for next time
       localStorage.setItem("hpf_cname", info.customerName);
       localStorage.setItem("hpf_cphone", info.phone);
       localStorage.setItem("hpf_address", JSON.stringify({
-        house: info.house,
-        area: info.area,
-        city: info.city,
-        pincode: info.pincode,
-        state: info.state
+        house: info.house, area: info.area, city: info.city,
+        pincode: info.pincode, state: info.state
       }));
 
       await addDoc(collection(db, "orders"), {
@@ -691,19 +679,21 @@
         state: info.state,
         pincode: info.pincode,
         paymentMethod: info.paymentMethod,
-        items: cart,
-        total,
+        items: normalizedItems,
+        taxableTotal: bill.taxableTotal,
+        gstTotal: bill.gstTotal,
+        total: bill.grandTotal,
         status: "Pending",
         createdAt: serverTimestamp()
       });
 
-      const waUrl = `https://wa.me/${storeWhatsapp}?text=${encodeURIComponent(buildWhatsAppMessage(info, cart, total))}`;
+      const waUrl = `https://wa.me/${storeWhatsapp}?text=${encodeURIComponent(buildWhatsAppMessage(info, normalizedItems, bill))}`;
       localStorage.setItem("hpf_cart", "[]");
       renderCart();
 
       document.getElementById("cartLayout").style.display = "none";
       document.getElementById("orderSuccessMsg").textContent =
-        `Shukriya ${info.customerName}! Aapka ₹${total} ka order receive ho gaya hai.`;
+        `Shukriya ${info.customerName}! Aapka ₹${bill.grandTotal.toFixed(2)} (incl. ₹${bill.gstTotal.toFixed(2)} GST) ka order receive ho gaya hai.`;
       document.getElementById("orderSuccess").style.display = "block";
       showToast("Order placed successfully!");
       window.open(waUrl, "_blank");
@@ -723,8 +713,9 @@
       showToast("Kripya apna Naam aur Phone Number daalein.");
       return;
     }
-    const total = cart.reduce((s, i) => s + (Number(i.price) || 0) * (i.qty || 1), 0);
-    window.open(`https://wa.me/${storeWhatsapp}?text=${encodeURIComponent(buildWhatsAppMessage(info, cart, total))}`, "_blank");
+    const bill = calculateBill(cart);
+    const normalizedItems = cart.map(i => ({ ...i, gst: getItemGst(i) }));
+    window.open(`https://wa.me/${storeWhatsapp}?text=${encodeURIComponent(buildWhatsAppMessage(info, normalizedItems, bill))}`, "_blank");
   };
 
   renderCart();
