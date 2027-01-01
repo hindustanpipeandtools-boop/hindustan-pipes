@@ -1,246 +1,1035 @@
 <!doctype html>
 <html lang="en-IN">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#f36931">
-  <title>Hindustan Pipes Fitting | Hardware Store</title>
-  <style>
-    :root{--ink:#191d1c;--muted:#606660;--line:#dedfd8;--orange:#ff733c;--rust:#ae3c13;--paper:#fafaf6}
-    *{box-sizing:border-box}
-    body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.45 system-ui,-apple-system,sans-serif}
-    header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
-    .wrap{max-width:1280px;width:calc(100% - 32px);margin:auto}
-    .top{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 0;flex-wrap:wrap}
-    .logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit}
-    .mark{width:38px;height:38px;border-radius:9px;background:var(--orange);display:grid;place-items:center;color:#fff;font-weight:900;font-size:18px}
-    .search{flex:1;min-width:200px;max-width:460px;display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#f5f6f1}
-    .search input{flex:1;border:0;background:none;padding:10px 12px;font-size:15px;outline:none}
-    .actions{display:flex;gap:10px;align-items:center}
-    .btn{border:0;border-radius:8px;padding:9px 14px;font-weight:700;cursor:pointer;font-size:14px}
-    .btn-dark{background:#202522;color:#fff}
-    .btn-orange{background:var(--orange);color:#171d19}
-    .hero{margin:20px 0;background:#141d20;color:#fff;border-radius:14px;padding:34px 28px;display:flex;flex-direction:column;gap:10px}
-    .hero h1{margin:0;font-size:clamp(28px,4vw,46px);line-height:1.05}
-    .hero h1 span{color:var(--orange)}
-    .cats{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px;margin:18px 0}
-    .cat{border:1px solid var(--line);background:#fff;padding:8px 16px;border-radius:999px;font-weight:600;cursor:pointer;white-space:nowrap}
-    .cat.active{background:var(--orange);border-color:var(--orange);color:#171d19}
-    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;margin-bottom:40px}
-    .card{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
-    .card img{width:100%;height:170px;object-fit:contain;padding:12px;background:#fff}
-    .cbody{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
-    .dept{font-size:11px;font-weight:700;text-transform:uppercase;color:#66705f;letter-spacing:.06em}
-    .title{font-weight:700;font-size:16px}
-    .price-row{margin-top:auto;display:flex;align-items:center;justify-content:space-between;padding-top:10px}
-    .price{font-size:19px;font-weight:800}
-    .old{font-size:13px;color:var(--muted);text-decoration:line-through;margin-left:5px}
-    footer{border-top:1px solid var(--line);padding:20px 0;color:var(--muted);font-size:13px}
-    dialog{border:0;border-radius:14px;padding:0;width:min(440px,calc(100% - 24px));box-shadow:0 18px 50px #0003}
-    dialog::backdrop{background:#0008}
-    .dhead{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:1px solid var(--line)}
-    .dbody{padding:16px 18px}
-    .citem{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);gap:10px}
-    input.field{width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;margin-bottom:10px;font-size:14px}
-    .empty{grid-column:1/-1;text-align:center;padding:40px;background:#fff;border:1px solid var(--line);border-radius:12px;color:var(--muted)}
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f36931">
+<meta name="description" content="Hindustan Pipes & Tools — Latouche Road, Bansmandi Main Chauraha, Kanpur.">
+<title>Hindustan Pipes &amp; Tools | Hardware Store Kanpur</title>
+<style>
+  :root {
+    --ink: #181c1b;
+    --muted: #626862;
+    --line: #e2e5dd;
+    --paper: #f5f6f1;
+    --card: #ffffff;
+    --dark: #141d20;
+    --orange: #ff733c;
+    --orange-dark: #df5018;
+    --rust: #ae3c13;
+    --wa: #25d366;
+    --green: #16a34a;
+    --blinkit-yellow: #f8cb46;
+    --shadow: 0 10px 26px rgba(20, 29, 32, 0.08);
+    --nav-card-shadow: 0 6px 20px rgba(20, 29, 32, 0.07);
+    --display: "Arial Narrow", "Impact", system-ui, sans-serif;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 20px; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font: 15px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    padding-bottom: 84px;
+  }
+  a { color: inherit; text-decoration: none; }
+  button, input, select { font: inherit; }
+  button { cursor: pointer; color: inherit; border: none; background: none; }
+  h1, h2, h3, p { margin: 0; }
+  h2 { font-size: clamp(1.3rem, 2.1vw, 1.8rem); line-height: 1.15; letter-spacing: -.03em; }
+  svg.icon { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+
+  .wrap { max-width: 1400px; width: calc(100% - 6%); margin: auto; }
+
+  /* Blinkit Android-Style Top Navigation Card */
+  .blinkit-top-sticky {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    padding: 10px 0 6px;
+    background: linear-gradient(to bottom, rgba(245,246,241,0.96), rgba(245,246,241,0.75) 80%, transparent);
+    backdrop-filter: blur(8px);
+  }
+  .nav-card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 10px 14px;
+    box-shadow: var(--nav-card-shadow);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .nav-card-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .nav-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+  }
+  .logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+  }
+  .brandmark {
+    width: 38px;
+    height: 38px;
+    border-radius: 11px;
+    background: var(--orange);
+    display: grid;
+    place-items: center;
+    transform: rotate(-2deg);
+    box-shadow: 0 5px 12px rgba(255, 115, 60, 0.28);
+  }
+  .brandmark svg { width: 24px; height: 24px; fill: #141d20; }
+  .word { display: flex; flex-direction: column; }
+  .word strong { font: 800 21px/0.92 var(--display); letter-spacing: -.02em; }
+  .word small { font: 700 9px/1.2 system-ui, sans-serif; letter-spacing: .18em; color: var(--muted); margin-top: 2px; }
+
+  .nav-quick-icons {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-left: 4px;
+  }
+  .quick-chip {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: #f5f6f0;
+    border: 1px solid var(--line);
+    color: var(--ink);
+    transition: background .15s, border-color .15s;
+  }
+  .quick-chip:hover { background: #fff2e8; border-color: #f3b598; color: var(--rust); }
+
+  /* Cart Icon Only + Auto Counter */
+  .cart-icon-btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    background: var(--dark);
+    color: #fff;
+    flex: none;
+    transition: transform .15s, background .15s;
+  }
+  .cart-icon-btn:hover { background: #233136; }
+  .cart-icon-btn:active { transform: scale(.96); }
+  .cart-badge {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    min-width: 21px;
+    height: 21px;
+    padding: 0 5px;
+    border-radius: 999px;
+    background: var(--blinkit-yellow);
+    color: #141d20;
+    border: 2px solid #fff;
+    font-size: 11px;
+    font-weight: 900;
+    display: inline-grid;
+    place-items: center;
+    line-height: 1;
+  }
+
+  /* Search Bar inside Top Card */
+  .search-wrap {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #f4f5ef;
+    border: 1px solid #dfe2d8;
+    border-radius: 11px;
+    padding: 4px 6px 4px 12px;
+    height: 42px;
+    width: 100%;
+  }
+  .search-wrap:focus-within {
+    background: #fff;
+    border-color: var(--orange);
+    box-shadow: 0 0 0 3px rgba(255, 115, 60, 0.14);
+  }
+  .search-wrap input {
+    flex: 1;
+    min-width: 0;
+    border: 0;
+    background: transparent;
+    outline: none;
+    font-size: 14px;
+    color: var(--ink);
+  }
+  .search-submit {
+    background: var(--orange);
+    color: #141d20;
+    font-weight: 800;
+    font-size: 13px;
+    padding: 0 15px;
+    height: 32px;
+    border-radius: 8px;
+  }
+  .search-submit:hover { background: #ff8757; }
+
+  main { padding: 14px 0 36px; }
+
+  /* Hero Banner Carousel (customizable from Admin) */
+  .hero {
+    isolation: isolate;
+    position: relative;
+    overflow: hidden;
+    border-radius: 16px;
+    background: var(--dark);
+    color: #fff;
+    min-height: 290px;
+    display: flex;
+    align-items: center;
+    box-shadow: var(--shadow);
+  }
+  .hero-media {
+    position: absolute;
+    z-index: -3;
+    inset: 0;
+    background: #141d20 center/cover no-repeat;
+    transition: background-image .35s ease;
+  }
+  .hero::before {
+    content: "";
+    position: absolute;
+    z-index: -2;
+    inset: 0;
+    background: linear-gradient(90deg, #141d20 0%, rgba(20, 29, 32, 0.92) 45%, rgba(20, 29, 32, 0.42) 80%, rgba(20, 29, 32, 0.15) 100%);
+  }
+  .herocopy { padding: 28px clamp(20px, 4vw, 52px); max-width: 620px; }
+  .eyebrow {
+    color: #ffad84;
+    text-transform: uppercase;
+    font-size: 11px;
+    letter-spacing: .13em;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .eyebrow::before { content: ""; width: 22px; height: 3px; background: #ff8049; }
+  h1 {
+    font: 800 clamp(36px, 4.8vw, 64px)/0.95 var(--display);
+    letter-spacing: -.02em;
+    text-transform: uppercase;
+  }
+  h1 span { display: block; color: #ff8049; }
+  .sub { margin: 12px 0 18px; color: #dee3df; font-size: 14px; max-width: 460px; }
+  .primary {
+    border-radius: 8px;
+    background: var(--orange);
+    min-height: 40px;
+    color: #141d20;
+    padding: 8px 16px;
+    font-weight: 800;
+    font-size: 13px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+  .primary:hover { background: #ff8b5c; }
+  .slidecontrols {
+    position: absolute;
+    right: 18px;
+    bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    z-index: 3;
+  }
+  .slidecontrols button.arrow {
+    border: 1px solid #ffffff66;
+    color: #fff;
+    border-radius: 50%;
+    width: 32px;
+    height: 32px;
+    display: grid;
+    place-items: center;
+    background: rgba(20, 29, 32, 0.72);
+  }
+  .dots { display: flex; gap: 5px; margin-right: 4px; }
+  .dot { width: 8px; height: 8px; border-radius: 999px; background: rgba(255,255,255,0.45); padding: 0; }
+  .dot.active { width: 20px; background: var(--orange); }
+
+  /* Sale Countdown Timer */
+  .timer-strip {
+    margin-top: 16px;
+    background: linear-gradient(135deg, #1b2429, #2f1e16);
+    color: #fff;
+    border-radius: 14px;
+    padding: 13px 18px;
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    border: 1px solid rgba(255, 115, 60, 0.35);
+  }
+  .timer-left strong { display: block; font-size: 16px; }
+  .timer-left small { color: #ffd1bb; font-size: 12px; }
+  .timer-boxes { display: flex; gap: 7px; }
+  .tbox {
+    background: rgba(255,255,255,0.09);
+    border: 1px solid rgba(255,255,255,0.16);
+    border-radius: 9px;
+    min-width: 50px;
+    padding: 5px 7px;
+    text-align: center;
+  }
+  .tbox b { display: block; font-size: 17px; color: #ff8c57; line-height: 1.1; }
+  .tbox span { font-size: 9px; text-transform: uppercase; color: #d1d5db; }
+
+  /* Sections & Categories */
+  .section { margin-top: 26px; }
+  .sectionhead {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+  }
+  .subaction { font-size: 13px; color: var(--rust); font-weight: 700; }
+
+  .catgrid {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .cat {
+    --tint: #eeede3;
+    border: 1px solid #dcded5;
+    background: var(--tint);
+    border-radius: 12px;
+    padding: 10px 8px 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    font-weight: 700;
+    font-size: 13px;
+    text-align: center;
+    transition: transform .16s, border-color .16s;
+  }
+  .cat img {
+    width: 68px;
+    height: 62px;
+    object-fit: contain;
+    mix-blend-mode: multiply;
+  }
+  .cat .cat-fallback {
+    width: 68px;
+    height: 62px;
+    display: grid;
+    place-items: center;
+    font-size: 28px;
+  }
+  .cat:hover { transform: translateY(-3px); border-color: #9da096; }
+  .cat[aria-pressed="true"] { box-shadow: 0 0 0 2px #c45b2a inset; border-color: #c45b2a; }
+  .cat:nth-child(2) { --tint: #eee6db; }
+  .cat:nth-child(3) { --tint: #f4e9d6; }
+  .cat:nth-child(4) { --tint: #efe3d9; }
+  .cat:nth-child(5) { --tint: #e7ecdf; }
+  .cat:nth-child(6) { --tint: #e5eaec; }
+
+  /* Product Grid */
+  .productgrid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 15px;
+  }
+  .pcard {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: box-shadow .18s, border-color .18s, transform .18s;
+  }
+  .pcard:hover { border-color: #b4b8ad; box-shadow: var(--shadow); transform: translateY(-2px); }
+  .picwrap {
+    position: relative;
+    padding: 14px;
+    height: 185px;
+    display: grid;
+    place-items: center;
+    border-bottom: 1px solid #f2f3ee;
+  }
+  .picwrap img { max-height: 154px; width: auto; object-fit: contain; }
+  .discount {
+    position: absolute;
+    left: 10px;
+    top: 10px;
+    background: #ffebdb;
+    color: #943408;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 3px 7px;
+    border-radius: 5px;
+  }
+  .heart-btn {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    border-radius: 50%;
+    width: 32px;
+    height: 32px;
+    background: #f5f6f0;
+    display: grid;
+    place-items: center;
+    color: #586159;
+  }
+  .heart-btn[aria-pressed="true"] { color: #ae3c13; background: #ffebe1; }
+  .heart-btn[aria-pressed="true"] svg { fill: #ff733c; stroke: #ae3c13; }
+
+  .pbody { display: flex; flex-direction: column; flex: 1; padding: 12px 14px 14px; gap: 4px; }
+  .dept { font-size: 11px; font-weight: 800; letter-spacing: .06em; color: #66705f; text-transform: uppercase; }
+  .ptitle { font-size: 15px; font-weight: 700; line-height: 1.3; }
+  .unit { font-size: 12px; color: var(--muted); }
+  .prices { display: flex; align-items: baseline; gap: 6px; margin-top: 6px; }
+  .price { font-size: 19px; font-weight: 800; }
+  .old { font-size: 12px; color: var(--muted); text-decoration: line-through; }
+
+  .btn-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: auto;
+    padding-top: 12px;
+  }
+  .add-btn, .enq-btn {
+    border-radius: 7px;
+    min-height: 36px;
+    font-size: 12px;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+  }
+  .add-btn { border: 1px solid #c95b2d; background: #fff2e8; color: #94380e; }
+  .add-btn:hover { background: #ffe1cc; }
+  .enq-btn { background: var(--wa); color: #fff; }
+  .enq-btn:hover { filter: brightness(0.95); }
+
+  .empty {
+    grid-column: 1 / -1;
+    padding: 36px 20px;
+    text-align: center;
+    background: #fff;
+    border: 1px dashed var(--line);
+    border-radius: 12px;
+    color: var(--muted);
+  }
+
+  /* Dynamic Footer (editable from Admin) */
+  footer {
+    border-top: 1px solid var(--line);
+    background: #fff;
+    padding: 20px 0;
+    color: #5e655d;
+    font-size: 13px;
+    margin-top: 28px;
+  }
+  footer .wrap {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  footer strong { display: block; color: var(--ink); font-size: 15px; }
+
+  /* Enquiry Modal */
+  dialog {
+    border: 0;
+    padding: 0;
+    background: #fff;
+    color: var(--ink);
+    box-shadow: 0 18px 60px rgba(0,0,0,0.24);
+    width: min(400px, calc(100% - 24px));
+    border-radius: 14px;
+  }
+  dialog::backdrop { background: rgba(20, 29, 32, 0.65); }
+  .dhead { display: flex; justify-content: space-between; align-items: center; padding: 14px 18px; border-bottom: 1px solid var(--line); }
+  .dbody { padding: 18px; display: flex; flex-direction: column; gap: 10px; }
+  .dinput {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    outline: none;
+  }
+  .dinput:focus { border-color: var(--orange); }
+
+  /* Floating Circular Call Us Button (Bottom-Left) */
+  .call-fab {
+    position: fixed;
+    left: 16px;
+    bottom: 84px;
+    z-index: 60;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #16a34a, #15803d);
+    color: #fff;
+    display: grid;
+    place-items: center;
+    box-shadow: 0 10px 26px rgba(22, 163, 74, 0.45);
+    border: 3px solid #fff;
+    animation: callPulse 2s infinite;
+  }
+  .call-fab span { font-size: 23px; line-height: 1; }
+  .call-fab-label {
+    position: fixed;
+    left: 80px;
+    bottom: 98px;
+    z-index: 59;
+    background: var(--dark);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 800;
+    padding: 5px 11px;
+    border-radius: 999px;
+    box-shadow: var(--shadow);
+    pointer-events: none;
+  }
+  @keyframes callPulse {
+    0% { box-shadow: 0 0 0 0 rgba(22, 163, 74, 0.55); }
+    70% { box-shadow: 0 0 0 14px rgba(22, 163, 74, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(22, 163, 74, 0); }
+  }
+
+  /* Blinkit Android-Style Bottom Navigation Card */
+  .bottom-sticky {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 45;
+    padding: 6px 0 10px;
+    background: linear-gradient(to top, rgba(245,246,241,0.96), rgba(245,246,241,0.75) 75%, transparent);
+    backdrop-filter: blur(8px);
+  }
+  .bottom-card {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    box-shadow: var(--nav-card-shadow);
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    padding: 6px 4px;
+  }
+  .bottom-card a, .bottom-card button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--muted);
+    gap: 2px;
+    padding: 4px 2px;
+    border-radius: 10px;
+    white-space: nowrap;
+  }
+  .bottom-card a.active, .bottom-card button.active {
+    color: var(--orange-dark);
+    background: #fff3ec;
+  }
+  .b-ico { font-size: 17px; line-height: 1.1; }
+
+  /* Toast */
+  .toast {
+    position: fixed;
+    bottom: 88px;
+    left: 50%;
+    transform: translate(-50%, 10px);
+    opacity: 0;
+    pointer-events: none;
+    z-index: 80;
+    background: var(--dark);
+    color: #fff;
+    border-radius: 999px;
+    padding: 9px 18px;
+    font-size: 13px;
+    font-weight: 700;
+    transition: .18s;
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+  @media (max-width: 1080px) {
+    .productgrid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .catgrid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  @media (max-width: 720px) {
+    .word strong { font-size: 19px; }
+    .brandmark { width: 34px; height: 34px; }
+    .quick-chip { width: 34px; height: 34px; }
+    .productgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .picwrap { height: 145px; padding: 10px; }
+    .pbody { padding: 10px; }
+    .btn-row { grid-template-columns: 1fr; gap: 6px; }
+    .hero { min-height: 235px; }
+    .herocopy { padding: 22px 16px; }
+    .call-fab-label { display: none; }
+    .bottom-card a, .bottom-card button { font-size: 10px; }
+  }
+</style>
 </head>
 <body>
-  <header>
-    <div class="wrap top">
-      <a href="#" class="logo">
-        <span class="mark">H</span>
-        <div>
-          <div style="font-weight:900;line-height:1">HINDUSTAN</div>
-          <small style="letter-spacing:.16em;font-size:10px;color:var(--muted)">PIPES &amp; TOOLS</small>
+
+<!-- Blinkit Android-Style Top Navigation Card -->
+<header class="blinkit-top-sticky">
+  <div class="wrap">
+    <div class="nav-card">
+      <div class="nav-card-row">
+        <div class="nav-left">
+          <a href="index.html" class="logo" aria-label="Hindustan Pipes & Tools Home">
+            <span class="brandmark">
+              <svg viewBox="0 0 36 36" aria-hidden="true"><path d="M6 5h8v9h8V5h8v26h-8V21h-8v10H6z"/><path d="M4 4h12v3H4zm16 25h12v3H20z"/></svg>
+            </span>
+            <span class="word"><strong>HINDUSTAN</strong><small>PIPES &amp; TOOLS</small></span>
+          </a>
+
+          <div class="nav-quick-icons">
+            <a href="products.html" class="quick-chip" title="All Products" aria-label="All Products">
+              <svg class="icon" viewBox="0 0 24 24"><path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
+            </a>
+            <a href="#categories" class="quick-chip" title="Categories" aria-label="Categories">
+              <svg class="icon" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+            </a>
+          </div>
         </div>
-      </a>
-      <div class="search">
-        <input id="searchInput" type="search" placeholder="Search pipes, fittings, valves, tools…">
+
+        <a href="cart.html" class="cart-icon-btn" aria-label="Cart">
+          <svg class="icon" viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/></svg>
+          <span class="cart-badge js-cart-count">0</span>
+        </a>
       </div>
-      <div class="actions">
-        <a href="admin.html" class="btn" style="border:1px solid var(--line);text-decoration:none;color:inherit">Admin</a>
-        <button id="cartBtn" class="btn btn-dark">Cart (<span id="cartCount">0</span>)</button>
-      </div>
+
+      <form class="search-wrap" id="searchForm">
+        <svg class="icon" viewBox="0 0 24 24" style="color:#626862"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input type="search" id="searchInput" placeholder="Search pipes, fittings, valves, tools…" autocomplete="off">
+        <button type="submit" class="search-submit">Search</button>
+      </form>
     </div>
-  </header>
+  </div>
+</header>
 
-  <main class="wrap">
-    <section class="hero">
-      <small style="color:#ffad84;font-weight:700;letter-spacing:.12em;text-transform:uppercase">Kanpur Hardware Store</small>
-      <h1>Built for the job.<br><span>Delivered fast.</span></h1>
-      <p style="margin:0;color:#dee3df;max-width:520px">Live Firebase catalog with Cloudinary images for Hindustan Pipes &amp; Tools.</p>
-    </section>
-
-    <div class="cats" id="catBar">
-      <button class="cat active" data-cat="All">All</button>
-      <button class="cat" data-cat="Pipes">Pipes</button>
-      <button class="cat" data-cat="Fittings">Fittings</button>
-      <button class="cat" data-cat="Valves">Valves</button>
-      <button class="cat" data-cat="Tools">Tools</button>
+<main class="wrap" id="top">
+  <!-- Dynamic Hero Banner Carousel (fully customizable from Admin) -->
+  <section class="hero" id="hero">
+    <div class="hero-media" id="heroMedia"></div>
+    <div class="herocopy" aria-live="polite">
+      <div class="eyebrow" id="campaign">Latouche Road · Bansmandi Main Chauraha</div>
+      <h1><span id="headline1" style="color:#fff">Built for the job.</span><span id="headline2">Delivered fast.</span></h1>
+      <p class="sub" id="herosub">Pipes, brass fittings, valves &amp; workshop tools at best rates in Kanpur.</p>
+      <a class="primary" id="herobtn" href="products.html">Shop All Products →</a>
     </div>
-
-    <div class="grid" id="productGrid">
-      <div class="empty">Loading live products from Firebase…</div>
+    <div class="slidecontrols">
+      <div class="dots" id="heroDots"></div>
+      <button type="button" class="arrow" id="prevSlide" aria-label="Previous banner">‹</button>
+      <button type="button" class="arrow" id="nextSlide" aria-label="Next banner">›</button>
     </div>
-  </main>
+  </section>
 
-  <footer>
-    <div class="wrap" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px">
-      <b>Hindustan Pipes &amp; Tools</b>
-      <span>Support: hindustanpipeandtools@gmail.com</span>
+  <!-- Live Sale Countdown Timer -->
+  <section class="timer-strip" id="timerStrip">
+    <div class="timer-left">
+      <strong id="timerTitle">🔥 Limited Time Hardware Offer</strong>
+      <small id="timerSub">Special discount prices ending soon — order now!</small>
     </div>
-  </footer>
-
-  <dialog id="cartDialog">
-    <div class="dhead">
-      <h3 style="margin:0">Your Cart</h3>
-      <button id="closeCart" class="btn" style="background:#eee">✕</button>
+    <div class="timer-boxes">
+      <div class="tbox"><b id="tD">00</b><span>Days</span></div>
+      <div class="tbox"><b id="tH">00</b><span>Hrs</span></div>
+      <div class="tbox"><b id="tM">00</b><span>Min</span></div>
+      <div class="tbox"><b id="tS">00</b><span>Sec</span></div>
     </div>
-    <div class="dbody">
-      <div id="cartItems"></div>
-      <div style="display:flex;justify-content:space-between;font-weight:800;font-size:18px;margin:14px 0">
-        <span>Total</span><span id="cartTotal">₹0</span>
-      </div>
-      <input id="custName" class="field" placeholder="Your Name" required>
-      <input id="custPhone" class="field" placeholder="Phone Number" required>
-      <input id="custAddr" class="field" placeholder="Delivery Address (Kanpur)">
-      <button id="checkoutBtn" class="btn btn-orange" style="width:100%">Place Order</button>
+  </section>
+
+  <!-- Shop by Category (images & names editable from Admin) -->
+  <section class="section" id="categories-section" aria-labelledby="cathead">
+    <div class="sectionhead">
+      <h2 id="cathead">Shop by category</h2>
+      <a href="products.html" class="subaction">View all products →</a>
     </div>
-  </dialog>
+    <div id="categories" class="catgrid">
+      <button type="button" class="cat" data-cat="All" aria-pressed="true"><span class="cat-fallback">🧰</span><span>All Items</span></button>
+      <button type="button" class="cat" data-cat="Pipes" aria-pressed="false"><span class="cat-fallback">🛠️</span><span>Pipes</span></button>
+      <button type="button" class="cat" data-cat="Fittings" aria-pressed="false"><span class="cat-fallback">🔩</span><span>Fittings</span></button>
+      <button type="button" class="cat" data-cat="Valves" aria-pressed="false"><span class="cat-fallback">🚰</span><span>Valves</span></button>
+      <button type="button" class="cat" data-cat="Tools" aria-pressed="false"><span class="cat-fallback">🔧</span><span>Tools</span></button>
+      <button type="button" class="cat" data-cat="Sanitary" aria-pressed="false"><span class="cat-fallback">🚿</span><span>Sanitary</span></button>
+    </div>
+  </section>
 
-  <script type="module">
-    import { db, auth, collection, addDoc, onSnapshot, query, orderBy, serverTimestamp, signInAnonymously } from "./firebase-config.js";
+  <!-- Featured Products -->
+  <section class="section" id="products" aria-labelledby="prodhead">
+    <div class="sectionhead">
+      <h2 id="prodhead">Workshop essentials</h2>
+      <a href="products.html" class="subaction">See full catalog →</a>
+    </div>
+    <div id="grid" class="productgrid">
+      <div class="empty">Loading products…</div>
+    </div>
+  </section>
+</main>
 
-    signInAnonymously(auth).catch(() => {});
+<!-- Footer (editable from Admin) -->
+<footer>
+  <div class="wrap">
+    <div>
+      <strong id="footerBrand">Hindustan Pipes &amp; Tools</strong>
+      <span id="footerAddress">Latouche Road, Bansmandi Main Chauraha, Kanpur</span>
+    </div>
+    <div style="text-align:right">
+      <span id="footerPhoneText">Phone: +91 88403 64550</span><br>
+      <small id="footerNote">Quality Pipes, Fittings &amp; Tools · All Rights Reserved</small>
+    </div>
+  </div>
+</footer>
 
-    let allProducts = [];
-    let activeCat = "All";
-    let searchTerm = "";
-    const cart = JSON.parse(localStorage.getItem("hpf_cart") || "[]");
+<!-- Fixed Bottom-Left Circular Call Us Button -->
+<a id="callFab" href="tel:+918840364550" class="call-fab" aria-label="Call Us" title="Call Us Now">
+  <span>📞</span>
+</a>
+<div class="call-fab-label">Call Us</div>
 
-    const grid = document.getElementById("productGrid");
-    const cartCount = document.getElementById("cartCount");
+<!-- Blinkit Android-Style Bottom Navigation Card -->
+<div class="bottom-sticky">
+  <div class="wrap">
+    <nav class="bottom-card">
+      <a href="index.html" class="active"><span class="b-ico">🏠</span><span>Home</span></a>
+      <a href="products.html"><span class="b-ico">📦</span><span>Products</span></a>
+      <button type="button" id="bottomWishBtn"><span class="b-ico">🤍</span><span>Wishlist (<span id="bottomWishCount">0</span>)</span></button>
+      <a href="cart.html"><span class="b-ico">🛒</span><span>Cart (<span class="js-cart-count">0</span>)</span></a>
+    </nav>
+  </div>
+</div>
 
-    function saveCart() {
-      localStorage.setItem("hpf_cart", JSON.stringify(cart));
-      cartCount.textContent = cart.reduce((s, i) => s + i.qty, 0);
+<!-- Customer Contact Modal for Product Enquiry (saves to Admin + opens WhatsApp) -->
+<dialog id="enqDialog">
+  <div class="dhead">
+    <h3>Product Enquiry</h3>
+    <button type="button" id="closeEnq" style="font-weight:800;font-size:17px">✕</button>
+  </div>
+  <form class="dbody" id="enqForm">
+    <p id="enqProdLabel" style="font-size:13px;font-weight:700;color:var(--rust)"></p>
+    <input type="text" id="enqName" class="dinput" placeholder="Aapka Naam *" required>
+    <input type="tel" id="enqPhone" class="dinput" placeholder="Aapka Phone Number *" required>
+    <button type="submit" class="primary" style="background:var(--wa);color:#fff;width:100%">Send on WhatsApp &amp; Submit Enquiry</button>
+  </form>
+</dialog>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script type="module">
+  import {
+    db, auth, collection, addDoc, doc, onSnapshot, query, orderBy, serverTimestamp,
+    signInAnonymously, addToCart, updateCartBadge, showToast, startCountdown,
+    ADMIN_WHATSAPP, ADMIN_PHONE_TEL
+  } from "./store-config.js";
+
+  signInAnonymously(auth).catch(() => {});
+  updateCartBadge();
+
+  let storePhone = ADMIN_PHONE_TEL;
+  let storeWhatsapp = ADMIN_WHATSAPP;
+
+  // Dynamic Store Settings (Phone, WhatsApp, Footer) from Admin
+  onSnapshot(doc(db, "store_settings", "config"), snap => {
+    if (!snap.exists()) return;
+    const cfg = snap.data();
+    if (cfg.phone) {
+      storePhone = cfg.phone;
+      document.getElementById("callFab").href = `tel:${cfg.phone}`;
+      document.getElementById("footerPhoneText").textContent = `Phone: ${cfg.phone}`;
     }
+    if (cfg.whatsapp) storeWhatsapp = String(cfg.whatsapp).replace(/\D/g, "");
+    if (cfg.footerBrand) document.getElementById("footerBrand").textContent = cfg.footerBrand;
+    if (cfg.footerAddress) document.getElementById("footerAddress").textContent = cfg.footerAddress;
+    if (cfg.footerNote) document.getElementById("footerNote").textContent = cfg.footerNote;
+  }, () => {});
 
-    function renderProducts() {
-      const list = allProducts.filter(p => {
-        const matchCat = activeCat === "All" || (p.category || "").toLowerCase() === activeCat.toLowerCase();
-        const matchSearch = !searchTerm || (p.name || "").toLowerCase().includes(searchTerm);
-        return matchCat && matchSearch;
-      });
-      if (!list.length) {
-        grid.innerHTML = `<div class="empty">Abhi koi product nahi mila. Admin panel se naye products add karein.</div>`;
-        return;
+  // Search -> dedicated products.html page
+  document.getElementById("searchForm").onsubmit = e => {
+    e.preventDefault();
+    const q = document.getElementById("searchInput").value.trim();
+    window.location.href = q ? `products.html?q=${encodeURIComponent(q)}` : "products.html";
+  };
+
+  // Wishlist (in bottom navigation card)
+  let wishOnly = false;
+  function getWish() { return JSON.parse(localStorage.getItem("hpf_wish") || "[]"); }
+  function saveWish(list) {
+    localStorage.setItem("hpf_wish", JSON.stringify(list));
+    document.getElementById("bottomWishCount").textContent = String(list.length);
+  }
+  saveWish(getWish());
+
+  document.getElementById("bottomWishBtn").onclick = () => {
+    wishOnly = !wishOnly;
+    document.getElementById("bottomWishBtn").classList.toggle("active", wishOnly);
+    document.getElementById("prodhead").textContent = wishOnly ? "Saved Wishlist" : "Workshop essentials";
+    renderProducts();
+    document.getElementById("products").scrollIntoView({ behavior: "smooth" });
+  };
+
+  // Dynamic Hero Banner Carousel from Admin
+  let banners = [];
+  let slideIdx = 0;
+  let slideTimer = null;
+  function renderBanner() {
+    if (!banners.length) return;
+    const b = banners[slideIdx % banners.length];
+    document.getElementById("heroMedia").style.backgroundImage = b.image ? `url('${b.image}')` : "none";
+    if (b.tag) document.getElementById("campaign").textContent = b.tag;
+    if (b.title) document.getElementById("headline1").textContent = b.title;
+    if (b.highlight) document.getElementById("headline2").textContent = b.highlight;
+    if (b.subtitle) document.getElementById("herosub").textContent = b.subtitle;
+    if (b.link) document.getElementById("herobtn").href = b.link;
+    if (b.btnText) document.getElementById("herobtn").textContent = b.btnText;
+
+    const dots = document.getElementById("heroDots");
+    dots.innerHTML = banners.map((_, i) =>
+      `<button type="button" class="dot ${i === (slideIdx % banners.length) ? "active" : ""}" data-i="${i}" aria-label="Slide ${i+1}"></button>`
+    ).join("");
+    dots.querySelectorAll(".dot").forEach(d => {
+      d.onclick = () => { slideIdx = Number(d.dataset.i); renderBanner(); };
+    });
+  }
+  document.getElementById("prevSlide").onclick = () => {
+    if (!banners.length) return;
+    slideIdx = (slideIdx - 1 + banners.length) % banners.length;
+    renderBanner();
+  };
+  document.getElementById("nextSlide").onclick = () => {
+    if (!banners.length) return;
+    slideIdx = (slideIdx + 1) % banners.length;
+    renderBanner();
+  };
+  onSnapshot(query(collection(db, "banners"), orderBy("createdAt", "desc")), snap => {
+    banners = snap.docs.map(d => ({ id: d.id, ...d.data() })).filter(b => b.active !== false);
+    if (banners.length) {
+      renderBanner();
+      clearInterval(slideTimer);
+      if (banners.length > 1) {
+        slideTimer = setInterval(() => { slideIdx = (slideIdx + 1) % banners.length; renderBanner(); }, 4500);
       }
-      grid.innerHTML = list.map(p => `
-        <article class="card">
-          <img src="${p.image || ""}" alt="${p.name}">
-          <div class="cbody">
+    }
+  }, () => {});
+
+  // Live Countdown Timer
+  let cdInt = null;
+  onSnapshot(doc(db, "store_settings", "timer"), snap => {
+    const strip = document.getElementById("timerStrip");
+    if (!snap.exists()) { strip.style.display = "none"; return; }
+    const t = snap.data();
+    if (!t.enabled || !t.endTime) { strip.style.display = "none"; return; }
+    document.getElementById("timerTitle").textContent = t.title || "🔥 Limited Time Hardware Offer";
+    document.getElementById("timerSub").textContent = t.subtitle || "Special discount prices ending soon!";
+    strip.style.display = "flex";
+    clearInterval(cdInt);
+    cdInt = startCountdown(t.endTime, { d: "tD", h: "tH", m: "tM", s: "tS" });
+  }, () => {});
+
+  // Dynamic Categories from Admin (custom images & names)
+  let activeCat = "All";
+  const defaultCats = [
+    { name: "All", label: "All Items", icon: "🧰", image: "" },
+    { name: "Pipes", label: "Pipes", icon: "🛠️", image: "" },
+    { name: "Fittings", label: "Fittings", icon: "🔩", image: "" },
+    { name: "Valves", label: "Valves", icon: "🚰", image: "" },
+    { name: "Tools", label: "Tools", icon: "🔧", image: "" },
+    { name: "Sanitary", label: "Sanitary", icon: "🚿", image: "" }
+  ];
+  let adminCats = [];
+
+  function renderCategories() {
+    const catGrid = document.getElementById("categories");
+    const map = new Map(defaultCats.map(c => [c.name.toLowerCase(), { ...c }]));
+    adminCats.forEach(c => {
+      if (!c.name) return;
+      map.set(c.name.toLowerCase(), {
+        name: c.name,
+        label: c.name,
+        icon: c.icon || "📦",
+        image: c.image || ""
+      });
+    });
+    const merged = Array.from(map.values());
+    catGrid.innerHTML = merged.map(c => {
+      const pressed = activeCat.toLowerCase() === c.name.toLowerCase();
+      const media = c.image
+        ? `<img src="${c.image}" alt="${c.label}">`
+        : `<span class="cat-fallback">${c.icon || "📦"}</span>`;
+      return `<button type="button" class="cat" data-cat="${c.name}" aria-pressed="${pressed}">${media}<span>${c.label}</span></button>`;
+    }).join("");
+
+    catGrid.onclick = e => {
+      const b = e.target.closest("[data-cat]");
+      if (!b) return;
+      activeCat = b.dataset.cat;
+      wishOnly = false;
+      document.getElementById("bottomWishBtn").classList.remove("active");
+      document.getElementById("prodhead").textContent = activeCat === "All" ? "Workshop essentials" : activeCat;
+      renderCategories();
+      renderProducts();
+    };
+  }
+  renderCategories();
+
+  onSnapshot(collection(db, "categories"), snap => {
+    adminCats = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+    renderCategories();
+  }, () => {});
+
+  // Enquiry Modal -> saves to Admin Inquiries + redirects to WhatsApp
+  const enqDialog = document.getElementById("enqDialog");
+  let pendingEnqProduct = null;
+  document.getElementById("closeEnq").onclick = () => enqDialog.close();
+  document.getElementById("enqName").value = localStorage.getItem("hpf_cname") || "";
+  document.getElementById("enqPhone").value = localStorage.getItem("hpf_cphone") || "";
+
+  function startEnquiry(prod) {
+    pendingEnqProduct = prod;
+    document.getElementById("enqProdLabel").textContent = `${prod.name} · ₹${prod.price}`;
+    enqDialog.showModal();
+  }
+
+  document.getElementById("enqForm").onsubmit = async e => {
+    e.preventDefault();
+    if (!pendingEnqProduct) return;
+    const cname = document.getElementById("enqName").value.trim();
+    const cphone = document.getElementById("enqPhone").value.trim();
+    localStorage.setItem("hpf_cname", cname);
+    localStorage.setItem("hpf_cphone", cphone);
+
+    try {
+      await addDoc(collection(db, "inquiries"), {
+        productId: pendingEnqProduct.id,
+        productName: pendingEnqProduct.name,
+        category: pendingEnqProduct.category || "Hardware",
+        price: pendingEnqProduct.price || 0,
+        unit: pendingEnqProduct.unit || "Per piece",
+        image: pendingEnqProduct.image || "",
+        customerName: cname,
+        customerPhone: cphone,
+        status: "New",
+        createdAt: serverTimestamp()
+      });
+    } catch (_) {}
+
+    const lines = [
+      "Hello Hindustan Pipes & Tools, mujhe is product ki enquiry karni hai:",
+      `Customer: ${cname} (${cphone})`,
+      `Product: ${pendingEnqProduct.name}`,
+      `Category: ${pendingEnqProduct.category || "Hardware"}`,
+      `Price: ₹${pendingEnqProduct.price || 0}${pendingEnqProduct.unit ? " (" + pendingEnqProduct.unit + ")" : ""}`
+    ];
+    if (pendingEnqProduct.image) lines.push(`Image: ${pendingEnqProduct.image}`);
+    const url = `https://wa.me/${storeWhatsapp || ADMIN_WHATSAPP}?text=${encodeURIComponent(lines.join("\n"))}`;
+    enqDialog.close();
+    window.open(url, "_blank");
+  };
+
+  // Live Products
+  let allProducts = [];
+  const grid = document.getElementById("grid");
+
+  function renderProducts() {
+    const wish = getWish();
+    const list = allProducts.filter(p => {
+      const catOk = activeCat === "All" || (p.category || "").toLowerCase() === activeCat.toLowerCase();
+      const wishOk = !wishOnly || wish.includes(p.id);
+      return catOk && wishOk;
+    });
+    if (!list.length) {
+      grid.innerHTML = `<div class="empty">${wishOnly ? "Wishlist mein abhi koi item nahi hai." : "Abhi is category mein koi product nahi hai."}</div>`;
+      return;
+    }
+    grid.innerHTML = list.map(p => {
+      const off = p.oldPrice && p.oldPrice > p.price ? Math.round(((p.oldPrice - p.price) / p.oldPrice) * 100) : 0;
+      const isW = wish.includes(p.id);
+      return `
+        <article class="pcard">
+          <div class="picwrap">
+            ${off > 0 ? `<span class="discount">${off}% OFF</span>` : ""}
+            <button type="button" class="heart-btn" data-wish="${p.id}" aria-pressed="${isW}" aria-label="Save to wishlist">
+              <svg class="icon" viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21.2l7.8-7.7 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg>
+            </button>
+            <img src="${p.image || ""}" alt="${p.name}">
+          </div>
+          <div class="pbody">
             <span class="dept">${p.category || "Hardware"}</span>
-            <div class="title">${p.name}</div>
-            <small style="color:var(--muted)">${p.unit || "Per piece"}</small>
-            <div class="price-row">
-              <div><span class="price">₹${p.price}</span>${p.oldPrice ? `<span class="old">₹${p.oldPrice}</span>` : ""}</div>
-              <button class="btn btn-orange" data-add="${p.id}">Add</button>
+            <div class="ptitle">${p.name}</div>
+            <span class="unit">${p.unit || "Per piece"}</span>
+            <div class="prices">
+              <span class="price">₹${p.price}</span>
+              ${p.oldPrice ? `<span class="old">₹${p.oldPrice}</span>` : ""}
+            </div>
+            <div class="btn-row">
+              <button type="button" class="add-btn" data-add="${p.id}">+ Add to Cart</button>
+              <button type="button" class="enq-btn" data-enq="${p.id}">Enquiry</button>
             </div>
           </div>
         </article>
-      `).join("");
+      `;
+    }).join("");
 
-      grid.querySelectorAll("[data-add]").forEach(btn => {
-        btn.onclick = () => {
-          const prod = allProducts.find(x => x.id === btn.dataset.add);
-          if (!prod) return;
-          const existing = cart.find(x => x.id === prod.id);
-          if (existing) existing.qty += 1;
-          else cart.push({ id: prod.id, name: prod.name, price: prod.price, qty: 1 });
-          saveCart();
-          btn.textContent = "Added ✓";
-          setTimeout(() => btn.textContent = "Add", 900);
-        };
-      });
-    }
-
-    const q = query(collection(db, "products"), orderBy("name"));
-    onSnapshot(q, snap => {
-      allProducts = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-      renderProducts();
-    }, err => {
-      grid.innerHTML = `<div class="empty">Firebase connect karne ke liye <code>firebase-config.js</code> mein apna apiKey aur appId daalein.<br><small>${err.message}</small></div>`;
+    grid.querySelectorAll("[data-add]").forEach(btn => {
+      btn.onclick = () => {
+        const prod = allProducts.find(x => x.id === btn.dataset.add);
+        if (!prod) return;
+        addToCart(prod);
+        showToast(`${prod.name} cart mein add ho gaya!`);
+      };
     });
+    grid.querySelectorAll("[data-enq]").forEach(btn => {
+      btn.onclick = () => {
+        const prod = allProducts.find(x => x.id === btn.dataset.enq);
+        if (prod) startEnquiry(prod);
+      };
+    });
+    grid.querySelectorAll("[data-wish]").forEach(btn => {
+      btn.onclick = () => {
+        const id = btn.dataset.wish;
+        let w = getWish();
+        if (w.includes(id)) { w = w.filter(x => x !== id); showToast("Wishlist se hataya gaya"); }
+        else { w.push(id); showToast("Wishlist mein save ho gaya"); }
+        saveWish(w);
+        renderProducts();
+      };
+    });
+  }
 
-    document.getElementById("catBar").onclick = e => {
-      const b = e.target.closest("[data-cat]");
-      if (!b) return;
-      document.querySelectorAll(".cat").forEach(x => x.classList.remove("active"));
-      b.classList.add("active");
-      activeCat = b.dataset.cat;
-      renderProducts();
-    };
-
-    document.getElementById("searchInput").oninput = e => {
-      searchTerm = e.target.value.trim().toLowerCase();
-      renderProducts();
-    };
-
-    const dlg = document.getElementById("cartDialog");
-    function renderCart() {
-      const box = document.getElementById("cartItems");
-      if (!cart.length) {
-        box.innerHTML = `<p style="color:var(--muted)">Cart khaali hai.</p>`;
-        document.getElementById("cartTotal").textContent = "₹0";
-        return;
-      }
-      box.innerHTML = cart.map((i, idx) => `
-        <div class="citem">
-          <div><b>${i.name}</b><br><small>₹${i.price} × ${i.qty}</small></div>
-          <button class="btn" style="background:#ffe3d1" data-rm="${idx}">Remove</button>
-        </div>
-      `).join("");
-      const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
-      document.getElementById("cartTotal").textContent = `₹${total}`;
-      box.querySelectorAll("[data-rm]").forEach(b => {
-        b.onclick = () => { cart.splice(Number(b.dataset.rm), 1); saveCart(); renderCart(); };
-      });
-    }
-
-    document.getElementById("cartBtn").onclick = () => { renderCart(); dlg.showModal(); };
-    document.getElementById("closeCart").onclick = () => dlg.close();
-
-    document.getElementById("checkoutBtn").onclick = async () => {
-      if (!cart.length) return alert("Cart khaali hai!");
-      const name = document.getElementById("custName").value.trim();
-      const phone = document.getElementById("custPhone").value.trim();
-      const address = document.getElementById("custAddr").value.trim();
-      if (!name || !phone) return alert("Naam aur phone number daalein.");
-
-      const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
-      try {
-        await addDoc(collection(db, "orders"), {
-          userId: auth.currentUser?.uid || "guest",
-          customerName: name,
-          phone,
-          address,
-          items: cart,
-          total,
-          status: "pending",
-          createdAt: serverTimestamp()
-        });
-        alert("Order successfully place ho gaya!");
-        cart.length = 0;
-        saveCart();
-        dlg.close();
-      } catch (err) {
-        alert("Order error: " + err.message);
-      }
-    };
-
-    saveCart();
-  </script>
+  onSnapshot(query(collection(db, "products"), orderBy("name")), snap => {
+    allProducts = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+    renderProducts();
+  }, () => {
+    grid.innerHTML = `<div class="empty">Abhi catalog load nahi ho paya. Kripya thodi der baad try karein.</div>`;
+  });
+</script>
 </body>
 </html>
