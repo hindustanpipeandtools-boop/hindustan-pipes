@@ -1,0 +1,554 @@
+
+
+
+
+Divine Batteries
+Pro
+
+
+order-status
+
+Export
+
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" id="metaThemeColor" content="#ff733c">
+<meta name="description" content="Track your orders live — Hindustan Pipe And tools Company, Shop No. 79/23, Latouche Rd, near Hamraz compilx, Hatia, Kanpur, Uttar Pradesh 208001.">
+<title>Order Status | Hindustan Pipes &amp; Tools</title>
+<script>
+  (function() {
+    try {
+      var cached = JSON.parse(localStorage.getItem("hpt_theme_cache") || "null");
+      if (cached) {
+        if (cached.themeAccent) {
+          document.documentElement.style.setProperty("--orange", cached.themeAccent);
+          document.documentElement.style.setProperty("--orange-dark", cached.themeAccent);
+        }
+        if (cached.themeSoft) {
+          document.documentElement.style.setProperty("--orange-soft", cached.themeSoft);
+        }
+        var meta = document.getElementById("metaThemeColor");
+        if (meta && (cached.themeMeta || cached.themeAccent)) {
+          meta.setAttribute("content", cached.themeMeta || cached.themeAccent);
+        }
+      }
+    } catch (e) {}
+  })();
+</script>
+<style>
+  :root {
+    --ink: #181c1b;
+    --muted: #5c635c;
+    --line: #e2e5dd;
+    --paper: #f6f7f2;
+    --card: #ffffff;
+    --dark: #141d20;
+    --orange: #ff733c;
+    --orange-dark: #df5018;
+    --orange-soft: #fff2e8;
+    --wa: #25d366;
+    --green: #16a34a;
+    --blue: #0b6ef3;
+    --red: #dc2626;
+    --shadow: 0 10px 28px rgba(20, 29, 32, 0.08);
+    --display: "Arial Narrow", "Impact", system-ui, sans-serif;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font: 15px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    padding-bottom: 94px;
+    overflow-x: hidden;
+  }
+  a { color: inherit; text-decoration: none; }
+  button, input { font: inherit; }
+  button { cursor: pointer; color: inherit; border: none; background: none; }
+  h1, h2, h3, p { margin: 0; }
+  svg.icon { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+
+  .wrap { max-width: 980px; width: calc(100% - 24px); margin: auto; }
+  @media (min-width: 721px) {
+    .wrap { width: calc(100% - 6%); }
+  }
+
+  .top-header {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+    padding: 10px 0;
+    box-shadow: 0 4px 14px rgba(20, 29, 32, 0.05);
+  }
+  .head-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .logo { display: inline-flex; align-items: center; gap: 10px; min-width: 0; }
+  .brandmark {
+    width: 38px; height: 38px; border-radius: 10px;
+    background: var(--orange); display: grid; place-items: center;
+    overflow: hidden; flex: none;
+  }
+  .brandmark svg { width: 23px; height: 23px; fill: #141d20; }
+  .brandmark img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .word strong { font: 800 20px/0.95 var(--display); letter-spacing: -.01em; display: block; }
+  .word small { font: 700 9px/1.2 system-ui, sans-serif; letter-spacing: .16em; color: var(--muted); display: block; margin-top: 2px; }
+
+  .head-actions { display: flex; align-items: center; gap: 8px; }
+  .pill-link {
+    background: #f3f4ee; border: 1px solid var(--line); border-radius: 9px;
+    padding: 7px 11px; font-size: 12px; font-weight: 800; white-space: nowrap;
+  }
+
+  main { padding: 16px 0 32px; }
+  .page-title { font-size: clamp(1.3rem, 2.2vw, 1.75rem); font-weight: 900; margin-bottom: 12px; }
+
+  /* Search Card */
+  .search-card {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 16px;
+    box-shadow: var(--shadow);
+    margin-bottom: 18px;
+  }
+  .search-card p { font-size: 13px; color: var(--muted); margin-bottom: 10px; }
+  .search-form { display: flex; gap: 8px; flex-wrap: wrap; }
+  .search-input {
+    flex: 1;
+    min-width: 210px;
+    padding: 11px 13px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: #fafbf7;
+    outline: none;
+    font-size: 14px;
+  }
+  .search-input:focus { border-color: var(--orange); background: #fff; }
+  .btn {
+    border-radius: 10px;
+    min-height: 42px;
+    padding: 9px 18px;
+    font-size: 13px;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+  .btn-primary { background: var(--orange); color: #fff; }
+  .btn-wa { background: var(--wa); color: #fff; min-height: 36px; padding: 6px 12px; font-size: 12px; }
+  .btn-call { background: #16a34a; color: #fff; min-height: 36px; padding: 6px 12px; font-size: 12px; }
+
+  /* Orders List */
+  .orders-stack { display: flex; flex-direction: column; gap: 16px; }
+  .order-card {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 16px;
+    box-shadow: var(--shadow);
+  }
+  .oc-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+    flex-wrap: wrap;
+    border-bottom: 1px solid #f1f3ee;
+    padding-bottom: 10px;
+    margin-bottom: 12px;
+  }
+  .oc-id { font-size: 12px; font-weight: 800; color: var(--muted); word-break: break-all; }
+  .oc-name { font-size: 16px; font-weight: 900; color: var(--ink); margin-top: 2px; }
+  .status-pill {
+    padding: 4px 11px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 900;
+    background: var(--orange-soft);
+    color: var(--orange-dark);
+    white-space: nowrap;
+  }
+  .status-pill.delivered { background: #dcfce7; color: #166534; }
+  .status-pill.cancelled { background: #fee2e2; color: #991b1b; }
+
+  /* Progress Tracker */
+  .tracker {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 4px;
+    margin: 14px 0 16px;
+    position: relative;
+  }
+  .step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 5px;
+    position: relative;
+  }
+  .step-dot {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: #e5e7eb;
+    color: #6b7280;
+    font-size: 12px;
+    font-weight: 900;
+    display: grid;
+    place-items: center;
+    z-index: 2;
+  }
+  .step.done .step-dot { background: var(--green); color: #fff; }
+  .step.current .step-dot { background: var(--orange); color: #fff; box-shadow: 0 0 0 4px var(--orange-soft); }
+  .step-label { font-size: 10px; font-weight: 800; color: var(--muted); line-height: 1.15; }
+  .step.done .step-label, .step.current .step-label { color: var(--ink); }
+
+  .cancelled-box {
+    background: #fee2e2;
+    color: #991b1b;
+    border: 1px solid #fca5a5;
+    border-radius: 10px;
+    padding: 9px 12px;
+    font-size: 13px;
+    font-weight: 800;
+    margin: 10px 0 12px;
+  }
+
+  /* Items inside Order */
+  .oc-items { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
+  .oc-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #fafbf7;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 8px;
+  }
+  .oc-item img {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 3px;
+    flex: none;
+  }
+  .oc-item-info { min-width: 0; flex: 1; }
+  .oc-item-name { font-size: 13px; font-weight: 800; color: var(--ink); word-break: break-word; }
+  .oc-item-meta { font-size: 11px; color: var(--muted); }
+
+  .oc-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    border-top: 1px dashed var(--line);
+    padding-top: 10px;
+    font-size: 13px;
+  }
+  .oc-addr { font-size: 12px; color: var(--muted); margin-bottom: 10px; }
+
+  .empty {
+    background: #fff;
+    border: 1px dashed var(--line);
+    border-radius: 14px;
+    padding: 30px 16px;
+    text-align: center;
+    color: var(--muted);
+  }
+
+  /* Bottom Navigation Card */
+  .bottom-sticky {
+    position: fixed;
+    bottom: 0; left: 0; right: 0;
+    z-index: 45;
+    padding: 6px 0 10px;
+    background: linear-gradient(to top, rgba(246,247,242,0.98), rgba(246,247,242,0.82) 75%, transparent);
+    backdrop-filter: blur(8px);
+  }
+  .bottom-card {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    box-shadow: 0 6px 20px rgba(20, 29, 32, 0.08);
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    padding: 6px 3px;
+  }
+  .bottom-card a {
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    font-size: 10px; font-weight: 700; color: var(--muted); gap: 2px;
+    padding: 4px 1px; border-radius: 10px; white-space: nowrap; position: relative;
+  }
+  .bottom-card a.active { color: var(--orange); background: var(--orange-soft); }
+  .b-ico { font-size: 16px; line-height: 1.1; position: relative; display: inline-flex; align-items: center; justify-content: center; }
+  .bottom-card .cart-badge {
+    position: absolute; top: -6px; right: -13px; min-width: 18px; height: 18px;
+    padding: 0 4px; border-radius: 999px; background: #ef4444; color: #ffffff;
+    border: 2px solid #ffffff; font-size: 10px; font-weight: 900; line-height: 1;
+    display: inline-grid; place-items: center; box-shadow: 0 2px 6px rgba(239, 68, 68, 0.45);
+  }
+
+  .toast {
+    position: fixed; bottom: 88px; left: 50%; transform: translate(-50%, 10px);
+    opacity: 0; pointer-events: none; z-index: 80;
+    background: var(--dark); color: #fff; border-radius: 999px;
+    padding: 9px 18px; font-size: 13px; font-weight: 700; transition: .18s;
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+</style>
+</head>
+<body>
+
+<header class="top-header">
+  <div class="wrap head-row">
+    <a href="index.html" class="logo">
+      <span class="brandmark" id="headerLogoBox">
+        <svg id="defaultLogoSvg" viewBox="0 0 36 36" aria-hidden="true"><path d="M6 5h8v9h8V5h8v26h-8V21h-8v10H6z"/><path d="M4 4h12v3H4zm16 25h12v3H20z"/></svg>
+        <img id="customLogoImg" src="" alt="Logo" style="display:none">
+      </span>
+      <span class="word"><strong>HINDUSTAN</strong><small>PIPES &amp; TOOLS</small></span>
+    </a>
+
+    <div class="head-actions">
+      <a href="index.html" class="pill-link">&#127968; Home</a>
+      <a href="products.html" class="pill-link">&#128230; Products</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <h1 class="page-title">&#129534; Track Your Order Status</h1>
+
+  <section class="search-card">
+    <p>Apna <b>Mobile Number</b> ya <b>Order ID</b> daal kar apne order ka live status dekhein.</p>
+    <form class="search-form" id="trackForm">
+      <input type="text" id="trackInput" class="search-input" placeholder="Enter 10-digit Mobile Number or Order ID *" required>
+      <button type="submit" id="trackBtn" class="btn btn-primary">Check Status</button>
+    </form>
+  </section>
+
+  <div class="orders-stack" id="ordersContainer">
+    <div class="empty">Mobile number daal kar <b>Check Status</b> click karein.</div>
+  </div>
+</main>
+
+<div class="bottom-sticky">
+  <div class="wrap">
+    <nav class="bottom-card">
+      <a href="index.html"><span class="b-ico">&#127968;</span><span>Home</span></a>
+      <a href="products.html"><span class="b-ico">&#128230;</span><span>Products</span></a>
+      <a href="order-status.html" class="active"><span class="b-ico">&#129534;</span><span>Orders</span></a>
+      <a href="servicesproduct.html"><span class="b-ico">&#128736;&#65039;</span><span>Services</span></a>
+      <a href="cart.html" id="bottomCartNav"><span class="b-ico">&#128722;<span class="cart-badge js-cart-count">0</span></span><span>Cart</span></a>
+    </nav>
+  </div>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script type="module">
+  import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+  import {
+    getFirestore, collection, doc, onSnapshot
+  } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyB-frmR8pkC17Xq_J7Wtw9rsFVp9w2LoTI",
+    authDomain: "hindustan-pipes.firebaseapp.com",
+    projectId: "hindustan-pipes",
+    storageBucket: "hindustan-pipes.firebasestorage.app",
+    messagingSenderId: "967277393237",
+    appId: "1:967277393237:web:44aa59858b7b40408febdc"
+  };
+  const app = getApps().length ? getApps()[0] : initializeApp(firebaseConfig);
+  const db = getFirestore(app);
+
+  let storeWhatsapp = "918840364550";
+  let storePhone = "+918840364550";
+  let allOrders = [];
+  let activeQuery = "";
+
+  const STEPS = ["Pending", "Confirmed", "Packed", "Dispatched", "Delivered"];
+
+  function updateCartBadge() {
+    try {
+      const cart = JSON.parse(localStorage.getItem("hpf_cart") || "[]");
+      const count = cart.reduce((s, i) => s + (i.qty || 1), 0);
+      document.querySelectorAll(".js-cart-count").forEach(el => { el.textContent = count; });
+    } catch (_) {}
+  }
+  updateCartBadge();
+
+  function showToast(msg) {
+    const t = document.getElementById("toast");
+    if (!t) return;
+    t.textContent = msg;
+    t.classList.add("show");
+    clearTimeout(window.__toastT);
+    window.__toastT = setTimeout(() => t.classList.remove("show"), 2200);
+  }
+
+  // Theme & Logo Sync
+  onSnapshot(doc(db, "store_settings", "config"), snap => {
+    if (!snap.exists()) return;
+    const cfg = snap.data();
+    if (cfg.themeAccent) {
+      document.documentElement.style.setProperty("--orange", cfg.themeAccent);
+      document.documentElement.style.setProperty("--orange-dark", cfg.themeAccent);
+    }
+    if (cfg.themeSoft) document.documentElement.style.setProperty("--orange-soft", cfg.themeSoft);
+    const metaEl = document.getElementById("metaThemeColor");
+    const mColor = cfg.themeMeta || cfg.themeAccent;
+    if (metaEl && mColor) metaEl.setAttribute("content", mColor);
+
+    if (cfg.logoUrl) {
+      const img = document.getElementById("customLogoImg");
+      const svg = document.getElementById("defaultLogoSvg");
+      const box = document.getElementById("headerLogoBox");
+      img.src = cfg.logoUrl;
+      img.style.display = "block";
+      svg.style.display = "none";
+      box.style.background = "#ffffff";
+      box.style.border = "1px solid var(--line)";
+    }
+    if (cfg.whatsapp) storeWhatsapp = String(cfg.whatsapp).replace(/\D/g, "");
+    if (cfg.phone) storePhone = String(cfg.phone);
+  }, () => {});
+
+  function normalizePhone(p) {
+    return String(p || "").replace(/\D/g, "").slice(-10);
+  }
+
+  function renderTracker(status) {
+    const s = status || "Pending";
+    if (s === "Cancelled") {
+      return `<div class="cancelled-box">&#10060; Yeh order cancel kar diya gaya hai.</div>`;
+    }
+    const idx = Math.max(0, STEPS.findIndex(st => st.toLowerCase() === s.toLowerCase()));
+    return `
+      <div class="tracker">
+        ${STEPS.map((step, i) => {
+          const cls = i < idx ? "done" : (i === idx ? "current" : "");
+          const icon = i < idx ? "&#10003;" : (i + 1);
+          return `
+            <div class="step ${cls}">
+              <div class="step-dot">${icon}</div>
+              <div class="step-label">${step}</div>
+            </div>`;
+        }).join("")}
+      </div>`;
+  }
+
+  function renderOrders() {
+    const box = document.getElementById("ordersContainer");
+    const q = activeQuery.trim();
+    if (!q) {
+      box.innerHTML = `<div class="empty">Apna Mobile Number ya Order ID daal kar <b>Check Status</b> click karein.</div>`;
+      return;
+    }
+
+    const qPhone = normalizePhone(q);
+    const qLow = q.toLowerCase();
+
+    const matched = allOrders.filter(o => {
+      const idMatch = (o.id || "").toLowerCase() === qLow || (o.id || "").toLowerCase().includes(qLow);
+      const phoneMatch = qPhone.length >= 10 && normalizePhone(o.phone) === qPhone;
+      return idMatch || phoneMatch;
+    });
+
+    if (!matched.length) {
+      box.innerHTML = `<div class="empty"><b>"${q}"</b> se koi order nahi mila. Kripya sahi mobile number ya Order ID daalein.</div>`;
+      return;
+    }
+
+    box.innerHTML = matched.map(o => {
+      const st = o.status || "Pending";
+      const stClass = st === "Delivered" ? "delivered" : (st === "Cancelled" ? "cancelled" : "");
+      const items = Array.isArray(o.items) ? o.items : [];
+      const addrLine = [o.address, o.city, o.state, o.pincode ? `- ${o.pincode}` : ""].filter(Boolean).join(", ");
+      const waText = encodeURIComponent(`Hello Hindustan Pipes & Tools, mujhe apne Order ID ${o.id} (Status: ${st}) ke baare mein jaankari chahiye.`);
+
+      return `
+        <article class="order-card">
+          <div class="oc-head">
+            <div>
+              <div class="oc-id">ORDER ID: ${o.id}</div>
+              <div class="oc-name">${o.customerName || "Customer"}</div>
+            </div>
+            <span class="status-pill ${stClass}">${st}</span>
+          </div>
+
+          ${renderTracker(st)}
+
+          <div class="oc-addr">
+            &#128205; <b>Delivery Address:</b> ${addrLine} &middot; &#128222; ${o.phone || ""}
+          </div>
+
+          <div class="oc-items">
+            ${items.map(i => `
+              <div class="oc-item">
+                ${i.image ? `<img src="${i.image}" alt="${i.name || "Item"}">` : ""}
+                <div class="oc-item-info">
+                  <div class="oc-item-name">${i.name || "Product"}</div>
+                  <div class="oc-item-meta">Qty: ${i.qty || 1} &middot; Rate: &#8377;${i.price || 0} &middot; GST: ${i.gst ?? 18}%</div>
+                </div>
+                <div style="font-weight:900;font-size:13px">&#8377;${((Number(i.price) || 0) * (Number(i.qty) || 1)).toFixed(2)}</div>
+              </div>
+            `).join("")}
+          </div>
+
+          <div class="oc-footer">
+            <div>
+              <div style="font-size:12px;color:var(--muted)">Payment: <b>${o.paymentMethod || "COD"}</b>${o.gstTotal ? ` &middot; GST incl.: &#8377;${Number(o.gstTotal).toFixed(2)}` : ""}</div>
+              <div style="font-size:16px;font-weight:900;color:var(--ink)">Total: &#8377;${Number(o.total || 0).toFixed(2)}</div>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <a href="tel:${storePhone}" class="btn btn-call">&#128222; Call Shop</a>
+              <a href="https://wa.me/${storeWhatsapp}?text=${waText}" target="_blank" rel="noopener" class="btn btn-wa">&#128172; WhatsApp Help</a>
+            </div>
+          </div>
+        </article>`;
+    }).join("");
+  }
+
+  // Real-time orders listener
+  onSnapshot(collection(db, "orders"), snap => {
+    allOrders = snap.docs
+      .map(d => ({ id: d.id, ...d.data() }))
+      .filter(o => !o._init && (o.customerName || o.phone || Array.isArray(o.items)));
+    if (activeQuery) renderOrders();
+  }, () => {
+    document.getElementById("ordersContainer").innerHTML = `<div class="empty">Abhi order status load nahi ho paya. Kripya thodi der baad try karein.</div>`;
+  });
+
+  // Pre-fill saved phone number or URL param
+  const urlQ = new URLSearchParams(window.location.search).get("q") || new URLSearchParams(window.location.search).get("id") || "";
+  const savedPhone = localStorage.getItem("hpf_cphone") || "";
+  if (urlQ) {
+    activeQuery = urlQ;
+    document.getElementById("trackInput").value = urlQ;
+  } else if (savedPhone) {
+    activeQuery = savedPhone;
+    document.getElementById("trackInput").value = savedPhone;
+  }
+
+  document.getElementById("trackForm").onsubmit = e => {
+    e.preventDefault();
+    activeQuery = document.getElementById("trackInput").value.trim();
+    renderOrders();
+    showToast("Live status updated!");
+  };
+</script>
+</body>
+</html>
