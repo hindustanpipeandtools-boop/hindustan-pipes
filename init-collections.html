@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Auto Collection Setup | Hindustan Pipes &amp; Tools</title>
+<style>
+  body {
+    margin: 0;
+    background: #f4f5f0;
+    color: #181c1b;
+    font: 14px/1.5 system-ui, -apple-system, sans-serif;
+    padding: 24px;
+  }
+  .box {
+    max-width: 680px;
+    margin: 0 auto;
+    background: #fff;
+    border: 1px solid #e2e5dd;
+    border-radius: 14px;
+    padding: 20px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.06);
+  }
+  h1 { margin: 0 0 8px; font-size: 20px; }
+  p { margin: 0 0 14px; color: #5b625b; }
+  .field {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #d5d9cf;
+    border-radius: 9px;
+    margin-bottom: 10px;
+    box-sizing: border-box;
+  }
+  .btn {
+    border: 0;
+    border-radius: 9px;
+    padding: 11px 16px;
+    font-weight: 700;
+    cursor: pointer;
+    background: #ff733c;
+    color: #fff;
+  }
+  .btn:disabled { opacity: .6; cursor: not-allowed; }
+  .log {
+    margin-top: 16px;
+    background: #141d20;
+    color: #e6f4ea;
+    border-radius: 10px;
+    padding: 14px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 12px;
+    white-space: pre-wrap;
+    min-height: 140px;
+  }
+</style>
+</head>
+<body>
+  <div class="box">
+    <h1>Hindustan Pipes &amp; Tools — Auto Collection Setup</h1>
+    <p>Admin account se sign in karke saare collections aur initial store settings create karein.</p>
+
+    <form id="setupForm">
+      <input type="email" id="admEmail" class="field" placeholder="Admin Email *" required>
+      <input type="password" id="admPass" class="field" placeholder="Admin Password *" required>
+      <button type="submit" id="runBtn" class="btn">Create / Verify All Collections</button>
+    </form>
+
+    <div class="log" id="logBox">Ready. Admin credentials daal kar button click karein.</div>
+  </div>
+
+  <script type="module">
+    import {
+      db, auth, collection, doc, setDoc, addDoc, serverTimestamp,
+      signInWithEmailAndPassword
+    } from "./store-config.js";
+
+    const logEl = document.getElementById("logBox");
+    function log(msg) {
+      logEl.textContent += "\n" + msg;
+      logEl.scrollTop = logEl.scrollHeight;
+    }
+
+    document.getElementById("setupForm").onsubmit = async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById("runBtn");
+      btn.disabled = true;
+      logEl.textContent = "Starting setup...";
+
+      try {
+        const email = document.getElementById("admEmail").value.trim();
+        const pass = document.getElementById("admPass").value;
+        await signInWithEmailAndPassword(auth, email, pass);
+        log("✓ Admin authenticated.");
+
+        // 1. store_settings/config
+        await setDoc(doc(db, "store_settings", "config"), {
+          phone: "+918840364550",
+          whatsapp: "918840364550",
+          email: "hindustanpipeandtools@gmail.com",
+          footerAddress: "Shop No. 79/23, Latouche Rd, near Hamraz compilx, Hatia, Kanpur, Uttar Pradesh 208001",
+          footerNote: "Quality Pipes, Fittings & Workshop Tools · All Rights Reserved",
+          saleBadge: "⚡ LIVE OFFER",
+          saleText: "Hindustan Pipe And tools Company · Shop No. 79/23, Latouche Rd, near Hamraz compilx, Hatia, Kanpur 208001"
+        }, { merge: true });
+        log("✓ Collection 'store_settings' (config) initialized.");
+
+        // 2. store_settings/timer
+        await setDoc(doc(db, "store_settings", "timer"), {
+          enabled: false,
+          title: "🔥 Limited Time Hardware Offer",
+          subtitle: "Special discount prices ending soon — order now!",
+          endTime: ""
+        }, { merge: true });
+        log("✓ Collection 'store_settings' (timer) initialized.");
+
+        // 3. categories (starter docs)
+        const starterCats = [
+          { id: "pipes", name: "Pipes", icon: "🛠️" },
+          { id: "fittings", name: "Fittings", icon: "🔩" },
+          { id: "valves", name: "Valves", icon: "🚰" },
+          { id: "tools", name: "Tools", icon: "🔧" },
+          { id: "sanitary", name: "Sanitary", icon: "🚿" }
+        ];
+        for (const c of starterCats) {
+          await setDoc(doc(db, "categories", c.id), { name: c.name, icon: c.icon }, { merge: true });
+        }
+        log("✓ Collection 'categories' initialized.");
+
+        // 4. Touch collections so Firestore creates them cleanly if empty
+        const touched = ["products", "services", "banners", "orders", "inquiries"];
+        for (const colName of touched) {
+          const ref = await addDoc(collection(db, colName), {
+            _init: true,
+            createdAt: serverTimestamp()
+          });
+          log(`✓ Collection '${colName}' verified (init doc id: ${ref.id}).`);
+        }
+
+        log("\nDONE! Ab admin.html se apna actual data add karein.");
+      } catch (err) {
+        log("✗ Error: " + err.message);
+      } finally {
+        btn.disabled = false;
+      }
+    };
+  </script>
+</body>
+</html>
