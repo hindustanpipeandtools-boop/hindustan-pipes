@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#f36931">
 <meta name="description" content="Hindustan Pipe And tools Company, Shop No. 79/23, Latouche Rd, near Hamraz compilx, Hatia, Kanpur, Uttar Pradesh 208001.">
-<title>Hindustan Pipes &amp; Tools | Hardware Store Kanpur</title>
+<title>Hindustan Pipes &amp; Tools | Hardware &amp; Services Kanpur</title>
 <style>
   :root {
     --ink: #181c1b;
@@ -31,7 +31,7 @@
     background: var(--paper);
     color: var(--ink);
     font: 15px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
-    padding-bottom: 84px;
+    padding-bottom: 88px;
   }
   a { color: inherit; text-decoration: none; }
   button, input, select { font: inherit; }
@@ -42,7 +42,7 @@
 
   .wrap { max-width: 1400px; width: calc(100% - 6%); margin: auto; }
 
-  /* 1. Brand Header (scrolls out of view naturally when scrolling) */
+  /* 1. Brand Header (scrolls away naturally) */
   .top-brand-bar {
     background: #ffffff;
     padding: 12px 0 8px;
@@ -53,11 +53,7 @@
     justify-content: space-between;
     gap: 12px;
   }
-  .logo {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-  }
+  .logo { display: inline-flex; align-items: center; gap: 10px; }
   .brandmark {
     width: 40px;
     height: 40px;
@@ -75,14 +71,7 @@
   .word strong { font: 800 22px/0.92 var(--display); letter-spacing: -.02em; }
   .word small { font: 700 9px/1.2 system-ui, sans-serif; letter-spacing: .18em; color: var(--muted); margin-top: 2px; }
 
-  .header-right-btns {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    flex: none;
-  }
-
-  /* Map Icon Button right beside Cart Icon */
+  .header-right-btns { display: flex; align-items: center; gap: 8px; flex: none; }
   .map-icon-btn {
     display: inline-flex;
     align-items: center;
@@ -98,7 +87,6 @@
   .map-icon-btn:hover { background: #dbeafe; }
   .map-icon-btn:active { transform: scale(.96); }
 
-  /* Cart Icon + Auto Counter */
   .cart-icon-btn {
     position: relative;
     display: inline-flex;
@@ -132,7 +120,7 @@
     line-height: 1;
   }
 
-  /* 2. Pure CSS Sticky Search Bar (stays pinned at top as you scroll) */
+  /* 2. Pure CSS Sticky Search Bar */
   .sticky-search-bar {
     position: sticky;
     top: 0;
@@ -181,7 +169,7 @@
 
   main { padding: 16px 0 32px; }
 
-  /* Blinkit / Zepto Animated Festival & Sale Strip */
+  /* Animated Festival & Sale Strip */
   .sale-anim-bar {
     margin-bottom: 16px;
     border-radius: 14px;
@@ -219,18 +207,12 @@
     0%, 100% { transform: scale(1); }
     50% { transform: scale(1.06); }
   }
-  .sale-marquee {
-    flex: 1;
-    overflow: hidden;
-    white-space: nowrap;
-    position: relative;
-  }
+  .sale-marquee { flex: 1; overflow: hidden; white-space: nowrap; }
   .sale-marquee-track {
     display: inline-block;
     padding-left: 100%;
     font-weight: 800;
     font-size: 14px;
-    letter-spacing: .02em;
     color: #fff7d6;
     animation: marqueeMove 13s linear infinite;
   }
@@ -351,7 +333,6 @@
   .tbox b { display: block; font-size: 17px; color: #ff8c57; line-height: 1.1; }
   .tbox span { font-size: 9px; text-transform: uppercase; color: #d1d5db; }
 
-  /* Sections & Categories */
   .section { margin-top: 26px; }
   .sectionhead {
     display: flex;
@@ -363,46 +344,141 @@
   }
   .subaction { font-size: 13px; color: var(--rust); font-weight: 700; }
 
-  .catgrid {
-    display: grid;
-    grid-template-columns: repeat(6, minmax(0, 1fr));
+  /* Slider Category Row (Swipeable on Mobile & Desktop) */
+  .cat-slider {
+    display: flex;
     gap: 12px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding: 4px 2px 12px;
+    scrollbar-width: thin;
   }
-  .cat {
+  .cat-slider::-webkit-scrollbar { height: 6px; }
+  .cat-slider::-webkit-scrollbar-thumb { background: #d4d8ce; border-radius: 999px; }
+  .cat-slide {
     --tint: #eeede3;
+    flex: 0 0 124px;
+    scroll-snap-align: start;
     border: 1px solid #dcded5;
     background: var(--tint);
-    border-radius: 12px;
-    padding: 10px 8px 12px;
+    border-radius: 14px;
+    padding: 12px 10px;
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 6px;
+    gap: 7px;
     font-weight: 700;
     font-size: 13px;
     text-align: center;
+    box-shadow: 0 4px 12px rgba(20, 29, 32, 0.04);
     transition: transform .16s, border-color .16s;
   }
-  .cat img {
+  .cat-slide img {
     width: 68px;
     height: 62px;
     object-fit: contain;
     mix-blend-mode: multiply;
   }
-  .cat .cat-fallback {
+  .cat-slide .cat-fallback {
     width: 68px;
     height: 62px;
     display: grid;
     place-items: center;
     font-size: 28px;
   }
-  .cat:hover { transform: translateY(-3px); border-color: #9da096; }
-  .cat[aria-pressed="true"] { box-shadow: 0 0 0 2px #c45b2a inset; border-color: #c45b2a; }
-  .cat:nth-child(2) { --tint: #eee6db; }
-  .cat:nth-child(3) { --tint: #f4e9d6; }
-  .cat:nth-child(4) { --tint: #efe3d9; }
-  .cat:nth-child(5) { --tint: #e7ecdf; }
-  .cat:nth-child(6) { --tint: #e5eaec; }
+  .cat-slide:hover { transform: translateY(-3px); border-color: #9da096; }
+  .cat-slide[aria-pressed="true"] { box-shadow: 0 0 0 2px #c45b2a inset; border-color: #c45b2a; }
+  .cat-slide:nth-child(2n) { --tint: #eee6db; }
+  .cat-slide:nth-child(3n) { --tint: #f4e9d6; }
+  .cat-slide:nth-child(4n) { --tint: #efe3d9; }
+  .cat-slide:nth-child(5n) { --tint: #e7ecdf; }
+  .cat-slide:nth-child(6n) { --tint: #e5eaec; }
+
+  /* Services Section: 6 Category Chips + Vertical Stack of Service Cards (Price + Image + Title + Enquiry + Share) */
+  .services-box {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 18px;
+    box-shadow: var(--shadow);
+  }
+  .srv-cat-grid {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+  .srv-cat-chip {
+    border: 1px solid var(--line);
+    background: #f8f9f5;
+    border-radius: 12px;
+    padding: 10px 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    font-size: 12px;
+    font-weight: 700;
+    text-align: center;
+    transition: .16s;
+  }
+  .srv-cat-chip img { width: 44px; height: 44px; object-fit: contain; border-radius: 8px; }
+  .srv-cat-chip .srv-ico { font-size: 22px; line-height: 1; }
+  .srv-cat-chip.active { background: #fff2e8; border-color: var(--orange); color: var(--rust); }
+
+  .srv-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .srv-card {
+    display: grid;
+    grid-template-columns: 112px 1fr auto;
+    gap: 14px;
+    align-items: center;
+    background: #fafbf7;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 12px;
+    transition: transform .16s, box-shadow .16s;
+  }
+  .srv-card:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(20, 29, 32, 0.06); }
+  .srv-card img {
+    width: 112px;
+    height: 92px;
+    object-fit: cover;
+    border-radius: 10px;
+    background: #fff;
+    border: 1px solid var(--line);
+  }
+  .srv-meta { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+  .srv-tag { font-size: 11px; font-weight: 800; text-transform: uppercase; color: var(--rust); letter-spacing: .05em; }
+  .srv-title { font-size: 16px; font-weight: 800; color: var(--ink); }
+  .srv-price { font-size: 18px; font-weight: 900; color: var(--green); }
+  .srv-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+  .srv-enq-btn {
+    background: var(--wa);
+    color: #fff;
+    border-radius: 9px;
+    padding: 9px 14px;
+    font-size: 12px;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .srv-share-btn {
+    background: #eef2ff;
+    border: 1px solid #c7d2fe;
+    color: #1d4ed8;
+    border-radius: 9px;
+    padding: 9px 12px;
+    font-size: 12px;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
 
   /* Product Grid */
   .productgrid {
@@ -487,7 +563,7 @@
 
   .empty {
     grid-column: 1 / -1;
-    padding: 36px 20px;
+    padding: 32px 18px;
     text-align: center;
     background: #fff;
     border: 1px dashed var(--line);
@@ -519,12 +595,7 @@
     height: 300px;
     background: #eef1ea;
   }
-  .map-frame-wrap iframe {
-    width: 100%;
-    height: 100%;
-    border: 0;
-    display: block;
-  }
+  .map-frame-wrap iframe { width: 100%; height: 100%; border: 0; display: block; }
 
   /* Attractive Centered Footer */
   .styled-footer {
@@ -676,7 +747,7 @@
 
   @media (max-width: 1080px) {
     .productgrid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    .catgrid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .srv-cat-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   }
   @media (max-width: 720px) {
     .word strong { font-size: 19px; }
@@ -686,6 +757,9 @@
     .picwrap { height: 145px; padding: 10px; }
     .pbody { padding: 10px; }
     .btn-row { grid-template-columns: 1fr; gap: 6px; }
+    .srv-card { grid-template-columns: 84px 1fr; }
+    .srv-card img { width: 84px; height: 74px; }
+    .srv-actions { grid-column: 1 / -1; }
     .hero { min-height: 235px; }
     .herocopy { padding: 22px 16px; }
     .call-fab-label { display: none; }
@@ -779,19 +853,26 @@
     </div>
   </section>
 
-  <!-- Shop by Category -->
+  <!-- Slider Shop by Category -->
   <section class="section" id="categories-section" aria-labelledby="cathead">
     <div class="sectionhead">
       <h2 id="cathead">Shop by category</h2>
       <a href="products.html" class="subaction">View all products →</a>
     </div>
-    <div id="categories" class="catgrid">
-      <button type="button" class="cat" data-cat="All" aria-pressed="true"><span class="cat-fallback">🧰</span><span>All Items</span></button>
-      <button type="button" class="cat" data-cat="Pipes" aria-pressed="false"><span class="cat-fallback">🛠️</span><span>Pipes</span></button>
-      <button type="button" class="cat" data-cat="Fittings" aria-pressed="false"><span class="cat-fallback">🔩</span><span>Fittings</span></button>
-      <button type="button" class="cat" data-cat="Valves" aria-pressed="false"><span class="cat-fallback">🚰</span><span>Valves</span></button>
-      <button type="button" class="cat" data-cat="Tools" aria-pressed="false"><span class="cat-fallback">🔧</span><span>Tools</span></button>
-      <button type="button" class="cat" data-cat="Sanitary" aria-pressed="false"><span class="cat-fallback">🚿</span><span>Sanitary</span></button>
+    <div id="categories" class="cat-slider"></div>
+  </section>
+
+  <!-- Services Section (6 service categories + dynamic services stack below with Price, Image, Title, Enquiry & Share) -->
+  <section class="section" id="services-section" aria-labelledby="srvhead">
+    <div class="sectionhead">
+      <h2 id="srvhead">Services</h2>
+      <a href="services.html" class="subaction">Open Services Page →</a>
+    </div>
+    <div class="services-box">
+      <div class="srv-cat-grid" id="srvCatGrid"></div>
+      <div class="srv-stack" id="srvStack">
+        <div class="empty">Loading services…</div>
+      </div>
     </div>
   </section>
 
@@ -859,20 +940,20 @@
     <nav class="bottom-card">
       <a href="index.html" class="active"><span class="b-ico">🏠</span><span>Home</span></a>
       <a href="products.html"><span class="b-ico">📦</span><span>Products</span></a>
-      <button type="button" id="bottomWishBtn"><span class="b-ico">🤍</span><span>Wishlist (<span id="bottomWishCount">0</span>)</span></button>
+      <a href="services.html"><span class="b-ico">🛠️</span><span>Services</span></a>
       <a href="cart.html"><span class="b-ico">🛒</span><span>Cart (<span class="js-cart-count">0</span>)</span></a>
     </nav>
   </div>
 </div>
 
-<!-- Enquiry Modal -->
+<!-- Enquiry Modal (for both Products & Services) -->
 <dialog id="enqDialog">
   <div class="dhead">
-    <h3>Product Enquiry</h3>
+    <h3>Send Enquiry</h3>
     <button type="button" id="closeEnq" style="font-weight:800;font-size:17px">✕</button>
   </div>
   <form class="dbody" id="enqForm">
-    <p id="enqProdLabel" style="font-size:13px;font-weight:700;color:var(--rust)"></p>
+    <p id="enqItemLabel" style="font-size:13px;font-weight:700;color:var(--rust)"></p>
     <input type="text" id="enqName" class="dinput" placeholder="Aapka Naam *" required>
     <input type="tel" id="enqPhone" class="dinput" placeholder="Aapka Phone Number *" required>
     <button type="submit" class="primary" style="background:var(--wa);color:#fff;width:100%">Send on WhatsApp &amp; Submit Enquiry</button>
@@ -891,13 +972,11 @@
   signInAnonymously(auth).catch(() => {});
   updateCartBadge();
 
-  let storePhone = ADMIN_PHONE_TEL;
   let storeWhatsapp = ADMIN_WHATSAPP;
 
   onSnapshot(doc(db, "store_settings", "config"), snap => {
     if (!snap.exists()) return;
     const cfg = snap.data();
-
     if (cfg.logoUrl) {
       const img = document.getElementById("customLogoImg");
       const svg = document.getElementById("defaultLogoSvg");
@@ -908,12 +987,9 @@
       box.style.background = "#ffffff";
       box.style.border = "1px solid var(--line)";
     }
-
     if (cfg.saleBadge) document.getElementById("saleBadgeText").textContent = cfg.saleBadge;
     if (cfg.saleText) document.getElementById("saleMarqueeText").textContent = cfg.saleText;
-
     if (cfg.phone) {
-      storePhone = cfg.phone;
       document.getElementById("callFab").href = `tel:${cfg.phone}`;
       document.getElementById("footerPhone").textContent = `📞 ${cfg.phone}`;
     }
@@ -929,25 +1005,8 @@
     window.location.href = q ? `products.html?q=${encodeURIComponent(q)}` : "products.html";
   };
 
-  let wishOnly = false;
-  function getWish() { return JSON.parse(localStorage.getItem("hpf_wish") || "[]"); }
-  function saveWish(list) {
-    localStorage.setItem("hpf_wish", JSON.stringify(list));
-    document.getElementById("bottomWishCount").textContent = String(list.length);
-  }
-  saveWish(getWish());
-
-  document.getElementById("bottomWishBtn").onclick = () => {
-    wishOnly = !wishOnly;
-    document.getElementById("bottomWishBtn").classList.toggle("active", wishOnly);
-    document.getElementById("prodhead").textContent = wishOnly ? "Saved Wishlist" : "Workshop essentials";
-    renderProducts();
-    document.getElementById("products").scrollIntoView({ behavior: "smooth" });
-  };
-
-  let banners = [];
-  let slideIdx = 0;
-  let slideTimer = null;
+  // Dynamic Banners
+  let banners = [], slideIdx = 0, slideTimer = null;
   function renderBanner() {
     if (!banners.length) return;
     const b = banners[slideIdx % banners.length];
@@ -958,36 +1017,24 @@
     if (b.subtitle) document.getElementById("herosub").textContent = b.subtitle;
     if (b.link) document.getElementById("herobtn").href = b.link;
     if (b.btnText) document.getElementById("herobtn").textContent = b.btnText;
-
     const dots = document.getElementById("heroDots");
     dots.innerHTML = banners.map((_, i) =>
       `<button type="button" class="dot ${i === (slideIdx % banners.length) ? "active" : ""}" data-i="${i}" aria-label="Slide ${i+1}"></button>`
     ).join("");
-    dots.querySelectorAll(".dot").forEach(d => {
-      d.onclick = () => { slideIdx = Number(d.dataset.i); renderBanner(); };
-    });
+    dots.querySelectorAll(".dot").forEach(d => { d.onclick = () => { slideIdx = Number(d.dataset.i); renderBanner(); }; });
   }
-  document.getElementById("prevSlide").onclick = () => {
-    if (!banners.length) return;
-    slideIdx = (slideIdx - 1 + banners.length) % banners.length;
-    renderBanner();
-  };
-  document.getElementById("nextSlide").onclick = () => {
-    if (!banners.length) return;
-    slideIdx = (slideIdx + 1) % banners.length;
-    renderBanner();
-  };
+  document.getElementById("prevSlide").onclick = () => { if (banners.length) { slideIdx = (slideIdx - 1 + banners.length) % banners.length; renderBanner(); } };
+  document.getElementById("nextSlide").onclick = () => { if (banners.length) { slideIdx = (slideIdx + 1) % banners.length; renderBanner(); } };
   onSnapshot(query(collection(db, "banners"), orderBy("createdAt", "desc")), snap => {
     banners = snap.docs.map(d => ({ id: d.id, ...d.data() })).filter(b => b.active !== false);
     if (banners.length) {
       renderBanner();
       clearInterval(slideTimer);
-      if (banners.length > 1) {
-        slideTimer = setInterval(() => { slideIdx = (slideIdx + 1) % banners.length; renderBanner(); }, 4500);
-      }
+      if (banners.length > 1) slideTimer = setInterval(() => { slideIdx = (slideIdx + 1) % banners.length; renderBanner(); }, 4500);
     }
   }, () => {});
 
+  // Countdown Timer
   let cdInt = null;
   onSnapshot(doc(db, "store_settings", "timer"), snap => {
     const strip = document.getElementById("timerStrip");
@@ -1001,6 +1048,7 @@
     cdInt = startCountdown(t.endTime, { d: "tD", h: "tH", m: "tM", s: "tS" });
   }, () => {});
 
+  // Slider Shop by Category
   let activeCat = "All";
   const defaultCats = [
     { name: "All", label: "All Items", icon: "🧰", image: "" },
@@ -1011,61 +1059,144 @@
     { name: "Sanitary", label: "Sanitary", icon: "🚿", image: "" }
   ];
   let adminCats = [];
-
   function renderCategories() {
-    const catGrid = document.getElementById("categories");
+    const slider = document.getElementById("categories");
     const map = new Map(defaultCats.map(c => [c.name.toLowerCase(), { ...c }]));
     adminCats.forEach(c => {
       if (!c.name) return;
-      map.set(c.name.toLowerCase(), {
-        name: c.name,
-        label: c.name,
-        icon: c.icon || "📦",
-        image: c.image || ""
-      });
+      map.set(c.name.toLowerCase(), { name: c.name, label: c.name, icon: c.icon || "📦", image: c.image || "" });
     });
     const merged = Array.from(map.values());
-    catGrid.innerHTML = merged.map(c => {
+    slider.innerHTML = merged.map(c => {
       const pressed = activeCat.toLowerCase() === c.name.toLowerCase();
-      const media = c.image
-        ? `<img src="${c.image}" alt="${c.label}">`
-        : `<span class="cat-fallback">${c.icon || "📦"}</span>`;
-      return `<button type="button" class="cat" data-cat="${c.name}" aria-pressed="${pressed}">${media}<span>${c.label}</span></button>`;
+      const media = c.image ? `<img src="${c.image}" alt="${c.label}">` : `<span class="cat-fallback">${c.icon || "📦"}</span>`;
+      return `<button type="button" class="cat-slide" data-cat="${c.name}" aria-pressed="${pressed}">${media}<span>${c.label}</span></button>`;
     }).join("");
-
-    catGrid.onclick = e => {
+    slider.onclick = e => {
       const b = e.target.closest("[data-cat]");
       if (!b) return;
       activeCat = b.dataset.cat;
-      wishOnly = false;
-      document.getElementById("bottomWishBtn").classList.remove("active");
       document.getElementById("prodhead").textContent = activeCat === "All" ? "Workshop essentials" : activeCat;
       renderCategories();
       renderProducts();
     };
   }
   renderCategories();
-
   onSnapshot(collection(db, "categories"), snap => {
     adminCats = snap.docs.map(d => ({ id: d.id, ...d.data() }));
     renderCategories();
   }, () => {});
 
+  // Services: 6 initial service categories + dynamic services below (Price + Image + Title + Enquiry + Share)
+  const initialSrvCats = [
+    { name: "All", label: "All Services", icon: "🧰", image: "" },
+    { name: "Plumbing", label: "Plumbing", icon: "🔧", image: "" },
+    { name: "Pipe Fitting", label: "Pipe Fitting", icon: "🔩", image: "" },
+    { name: "Leak Repair", label: "Leak Repair", icon: "💧", image: "" },
+    { name: "Tank & Motor", label: "Tank & Motor", icon: "🚰", image: "" },
+    { name: "Tool Rental", label: "Tool Rental", icon: "⚙️", image: "" }
+  ];
+  let activeSrvCat = "All";
+  let allServices = [];
+
+  function renderServiceCats() {
+    const box = document.getElementById("srvCatGrid");
+    const extraNames = allServices.map(s => s.category).filter(Boolean);
+    const map = new Map(initialSrvCats.map(c => [c.name.toLowerCase(), { ...c }]));
+    extraNames.forEach(name => {
+      if (!map.has(name.toLowerCase())) {
+        map.set(name.toLowerCase(), { name, label: name, icon: "🛠️", image: "" });
+      }
+    });
+    const list = Array.from(map.values());
+    box.innerHTML = list.map(c => {
+      const active = activeSrvCat.toLowerCase() === c.name.toLowerCase();
+      const media = c.image ? `<img src="${c.image}" alt="${c.label}">` : `<span class="srv-ico">${c.icon || "🛠️"}</span>`;
+      return `<button type="button" class="srv-cat-chip ${active ? "active" : ""}" data-srvcat="${c.name}">${media}<span>${c.label}</span></button>`;
+    }).join("");
+    box.onclick = e => {
+      const b = e.target.closest("[data-srvcat]");
+      if (!b) return;
+      activeSrvCat = b.dataset.srvcat;
+      renderServiceCats();
+      renderServices();
+    };
+  }
+  renderServiceCats();
+
+  function renderServices() {
+    const stack = document.getElementById("srvStack");
+    const list = allServices.filter(s =>
+      activeSrvCat === "All" || (s.category || "").toLowerCase() === activeSrvCat.toLowerCase()
+    );
+    if (!list.length) {
+      stack.innerHTML = `<div class="empty">Abhi is category mein koi service available nahi hai.</div>`;
+      return;
+    }
+    stack.innerHTML = list.map(s => `
+      <div class="srv-card">
+        <img src="${s.image || ""}" alt="${s.name}">
+        <div class="srv-meta">
+          <span class="srv-tag">${s.category || "Service"}</span>
+          <div class="srv-title">${s.name}</div>
+          <div class="srv-price">₹${s.price || 0}</div>
+        </div>
+        <div class="srv-actions">
+          <button type="button" class="srv-enq-btn" data-srvenq="${s.id}">💬 Enquiry</button>
+          <button type="button" class="srv-share-btn" data-srvshare="${s.id}">🔗 Share</button>
+        </div>
+      </div>
+    `).join("");
+
+    stack.querySelectorAll("[data-srvenq]").forEach(btn => {
+      btn.onclick = () => {
+        const srv = allServices.find(x => x.id === btn.dataset.srvenq);
+        if (srv) startEnquiry({ ...srv, category: srv.category || "Service", unit: "Service" });
+      };
+    });
+    stack.querySelectorAll("[data-srvshare]").forEach(btn => {
+      btn.onclick = async () => {
+        const srv = allServices.find(x => x.id === btn.dataset.srvshare);
+        if (!srv) return;
+        const shareUrl = `${window.location.origin}/services.html?service=${encodeURIComponent(srv.id)}`;
+        const shareText = `${srv.name} — ₹${srv.price || 0} | Hindustan Pipes & Tools\n${shareUrl}`;
+        if (navigator.share) {
+          try { await navigator.share({ title: srv.name, text: shareText, url: shareUrl }); return; } catch (_) {}
+        }
+        try {
+          await navigator.clipboard.writeText(shareText);
+          showToast("Service link copy ho gaya!");
+        } catch (_) {
+          window.open(`https://wa.me/?text=${encodeURIComponent(shareText)}`, "_blank");
+        }
+      };
+    });
+  }
+
+  onSnapshot(query(collection(db, "services"), orderBy("name")), snap => {
+    allServices = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+    renderServiceCats();
+    renderServices();
+  }, () => {
+    renderServices();
+  });
+
+  // Enquiry Modal
   const enqDialog = document.getElementById("enqDialog");
-  let pendingEnqProduct = null;
+  let pendingEnqItem = null;
   document.getElementById("closeEnq").onclick = () => enqDialog.close();
   document.getElementById("enqName").value = localStorage.getItem("hpf_cname") || "";
   document.getElementById("enqPhone").value = localStorage.getItem("hpf_cphone") || "";
 
-  function startEnquiry(prod) {
-    pendingEnqProduct = prod;
-    document.getElementById("enqProdLabel").textContent = `${prod.name} · ₹${prod.price}`;
+  function startEnquiry(item) {
+    pendingEnqItem = item;
+    document.getElementById("enqItemLabel").textContent = `${item.name} · ₹${item.price || 0}`;
     enqDialog.showModal();
   }
 
   document.getElementById("enqForm").onsubmit = async e => {
     e.preventDefault();
-    if (!pendingEnqProduct) return;
+    if (!pendingEnqItem) return;
     const cname = document.getElementById("enqName").value.trim();
     const cphone = document.getElementById("enqPhone").value.trim();
     localStorage.setItem("hpf_cname", cname);
@@ -1073,12 +1204,12 @@
 
     try {
       await addDoc(collection(db, "inquiries"), {
-        productId: pendingEnqProduct.id,
-        productName: pendingEnqProduct.name,
-        category: pendingEnqProduct.category || "Hardware",
-        price: pendingEnqProduct.price || 0,
-        unit: pendingEnqProduct.unit || "Per piece",
-        image: pendingEnqProduct.image || "",
+        productId: pendingEnqItem.id,
+        productName: pendingEnqItem.name,
+        category: pendingEnqItem.category || "Hardware",
+        price: pendingEnqItem.price || 0,
+        unit: pendingEnqItem.unit || "Per piece",
+        image: pendingEnqItem.image || "",
         customerName: cname,
         customerPhone: cphone,
         status: "New",
@@ -1087,42 +1218,36 @@
     } catch (_) {}
 
     const lines = [
-      "Hello Hindustan Pipes & Tools, mujhe is product ki enquiry karni hai:",
+      "Hello Hindustan Pipes & Tools, mujhe iski enquiry karni hai:",
       `Customer: ${cname} (${cphone})`,
-      `Product: ${pendingEnqProduct.name}`,
-      `Category: ${pendingEnqProduct.category || "Hardware"}`,
-      `Price: ₹${pendingEnqProduct.price || 0}${pendingEnqProduct.unit ? " (" + pendingEnqProduct.unit + ")" : ""}`
+      `Item: ${pendingEnqItem.name}`,
+      `Category: ${pendingEnqItem.category || "Hardware"}`,
+      `Price: ₹${pendingEnqItem.price || 0}`
     ];
-    if (pendingEnqProduct.image) lines.push(`Image: ${pendingEnqProduct.image}`);
+    if (pendingEnqItem.image) lines.push(`Image: ${pendingEnqItem.image}`);
     const url = `https://wa.me/${storeWhatsapp || ADMIN_WHATSAPP}?text=${encodeURIComponent(lines.join("\n"))}`;
     enqDialog.close();
     window.open(url, "_blank");
   };
 
+  // Products Grid
   let allProducts = [];
   const grid = document.getElementById("grid");
 
   function renderProducts() {
-    const wish = getWish();
-    const list = allProducts.filter(p => {
-      const catOk = activeCat === "All" || (p.category || "").toLowerCase() === activeCat.toLowerCase();
-      const wishOk = !wishOnly || wish.includes(p.id);
-      return catOk && wishOk;
-    });
+    const list = allProducts.filter(p =>
+      activeCat === "All" || (p.category || "").toLowerCase() === activeCat.toLowerCase()
+    );
     if (!list.length) {
-      grid.innerHTML = `<div class="empty">${wishOnly ? "Wishlist mein abhi koi item nahi hai." : "Abhi is category mein koi product nahi hai."}</div>`;
+      grid.innerHTML = `<div class="empty">Abhi is category mein koi product nahi hai.</div>`;
       return;
     }
     grid.innerHTML = list.map(p => {
       const off = p.oldPrice && p.oldPrice > p.price ? Math.round(((p.oldPrice - p.price) / p.oldPrice) * 100) : 0;
-      const isW = wish.includes(p.id);
       return `
         <article class="pcard">
           <div class="picwrap">
             ${off > 0 ? `<span class="discount">${off}% OFF</span>` : ""}
-            <button type="button" class="heart-btn" data-wish="${p.id}" aria-pressed="${isW}" aria-label="Save to wishlist">
-              <svg class="icon" viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21.2l7.8-7.7 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg>
-            </button>
             <img src="${p.image || ""}" alt="${p.name}">
           </div>
           <div class="pbody">
@@ -1154,16 +1279,6 @@
       btn.onclick = () => {
         const prod = allProducts.find(x => x.id === btn.dataset.enq);
         if (prod) startEnquiry(prod);
-      };
-    });
-    grid.querySelectorAll("[data-wish]").forEach(btn => {
-      btn.onclick = () => {
-        const id = btn.dataset.wish;
-        let w = getWish();
-        if (w.includes(id)) { w = w.filter(x => x !== id); showToast("Wishlist se hataya gaya"); }
-        else { w.push(id); showToast("Wishlist mein save ho gaya"); }
-        saveWish(w);
-        renderProducts();
       };
     });
   }
