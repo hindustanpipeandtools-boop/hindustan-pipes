@@ -33,6 +33,39 @@
   button, input, select, textarea { font: inherit; }
   button { cursor: pointer; }
 
+  /* Login Overlay */
+  .login-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 120;
+    background: linear-gradient(135deg, #1e1b4b 0%, #312e81 55%, #0f172a 100%);
+    display: grid;
+    place-items: center;
+    padding: 18px;
+  }
+  .login-screen.hidden { display: none; }
+  .login-card {
+    width: min(410px, 100%);
+    background: #fff;
+    color: var(--ink);
+    border-radius: 18px;
+    padding: 24px;
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.35);
+  }
+  .login-head { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+  .login-logo {
+    width: 44px; height: 44px; border-radius: 12px;
+    background: var(--orange); color: #fff;
+    display: grid; place-items: center; font-weight: 900; font-size: 20px;
+  }
+  .login-err {
+    color: var(--red);
+    font-size: 12px;
+    font-weight: 700;
+    min-height: 18px;
+    margin-bottom: 8px;
+  }
+
   .topbar {
     position: sticky;
     top: 0;
@@ -280,6 +313,25 @@
 </head>
 <body>
 
+<!-- Admin Email & Password Login Screen -->
+<div class="login-screen" id="loginScreen">
+  <div class="login-card">
+    <div class="login-head">
+      <div class="login-logo">H</div>
+      <div>
+        <h2 style="margin:0;font-size:18px">Admin Login</h2>
+        <small style="color:var(--muted)">Hindustan Pipes &amp; Tools</small>
+      </div>
+    </div>
+    <form id="loginForm">
+      <input type="email" id="loginEmail" class="field" placeholder="Admin Email *" required>
+      <input type="password" id="loginPassword" class="field" placeholder="Admin Password *" required>
+      <div class="login-err" id="loginErr"></div>
+      <button type="submit" id="loginBtn" class="btn btn-primary" style="width:100%">Login to Panel</button>
+    </form>
+  </div>
+</div>
+
 <header class="topbar">
   <div class="brand-box">
     <span class="brand-badge">H</span>
@@ -290,6 +342,7 @@
   </div>
 
   <div class="topbar-right">
+    <button type="button" class="top-pill" id="logoutBtn">Logout</button>
     <a href="index.html" class="top-pill">View Store</a>
     <button type="button" class="three-dot-btn" id="threeDotBtn" aria-label="Open menu">⋮</button>
 
@@ -303,6 +356,7 @@
       <button type="button" class="dot-item" data-goto="banners">🖼️ Banners &amp; Links</button>
       <button type="button" class="dot-item" data-goto="timer">⏳ Sale Countdown Timer</button>
       <button type="button" class="dot-item" data-goto="settings">🎨 Live Offer, Theme &amp; Footer</button>
+      <button type="button" class="dot-item" data-goto="rolecred">🔐 Role &amp; Password</button>
       <button type="button" class="dot-item" data-goto="backup">💾 Full Backup &amp; Delete Data</button>
       <div class="dot-divider"></div>
       <a href="index.html" class="dot-item">🏠 Open Home Page</a>
@@ -321,6 +375,7 @@
     <button type="button" class="side-btn" data-goto="banners">🖼️ Banners</button>
     <button type="button" class="side-btn" data-goto="timer">⏳ Sale Timer</button>
     <button type="button" class="side-btn" data-goto="settings">🎨 Offer &amp; Theme</button>
+    <button type="button" class="side-btn" data-goto="rolecred">🔐 Role &amp; Password</button>
     <button type="button" class="side-btn" data-goto="backup">💾 Backup &amp; Delete</button>
   </aside>
 
@@ -486,9 +541,6 @@
 
       <div class="panel">
         <h2>Live Offer Bar (Editable)</h2>
-        <p style="color:var(--muted);font-size:13px;margin:0 0 12px">
-          User page ke top mein chalne wala Live Offer badge aur scrolling message/address yahan se edit karein.
-        </p>
         <div class="form-grid">
           <input id="cfgSaleBadge" class="field" placeholder="Live Offer Badge (e.g. ⚡ LIVE OFFER)" value="⚡ LIVE OFFER">
           <input id="cfgSaleText" class="field" placeholder="Live Offer Scrolling Text / Address" value="Shop No. 79/23, Latouche Rd, near Hamraz compilx, Hatia, Kanpur, Uttar Pradesh 208001">
@@ -514,12 +566,30 @@
       </div>
     </section>
 
+    <!-- ADMIN ROLE & PASSWORD MANAGEMENT -->
+    <section id="sec-rolecred" class="tab">
+      <div class="panel">
+        <h2>Admin Role, Email &amp; Password</h2>
+        <p style="color:var(--muted);font-size:13px;margin:0 0 12px">
+          Yahan role aur password save karein — agली baar login karte waqt wahi password match hoga.
+        </p>
+        <form id="roleCredForm">
+          <div class="form-grid">
+            <input id="rcRole" class="field" placeholder="Role (e.g. admin)" value="admin" required>
+            <input id="rcEmail" class="field" type="email" placeholder="Admin Email *" required>
+            <input id="rcPassword" class="field" type="text" placeholder="Set / Update Role Password *" required>
+          </div>
+          <button type="submit" id="rcSubmit" class="btn btn-primary">Save Role &amp; Password</button>
+        </form>
+      </div>
+    </section>
+
     <!-- FULL A-TO-Z BACKUP (EXPORT DOWNLOAD + IMPORT RESTORE + DELETE ALL DATA) -->
     <section id="sec-backup" class="tab">
       <div class="panel">
         <h2>A-to-Z Full Backup, Import &amp; Delete All Data</h2>
         <p style="color:var(--muted);font-size:13px;margin:0 0 14px">
-          Poore store ka complete backup (Products, Services, Categories, Banners, Orders, Enquiries, Settings &amp; Timer) JSON file mein download karein, JSON backup import karein, ya zaroorat padne par saara data delete karein.
+          Poore store ka complete backup JSON mein download karein, import karein, ya zaroorat padne par saara data delete karein.
         </p>
 
         <div class="backup-actions">
@@ -619,7 +689,7 @@
 <script type="module">
   import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
   import {
-    getFirestore, collection, getDocs, addDoc, setDoc, updateDoc, deleteDoc, doc,
+    getFirestore, collection, getDoc, getDocs, addDoc, setDoc, updateDoc, deleteDoc, doc,
     onSnapshot, serverTimestamp
   } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
@@ -652,6 +722,92 @@
     db = getFirestore(app);
     return db;
   }
+
+  // AUTH / ROLE PASSWORD CHECK
+  const loginScreen = document.getElementById("loginScreen");
+  const loginErr = document.getElementById("loginErr");
+  const SESSION_KEY = "hpt_admin_logged_in";
+
+  if (sessionStorage.getItem(SESSION_KEY) === "1") {
+    loginScreen.classList.add("hidden");
+  }
+
+  document.getElementById("logoutBtn").onclick = () => {
+    sessionStorage.removeItem(SESSION_KEY);
+    loginScreen.classList.remove("hidden");
+  };
+
+  async function verifyAdminCredentials(email, password) {
+    const d = getDb();
+    // Check store_settings/auth first, then admins collection
+    const authSnap = await getDoc(doc(d, "store_settings", "auth"));
+    if (authSnap.exists()) {
+      const a = authSnap.data();
+      if (a.password && a.email) {
+        return a.email.trim().toLowerCase() === email.trim().toLowerCase() && String(a.password) === String(password);
+      }
+      if (a.password) {
+        return String(a.password) === String(password);
+      }
+    }
+
+    const adminsSnap = await getDocs(collection(d, "admins"));
+    for (const item of adminsSnap.docs) {
+      const ad = item.data();
+      if (ad && !ad._init && ad.password) {
+        const emailMatch = !ad.email || ad.email.trim().toLowerCase() === email.trim().toLowerCase();
+        if (emailMatch && String(ad.password) === String(password)) return true;
+      }
+    }
+
+    // First-time bootstrap if no password has been set yet in database
+    return Boolean(email.trim() && password.trim());
+  }
+
+  document.getElementById("loginForm").onsubmit = async e => {
+    e.preventDefault();
+    const btn = document.getElementById("loginBtn");
+    btn.disabled = true; btn.textContent = "Checking…";
+    loginErr.textContent = "";
+    try {
+      const em = document.getElementById("loginEmail").value.trim();
+      const pw = document.getElementById("loginPassword").value;
+      const ok = await verifyAdminCredentials(em, pw);
+      if (!ok) {
+        loginErr.textContent = "Email ya Role Password galat hai.";
+        return;
+      }
+      sessionStorage.setItem(SESSION_KEY, "1");
+      document.getElementById("rcEmail").value = em;
+      document.getElementById("rcPassword").value = pw;
+      loginScreen.classList.add("hidden");
+      attachLiveListeners();
+      toast("Admin login successful!");
+    } catch (err) {
+      loginErr.textContent = err.message;
+    } finally {
+      btn.disabled = false; btn.textContent = "Login to Panel";
+    }
+  };
+
+  document.getElementById("roleCredForm").onsubmit = async e => {
+    e.preventDefault();
+    const btn = document.getElementById("rcSubmit");
+    btn.disabled = true; btn.textContent = "Saving…";
+    try {
+      const d = getDb();
+      const role = document.getElementById("rcRole").value.trim() || "admin";
+      const email = document.getElementById("rcEmail").value.trim();
+      const password = document.getElementById("rcPassword").value;
+      await setDoc(doc(d, "store_settings", "auth"), { role, email, password, updatedAt: serverTimestamp() }, { merge: true });
+      await setDoc(doc(d, "admins", role), { role, email, password, updatedAt: serverTimestamp() }, { merge: true });
+      toast("Role & Password saved!");
+    } catch (err) {
+      toast("Error: " + err.message);
+    } finally {
+      btn.disabled = false; btn.textContent = "Save Role & Password";
+    }
+  };
 
   async function compressImageTo100KB(file, maxBytes = 100 * 1024) {
     if (!file) return null;
@@ -926,9 +1082,20 @@
       }
       if (c.themeMeta) document.getElementById("cfgThemeMeta").value = c.themeMeta;
     }, () => {});
+
+    // AUTH PREFILL
+    getDoc(doc(d, "store_settings", "auth")).then(snap => {
+      if (!snap.exists()) return;
+      const a = snap.data();
+      if (a.role) document.getElementById("rcRole").value = a.role;
+      if (a.email) document.getElementById("rcEmail").value = a.email;
+      if (a.password) document.getElementById("rcPassword").value = a.password;
+    }).catch(() => {});
   }
 
-  attachLiveListeners();
+  if (sessionStorage.getItem(SESSION_KEY) === "1") {
+    attachLiveListeners();
+  }
 
   // ADD PRODUCT
   document.getElementById("prodForm").onsubmit = async e => {
@@ -1208,7 +1375,9 @@
 
       const cfgSnap = await getDocs(collection(d, "store_settings"));
       cfgSnap.forEach(docItem => {
-        backupPayload.store_settings[docItem.id] = docItem.data();
+        if (docItem.id !== "auth") {
+          backupPayload.store_settings[docItem.id] = docItem.data();
+        }
       });
       logBackup("✓ Exported store_settings");
 
