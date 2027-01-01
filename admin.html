@@ -19,7 +19,6 @@
     --green: #16a34a;
     --red: #dc2626;
     --wa: #25d366;
-    --blue: #0b6ef3;
     --shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
   }
   *, *::before, *::after { box-sizing: border-box; }
@@ -175,7 +174,6 @@
   .btn:disabled { opacity: .6; cursor: not-allowed; }
   .btn-primary { background: var(--primary); color: #fff; }
   .btn-primary:hover { background: var(--primary-hover); }
-  .btn-orange { background: var(--orange); color: #fff; }
   .btn-edit { background: #e0f2fe; color: #0369a1; }
   .btn-danger { background: #fee2e2; color: #b91c1c; }
   .btn-wa { background: var(--wa); color: #fff; }
@@ -392,23 +390,25 @@
             <input id="tSub" class="field" placeholder="Timer Subtext">
             <input id="tEnd" class="field" type="datetime-local" required>
           </div>
-          <button type="submit" class="btn btn-primary">Save Timer</button>
+          <button type="submit" id="tSubmit" class="btn btn-primary">Save Timer</button>
         </form>
       </div>
     </section>
 
     <section id="sec-settings" class="tab">
       <div class="panel">
-        <h2>Website Logo, Sale Animation, Phone &amp; Footer</h2>
+        <h2>Project Keys, Logo, Sale Animation, Phone &amp; Footer</h2>
         <form id="cfgForm">
           <div class="form-grid">
-            <input id="cfgPhone" class="field" placeholder="Call / Phone Number (e.g. +918840364550)">
-            <input id="cfgWa" class="field" placeholder="WhatsApp Number (e.g. 918840364550)">
-            <input id="cfgEmail" class="field" placeholder="Email Address">
-            <input id="cfgSaleBadge" class="field" placeholder="Sale Strip Badge (e.g. ⚡ FESTIVE SALE)">
+            <input id="cfgApiKey" class="field" placeholder="Firebase API Key" value="AIzaSyB-frmR8pkC17Xq_J7Wtw9rsFVp9w2LoTI">
+            <input id="cfgAppId" class="field" placeholder="Firebase App ID" value="1:967277393237:web:44aa59858b7b40408febdc">
+            <input id="cfgPhone" class="field" placeholder="Call / Phone Number" value="+918840364550">
+            <input id="cfgWa" class="field" placeholder="WhatsApp Number" value="918840364550">
+            <input id="cfgEmail" class="field" placeholder="Email Address" value="hindustanpipeandtools@gmail.com">
+            <input id="cfgSaleBadge" class="field" placeholder="Sale Strip Badge" value="⚡ LIVE OFFER">
             <input id="cfgSaleText" class="field" placeholder="Animated Sale / Festival Text">
-            <input id="cfgAddr" class="field" placeholder="Footer Address">
-            <input id="cfgNote" class="field" placeholder="Footer Bottom Line">
+            <input id="cfgAddr" class="field" placeholder="Footer Address" value="Shop No. 79/23, Latouche Rd, near Hamraz compilx, Hatia, Kanpur, Uttar Pradesh 208001">
+            <input id="cfgNote" class="field" placeholder="Footer Bottom Line" value="Quality Pipes, Fittings &amp; Workshop Tools · All Rights Reserved">
             <input id="cfgLogoFile" class="field" type="file" accept="image/*">
           </div>
           <div class="img-info" id="lImgInfo"></div>
@@ -436,7 +436,6 @@
 
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-<!-- 1. Standalone UI Script: Three-Dot Menu & Tab Switching ALWAYS WORK even without internet/module -->
 <script>
   (function () {
     const threeDotBtn = document.getElementById("threeDotBtn");
@@ -455,9 +454,7 @@
     }
 
     function openSection(secKey) {
-      document.querySelectorAll(".tab").forEach(function (t) {
-        t.classList.remove("active");
-      });
+      document.querySelectorAll(".tab").forEach(function (t) { t.classList.remove("active"); });
       document.querySelectorAll(".side-btn, .dot-item[data-goto]").forEach(function (b) {
         b.classList.toggle("active", b.dataset.goto === secKey);
       });
@@ -467,9 +464,7 @@
     }
 
     document.querySelectorAll("[data-goto]").forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        openSection(btn.dataset.goto);
-      });
+      btn.addEventListener("click", function () { openSection(btn.dataset.goto); });
     });
 
     window.__showAdminToast = function (msg) {
@@ -478,22 +473,45 @@
       el.textContent = msg;
       el.classList.add("show");
       clearTimeout(window.__t);
-      window.__t = setTimeout(function () { el.classList.remove("show"); }, 2200);
+      window.__t = setTimeout(function () { el.classList.remove("show"); }, 2600);
     };
   })();
 </script>
 
-<!-- 2. Backend Module: Orders, Enquiries, Products, Services, Categories, Banners, Timer & Settings -->
 <script type="module">
+  import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
   import {
-    db, auth, collection, addDoc, setDoc, updateDoc, deleteDoc, doc,
-    onSnapshot, query, orderBy, serverTimestamp, uploadToCloudinary, signInAnonymously
-  } from "./store-config.js";
+    getFirestore, collection, addDoc, setDoc, updateDoc, deleteDoc, doc,
+    onSnapshot, query, orderBy, serverTimestamp
+  } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
+  const CLOUDINARY_CLOUD_NAME = "il4rqm1u";
+  const CLOUDINARY_UPLOAD_PRESET = "hindustan_preset";
   const toast = window.__showAdminToast || (m => alert(m));
-  signInAnonymously(auth).catch(() => {});
 
-  // Auto-compress any image to <= 100 KB before upload
+  const apiKeyInp = document.getElementById("cfgApiKey");
+  const appIdInp = document.getElementById("cfgAppId");
+
+  localStorage.setItem("hpt_fb_apikey", apiKeyInp.value.trim());
+  localStorage.setItem("hpt_fb_appid", appIdInp.value.trim());
+
+  let db = null;
+  function getDb() {
+    if (db) return db;
+    const apiKey = apiKeyInp.value.trim();
+    const appId = appIdInp.value.trim();
+    const app = getApps().length ? getApps()[0] : initializeApp({
+      apiKey,
+      authDomain: "hindustan-pipes.firebaseapp.com",
+      projectId: "hindustan-pipes",
+      storageBucket: "hindustan-pipes.firebasestorage.app",
+      messagingSenderId: "967277393237",
+      appId
+    });
+    db = getFirestore(app);
+    return db;
+  }
+
   async function compressImageTo100KB(file, maxBytes = 100 * 1024) {
     if (!file) return null;
     const dataUrl = await new Promise((res, rej) => {
@@ -547,6 +565,20 @@
     return new File([fallbackBlob], "compressed.jpg", { type: "image/jpeg" });
   }
 
+  async function uploadImageFile(file) {
+    const smallFile = await compressImageTo100KB(file);
+    const fd = new FormData();
+    fd.append("file", smallFile);
+    fd.append("upload_preset", CLOUDINARY_UPLOAD_PRESET);
+    const res = await fetch(`https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD_NAME}/image/upload`, {
+      method: "POST",
+      body: fd
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error?.message || "Image upload failed");
+    return data.secure_url;
+  }
+
   function bindPreview(inputId, infoId) {
     const inp = document.getElementById(inputId);
     const info = document.getElementById(infoId);
@@ -565,226 +597,271 @@
   bindPreview("bFile", "bImgInfo");
   bindPreview("cfgLogoFile", "lImgInfo");
 
-  // ORDERS
-  onSnapshot(query(collection(db, "orders"), orderBy("createdAt", "desc")), snap => {
-    const orders = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-    document.getElementById("kOrders").textContent = orders.length;
-    document.getElementById("kPending").textContent = orders.filter(o => (o.status || "Pending") === "Pending").length;
-    const rowFn = o => `
-      <div class="list-row">
-        <div>
-          <b>${o.customerName || "Customer"}</b> · ${o.phone || ""} <span class="pill">${o.status || "Pending"}</span><br>
-          <small style="color:var(--muted)">${o.address || ""}, ${o.city || ""} - ${o.pincode || ""} · ${o.paymentMethod || "COD"}</small><br>
-          <small><b>Items:</b> ${(o.items || []).map(i => `${i.name} ×${i.qty}`).join(", ")} · <b>Total: ₹${o.total || 0}</b></small>
-        </div>
-        <div style="display:flex;gap:6px;align-items:center">
-          <select data-ost="${o.id}" class="field" style="width:auto;margin:0;padding:6px">
-            ${["Pending","Confirmed","Packed","Dispatched","Delivered","Cancelled"].map(s => `<option ${o.status === s ? "selected" : ""}>${s}</option>`).join("")}
-          </select>
-          <a href="tel:${o.phone || ""}" class="btn btn-wa" style="padding:6px 10px">Call</a>
-        </div>
-      </div>`;
-    document.getElementById("ordersList").innerHTML = orders.length ? orders.map(rowFn).join("") : "<p style='color:var(--muted)'>Abhi koi order nahi hai.</p>";
-    document.getElementById("dashOrders").innerHTML = orders.length ? orders.slice(0, 4).map(rowFn).join("") : "<p style='color:var(--muted)'>Abhi koi order nahi hai.</p>";
-    document.querySelectorAll("[data-ost]").forEach(sel => {
-      sel.onchange = async () => { await updateDoc(doc(db, "orders", sel.dataset.ost), { status: sel.value }); toast("Order status updated!"); };
-    });
-  }, () => {});
-
-  // ENQUIRIES
-  onSnapshot(query(collection(db, "inquiries"), orderBy("createdAt", "desc")), snap => {
-    const list = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-    document.getElementById("kEnq").textContent = list.length;
-    const box = document.getElementById("enqList");
-    if (!list.length) { box.innerHTML = "<p style='color:var(--muted)'>Abhi koi enquiry nahi aayi.</p>"; return; }
-    box.innerHTML = list.map(qItem => `
-      <div class="list-row">
-        <div style="display:flex;align-items:center;gap:10px">
-          ${qItem.image ? `<img src="${qItem.image}" alt="">` : ""}
-          <div>
-            <b>${qItem.productName || "Item"}</b> <span class="pill">${qItem.category || "Enquiry"}</span> · <b>₹${qItem.price || 0}</b><br>
-            <small>Customer: <b>${qItem.customerName || ""}</b> · Phone: <b>${qItem.customerPhone || ""}</b></small>
-          </div>
-        </div>
-        <div style="display:flex;gap:6px">
-          <a href="tel:${qItem.customerPhone || ""}" class="btn btn-wa" style="padding:6px 10px">Call</a>
-          <button type="button" class="btn btn-danger" data-delenq="${qItem.id}">Delete</button>
-        </div>
-      </div>`).join("");
-    box.querySelectorAll("[data-delenq]").forEach(b => {
-      b.onclick = async () => { await deleteDoc(doc(db, "inquiries", b.dataset.delenq)); toast("Enquiry deleted"); };
-    });
-  }, () => {});
-
-  // PRODUCTS
   let productsCache = [];
+  let servicesCache = [];
+  let bannersCache = [];
+  let currentLogoUrl = "";
+  let listenersAttached = false;
+
+  function attachLiveListeners() {
+    if (listenersAttached) return;
+    const d = getDb();
+    listenersAttached = true;
+
+    onSnapshot(query(collection(d, "orders"), orderBy("createdAt", "desc")), snap => {
+      const orders = snap.docs.map(x => ({ id: x.id, ...x.data() })).filter(x => !x._init);
+      document.getElementById("kOrders").textContent = orders.length;
+      document.getElementById("kPending").textContent = orders.filter(o => (o.status || "Pending") === "Pending").length;
+      const rowFn = o => `
+        <div class="list-row">
+          <div>
+            <b>${o.customerName || "Customer"}</b> · ${o.phone || ""} <span class="pill">${o.status || "Pending"}</span><br>
+            <small style="color:var(--muted)">${o.address || ""}, ${o.city || ""} - ${o.pincode || ""} · ${o.paymentMethod || "COD"}</small><br>
+            <small><b>Items:</b> ${(o.items || []).map(i => `${i.name} ×${i.qty}`).join(", ")} · <b>Total: ₹${o.total || 0}</b></small>
+          </div>
+          <div style="display:flex;gap:6px;align-items:center">
+            <select data-ost="${o.id}" class="field" style="width:auto;margin:0;padding:6px">
+              ${["Pending","Confirmed","Packed","Dispatched","Delivered","Cancelled"].map(s => `<option ${o.status === s ? "selected" : ""}>${s}</option>`).join("")}
+            </select>
+            <a href="tel:${o.phone || ""}" class="btn btn-wa" style="padding:6px 10px">Call</a>
+          </div>
+        </div>`;
+      document.getElementById("ordersList").innerHTML = orders.length ? orders.map(rowFn).join("") : "<p style='color:var(--muted)'>Abhi koi order nahi hai.</p>";
+      document.getElementById("dashOrders").innerHTML = orders.length ? orders.slice(0, 4).map(rowFn).join("") : "<p style='color:var(--muted)'>Abhi koi order nahi hai.</p>";
+      document.querySelectorAll("[data-ost]").forEach(sel => {
+        sel.onchange = async () => { await updateDoc(doc(d, "orders", sel.dataset.ost), { status: sel.value }); toast("Order status updated!"); };
+      });
+    }, err => toast("Orders error: " + err.message));
+
+    onSnapshot(query(collection(d, "inquiries"), orderBy("createdAt", "desc")), snap => {
+      const list = snap.docs.map(x => ({ id: x.id, ...x.data() })).filter(x => !x._init);
+      document.getElementById("kEnq").textContent = list.length;
+      const box = document.getElementById("enqList");
+      if (!list.length) { box.innerHTML = "<p style='color:var(--muted)'>Abhi koi enquiry nahi aayi.</p>"; return; }
+      box.innerHTML = list.map(qItem => `
+        <div class="list-row">
+          <div style="display:flex;align-items:center;gap:10px">
+            ${qItem.image ? `<img src="${qItem.image}" alt="">` : ""}
+            <div>
+              <b>${qItem.productName || "Item"}</b> <span class="pill">${qItem.category || "Enquiry"}</span> · <b>₹${qItem.price || 0}</b><br>
+              <small>Customer: <b>${qItem.customerName || ""}</b> · Phone: <b>${qItem.customerPhone || ""}</b></small>
+            </div>
+          </div>
+          <div style="display:flex;gap:6px">
+            <a href="tel:${qItem.customerPhone || ""}" class="btn btn-wa" style="padding:6px 10px">Call</a>
+            <button type="button" class="btn btn-danger" data-delenq="${qItem.id}">Delete</button>
+          </div>
+        </div>`).join("");
+      box.querySelectorAll("[data-delenq]").forEach(b => {
+        b.onclick = async () => { await deleteDoc(doc(d, "inquiries", b.dataset.delenq)); toast("Enquiry deleted"); };
+      });
+    }, () => {});
+
+    onSnapshot(collection(d, "products"), snap => {
+      productsCache = snap.docs.map(x => ({ id: x.id, ...x.data() })).filter(x => !x._init && x.name);
+      document.getElementById("kProd").textContent = productsCache.length;
+      const box = document.getElementById("prodList");
+      if (!productsCache.length) { box.innerHTML = "<p style='color:var(--muted)'>Koi product nahi hai.</p>"; return; }
+      box.innerHTML = productsCache.map(p => `
+        <div class="list-row">
+          <div style="display:flex;align-items:center;gap:10px">
+            <img src="${p.image || ""}" alt="">
+            <div><b>${p.name}</b><br><small>${p.category || ""} · ₹${p.price} · ${p.unit || ""}</small></div>
+          </div>
+          <div style="display:flex;gap:6px">
+            <button type="button" class="btn btn-edit" data-editp="${p.id}">Edit</button>
+            <button type="button" class="btn btn-danger" data-delp="${p.id}">Delete</button>
+          </div>
+        </div>`).join("");
+      box.querySelectorAll("[data-delp]").forEach(b => {
+        b.onclick = async () => { if (confirm("Delete this product?")) { await deleteDoc(doc(d, "products", b.dataset.delp)); toast("Product deleted"); } };
+      });
+      box.querySelectorAll("[data-editp]").forEach(b => {
+        b.onclick = () => openEditProduct(productsCache.find(x => x.id === b.dataset.editp));
+      });
+    }, err => toast("Products error: " + err.message));
+
+    onSnapshot(collection(d, "services"), snap => {
+      servicesCache = snap.docs.map(x => ({ id: x.id, ...x.data() })).filter(x => !x._init && x.name);
+      document.getElementById("kSrv").textContent = servicesCache.length;
+      const box = document.getElementById("srvList");
+      if (!servicesCache.length) { box.innerHTML = "<p style='color:var(--muted)'>Koi service nahi hai.</p>"; return; }
+      box.innerHTML = servicesCache.map(s => `
+        <div class="list-row">
+          <div style="display:flex;align-items:center;gap:10px">
+            <img src="${s.image || ""}" alt="">
+            <div><b>${s.name}</b><br><small>${s.category || ""} · ₹${s.price || 0}</small></div>
+          </div>
+          <div style="display:flex;gap:6px">
+            <button type="button" class="btn btn-edit" data-edits="${s.id}">Edit</button>
+            <button type="button" class="btn btn-danger" data-dels="${s.id}">Delete</button>
+          </div>
+        </div>`).join("");
+      box.querySelectorAll("[data-dels]").forEach(b => {
+        b.onclick = async () => { if (confirm("Delete this service?")) { await deleteDoc(doc(d, "services", b.dataset.dels)); toast("Service deleted"); } };
+      });
+      box.querySelectorAll("[data-edits]").forEach(b => {
+        b.onclick = () => openEditService(servicesCache.find(x => x.id === b.dataset.edits));
+      });
+    }, () => {});
+
+    onSnapshot(collection(d, "categories"), snap => {
+      const cats = snap.docs.map(x => ({ id: x.id, ...x.data() })).filter(x => x.name);
+      const box = document.getElementById("catList");
+      if (!cats.length) { box.innerHTML = "<p style='color:var(--muted)'>Default categories active hain.</p>"; return; }
+      box.innerHTML = cats.map(c => `
+        <div class="list-row">
+          <div style="display:flex;align-items:center;gap:10px">
+            ${c.image ? `<img src="${c.image}" alt="">` : `<span style="font-size:24px">${c.icon || "📦"}</span>`}
+            <b>${c.name}</b>
+          </div>
+          <button type="button" class="btn btn-danger" data-delc="${c.id}">Delete</button>
+        </div>`).join("");
+      box.querySelectorAll("[data-delc]").forEach(b => {
+        b.onclick = async () => { await deleteDoc(doc(d, "categories", b.dataset.delc)); toast("Category removed"); };
+      });
+    }, () => {});
+
+    onSnapshot(collection(d, "banners"), snap => {
+      bannersCache = snap.docs.map(x => ({ id: x.id, ...x.data() })).filter(x => !x._init && x.title);
+      const box = document.getElementById("bannerList");
+      if (!bannersCache.length) { box.innerHTML = "<p style='color:var(--muted)'>Koi banner nahi hai.</p>"; return; }
+      box.innerHTML = bannersCache.map(b => `
+        <div class="list-row">
+          <div style="display:flex;align-items:center;gap:10px">
+            <img src="${b.image || ""}" alt="" style="width:92px">
+            <div><b>${b.title || ""} ${b.highlight || ""}</b><br><small>${b.subtitle || ""} · Link: ${b.link || "products.html"}</small></div>
+          </div>
+          <div style="display:flex;gap:6px">
+            <button type="button" class="btn btn-edit" data-editb="${b.id}">Edit</button>
+            <button type="button" class="btn btn-danger" data-delb="${b.id}">Delete</button>
+          </div>
+        </div>`).join("");
+      box.querySelectorAll("[data-delb]").forEach(b => {
+        b.onclick = async () => { if (confirm("Delete banner?")) { await deleteDoc(doc(d, "banners", b.dataset.delb)); toast("Banner deleted"); } };
+      });
+      box.querySelectorAll("[data-editb]").forEach(b => {
+        b.onclick = () => openEditBanner(bannersCache.find(x => x.id === b.dataset.editb));
+      });
+    }, () => {});
+
+    onSnapshot(doc(d, "store_settings", "timer"), snap => {
+      if (!snap.exists()) return;
+      const t = snap.data();
+      document.getElementById("tEnabled").checked = !!t.enabled;
+      document.getElementById("tTitle").value = t.title || "";
+      document.getElementById("tSub").value = t.subtitle || "";
+      if (t.endTime) document.getElementById("tEnd").value = t.endTime.slice(0, 16);
+    }, () => {});
+
+    onSnapshot(doc(d, "store_settings", "config"), snap => {
+      if (!snap.exists()) return;
+      const c = snap.data();
+      currentLogoUrl = c.logoUrl || "";
+      if (c.phone) document.getElementById("cfgPhone").value = c.phone;
+      if (c.whatsapp) document.getElementById("cfgWa").value = c.whatsapp;
+      if (c.email) document.getElementById("cfgEmail").value = c.email;
+      if (c.saleBadge) document.getElementById("cfgSaleBadge").value = c.saleBadge;
+      if (c.saleText) document.getElementById("cfgSaleText").value = c.saleText;
+      if (c.footerAddress) document.getElementById("cfgAddr").value = c.footerAddress;
+      if (c.footerNote) document.getElementById("cfgNote").value = c.footerNote;
+    }, () => {});
+  }
+
+  attachLiveListeners();
+
+  // ADD PRODUCT
   document.getElementById("prodForm").onsubmit = async e => {
     e.preventDefault();
     const btn = document.getElementById("pSubmit");
-    btn.disabled = true; btn.textContent = "Converting & Uploading…";
+    btn.disabled = true; btn.textContent = "Saving…";
     try {
-      const smallFile = await compressImageTo100KB(document.getElementById("pFile").files[0]);
-      const image = await uploadToCloudinary(smallFile);
-      await addDoc(collection(db, "products"), {
+      const d = getDb();
+      const image = await uploadImageFile(document.getElementById("pFile").files[0]);
+      await addDoc(collection(d, "products"), {
         name: document.getElementById("pName").value.trim(),
         category: document.getElementById("pCat").value.trim(),
         price: Number(document.getElementById("pPrice").value),
         oldPrice: Number(document.getElementById("pOldPrice").value) || null,
         unit: document.getElementById("pUnit").value.trim() || "Per piece",
-        image, createdAt: serverTimestamp()
+        image,
+        createdAt: serverTimestamp()
       });
-      toast("Product added!"); e.target.reset(); document.getElementById("pImgInfo").textContent = "";
-    } catch (err) { toast(err.message); }
+      toast("Product saved!");
+      e.target.reset();
+      document.getElementById("pImgInfo").textContent = "";
+    } catch (err) { toast("Error: " + err.message); }
     finally { btn.disabled = false; btn.textContent = "Save Product (Auto ~100KB)"; }
   };
-  onSnapshot(query(collection(db, "products"), orderBy("name")), snap => {
-    productsCache = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-    document.getElementById("kProd").textContent = productsCache.length;
-    const box = document.getElementById("prodList");
-    if (!productsCache.length) { box.innerHTML = "<p style='color:var(--muted)'>Koi product nahi hai.</p>"; return; }
-    box.innerHTML = productsCache.map(p => `
-      <div class="list-row">
-        <div style="display:flex;align-items:center;gap:10px">
-          <img src="${p.image || ""}" alt="">
-          <div><b>${p.name}</b><br><small>${p.category || ""} · ₹${p.price} · ${p.unit || ""}</small></div>
-        </div>
-        <div style="display:flex;gap:6px">
-          <button type="button" class="btn btn-edit" data-editp="${p.id}">Edit</button>
-          <button type="button" class="btn btn-danger" data-delp="${p.id}">Delete</button>
-        </div>
-      </div>`).join("");
-    box.querySelectorAll("[data-delp]").forEach(b => {
-      b.onclick = async () => { if (confirm("Delete this product?")) { await deleteDoc(doc(db, "products", b.dataset.delp)); toast("Product deleted"); } };
-    });
-    box.querySelectorAll("[data-editp]").forEach(b => {
-      b.onclick = () => openEditProduct(productsCache.find(x => x.id === b.dataset.editp));
-    });
-  }, () => {});
 
-  // SERVICES
-  let servicesCache = [];
+  // ADD SERVICE
   document.getElementById("srvForm").onsubmit = async e => {
     e.preventDefault();
     const btn = document.getElementById("sSubmit");
-    btn.disabled = true; btn.textContent = "Converting & Uploading…";
+    btn.disabled = true; btn.textContent = "Saving…";
     try {
-      const smallFile = await compressImageTo100KB(document.getElementById("sFile").files[0]);
-      const image = await uploadToCloudinary(smallFile);
-      await addDoc(collection(db, "services"), {
+      const d = getDb();
+      const image = await uploadImageFile(document.getElementById("sFile").files[0]);
+      await addDoc(collection(d, "services"), {
         name: document.getElementById("sName").value.trim(),
         category: document.getElementById("sCat").value.trim(),
         price: Number(document.getElementById("sPrice").value) || 0,
-        image, createdAt: serverTimestamp()
+        image,
+        createdAt: serverTimestamp()
       });
-      toast("Service added!"); e.target.reset(); document.getElementById("sImgInfo").textContent = "";
-    } catch (err) { toast(err.message); }
+      toast("Service saved!");
+      e.target.reset();
+      document.getElementById("sImgInfo").textContent = "";
+    } catch (err) { toast("Error: " + err.message); }
     finally { btn.disabled = false; btn.textContent = "Save Service (Auto ~100KB)"; }
   };
-  onSnapshot(query(collection(db, "services"), orderBy("name")), snap => {
-    servicesCache = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-    document.getElementById("kSrv").textContent = servicesCache.length;
-    const box = document.getElementById("srvList");
-    if (!servicesCache.length) { box.innerHTML = "<p style='color:var(--muted)'>Koi service nahi hai.</p>"; return; }
-    box.innerHTML = servicesCache.map(s => `
-      <div class="list-row">
-        <div style="display:flex;align-items:center;gap:10px">
-          <img src="${s.image || ""}" alt="">
-          <div><b>${s.name}</b><br><small>${s.category || ""} · ₹${s.price || 0}</small></div>
-        </div>
-        <div style="display:flex;gap:6px">
-          <button type="button" class="btn btn-edit" data-edits="${s.id}">Edit</button>
-          <button type="button" class="btn btn-danger" data-dels="${s.id}">Delete</button>
-        </div>
-      </div>`).join("");
-    box.querySelectorAll("[data-dels]").forEach(b => {
-      b.onclick = async () => { if (confirm("Delete this service?")) { await deleteDoc(doc(db, "services", b.dataset.dels)); toast("Service deleted"); } };
-    });
-    box.querySelectorAll("[data-edits]").forEach(b => {
-      b.onclick = () => openEditService(servicesCache.find(x => x.id === b.dataset.edits));
-    });
-  }, () => {});
 
-  // CATEGORIES
+  // ADD CATEGORY
   document.getElementById("catForm").onsubmit = async e => {
     e.preventDefault();
     const btn = document.getElementById("cSubmit");
     btn.disabled = true; btn.textContent = "Saving…";
     try {
+      const d = getDb();
       const name = document.getElementById("cName").value.trim();
       const icon = document.getElementById("cIcon").value.trim() || "📦";
       const rawFile = document.getElementById("cFile").files[0];
-      let image = "";
-      if (rawFile) image = await uploadToCloudinary(await compressImageTo100KB(rawFile));
-      const docId = name.toLowerCase().replace(/[^a-z0-9]+/g, "_");
       const payload = { name, icon };
-      if (image) payload.image = image;
-      await setDoc(doc(db, "categories", docId), payload, { merge: true });
-      toast("Category saved!"); e.target.reset(); document.getElementById("cImgInfo").textContent = "";
-    } catch (err) { toast(err.message); }
+      if (rawFile) payload.image = await uploadImageFile(rawFile);
+      const docId = name.toLowerCase().replace(/[^a-z0-9]+/g, "_");
+      await setDoc(doc(d, "categories", docId), payload, { merge: true });
+      toast("Category saved!");
+      e.target.reset();
+      document.getElementById("cImgInfo").textContent = "";
+    } catch (err) { toast("Error: " + err.message); }
     finally { btn.disabled = false; btn.textContent = "Save Category (Auto ~100KB)"; }
   };
-  onSnapshot(collection(db, "categories"), snap => {
-    const box = document.getElementById("catList");
-    if (snap.empty) { box.innerHTML = "<p style='color:var(--muted)'>Default categories active hain.</p>"; return; }
-    box.innerHTML = snap.docs.map(d => {
-      const c = d.data();
-      return `<div class="list-row">
-        <div style="display:flex;align-items:center;gap:10px">
-          ${c.image ? `<img src="${c.image}" alt="">` : `<span style="font-size:24px">${c.icon || "📦"}</span>`}
-          <b>${c.name}</b>
-        </div>
-        <button type="button" class="btn btn-danger" data-delc="${d.id}">Delete</button>
-      </div>`;
-    }).join("");
-    box.querySelectorAll("[data-delc]").forEach(b => {
-      b.onclick = async () => { await deleteDoc(doc(db, "categories", b.dataset.delc)); toast("Category removed"); };
-    });
-  }, () => {});
 
-  // BANNERS
-  let bannersCache = [];
+  // ADD BANNER
   document.getElementById("bannerForm").onsubmit = async e => {
     e.preventDefault();
     const btn = document.getElementById("bSubmit");
-    btn.disabled = true; btn.textContent = "Converting & Uploading…";
+    btn.disabled = true; btn.textContent = "Saving…";
     try {
-      const smallFile = await compressImageTo100KB(document.getElementById("bFile").files[0]);
-      const image = await uploadToCloudinary(smallFile);
-      await addDoc(collection(db, "banners"), {
+      const d = getDb();
+      const image = await uploadImageFile(document.getElementById("bFile").files[0]);
+      await addDoc(collection(d, "banners"), {
         tag: document.getElementById("bTag").value.trim(),
         title: document.getElementById("bTitle").value.trim(),
         highlight: document.getElementById("bHigh").value.trim(),
         subtitle: document.getElementById("bSub").value.trim(),
         btnText: document.getElementById("bBtn").value.trim() || "Shop Now →",
         link: document.getElementById("bLink").value.trim() || "products.html",
-        image, active: true, createdAt: serverTimestamp()
+        image,
+        active: true,
+        createdAt: serverTimestamp()
       });
-      toast("Banner added!"); e.target.reset(); document.getElementById("bImgInfo").textContent = "";
-    } catch (err) { toast(err.message); }
+      toast("Banner saved!");
+      e.target.reset();
+      document.getElementById("bImgInfo").textContent = "";
+    } catch (err) { toast("Error: " + err.message); }
     finally { btn.disabled = false; btn.textContent = "Save Banner (Auto ~100KB)"; }
   };
-  onSnapshot(query(collection(db, "banners"), orderBy("createdAt", "desc")), snap => {
-    bannersCache = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-    const box = document.getElementById("bannerList");
-    if (!bannersCache.length) { box.innerHTML = "<p style='color:var(--muted)'>Koi banner nahi hai.</p>"; return; }
-    box.innerHTML = bannersCache.map(b => `
-      <div class="list-row">
-        <div style="display:flex;align-items:center;gap:10px">
-          <img src="${b.image || ""}" alt="" style="width:92px">
-          <div><b>${b.title || ""} ${b.highlight || ""}</b><br><small>${b.subtitle || ""} · Link: ${b.link || "products.html"}</small></div>
-        </div>
-        <div style="display:flex;gap:6px">
-          <button type="button" class="btn btn-edit" data-editb="${b.id}">Edit</button>
-          <button type="button" class="btn btn-danger" data-delb="${b.id}">Delete</button>
-        </div>
-      </div>`).join("");
-    box.querySelectorAll("[data-delb]").forEach(b => {
-      b.onclick = async () => { if (confirm("Delete banner?")) { await deleteDoc(doc(db, "banners", b.dataset.delb)); toast("Banner deleted"); } };
-    });
-    box.querySelectorAll("[data-editb]").forEach(b => {
-      b.onclick = () => openEditBanner(bannersCache.find(x => x.id === b.dataset.editb));
-    });
-  }, () => {});
 
   // EDIT MODAL
   const editDlg = document.getElementById("editDialog");
@@ -795,11 +872,11 @@
     if (!p) return;
     document.getElementById("editTitle").textContent = "Edit Product";
     editForm.innerHTML = `
-      <input id="eName" class="field" value="${p.name || ""}" placeholder="Title" required>
-      <input id="eCat" class="field" value="${p.category || ""}" placeholder="Category" required>
-      <input id="ePrice" class="field" type="number" value="${p.price || 0}" placeholder="Price" required>
+      <input id="eName" class="field" value="${p.name || ""}" required>
+      <input id="eCat" class="field" value="${p.category || ""}" required>
+      <input id="ePrice" class="field" type="number" value="${p.price || 0}" required>
       <input id="eOld" class="field" type="number" value="${p.oldPrice || ""}" placeholder="Old Price">
-      <input id="eUnit" class="field" value="${p.unit || ""}" placeholder="Unit">
+      <input id="eUnit" class="field" value="${p.unit || ""}">
       <input id="eFile" class="field" type="file" accept="image/*">
       <button type="submit" id="eSave" class="btn btn-primary" style="width:100%">Update Product</button>`;
     editDlg.showModal();
@@ -807,10 +884,11 @@
       ev.preventDefault();
       const sb = document.getElementById("eSave"); sb.disabled = true;
       try {
+        const d = getDb();
         let image = p.image || "";
         const f = document.getElementById("eFile").files[0];
-        if (f) image = await uploadToCloudinary(await compressImageTo100KB(f));
-        await updateDoc(doc(db, "products", p.id), {
+        if (f) image = await uploadImageFile(f);
+        await updateDoc(doc(d, "products", p.id), {
           name: document.getElementById("eName").value.trim(),
           category: document.getElementById("eCat").value.trim(),
           price: Number(document.getElementById("ePrice").value),
@@ -819,7 +897,7 @@
           image
         });
         toast("Product updated!"); editDlg.close();
-      } catch (err) { toast(err.message); }
+      } catch (err) { toast("Error: " + err.message); }
       finally { sb.disabled = false; }
     };
   }
@@ -828,9 +906,9 @@
     if (!s) return;
     document.getElementById("editTitle").textContent = "Edit Service";
     editForm.innerHTML = `
-      <input id="eName" class="field" value="${s.name || ""}" placeholder="Service Title" required>
-      <input id="eCat" class="field" value="${s.category || ""}" placeholder="Category" required>
-      <input id="ePrice" class="field" type="number" value="${s.price || 0}" placeholder="Price" required>
+      <input id="eName" class="field" value="${s.name || ""}" required>
+      <input id="eCat" class="field" value="${s.category || ""}" required>
+      <input id="ePrice" class="field" type="number" value="${s.price || 0}" required>
       <input id="eFile" class="field" type="file" accept="image/*">
       <button type="submit" id="eSave" class="btn btn-primary" style="width:100%">Update Service</button>`;
     editDlg.showModal();
@@ -838,17 +916,18 @@
       ev.preventDefault();
       const sb = document.getElementById("eSave"); sb.disabled = true;
       try {
+        const d = getDb();
         let image = s.image || "";
         const f = document.getElementById("eFile").files[0];
-        if (f) image = await uploadToCloudinary(await compressImageTo100KB(f));
-        await updateDoc(doc(db, "services", s.id), {
+        if (f) image = await uploadImageFile(f);
+        await updateDoc(doc(d, "services", s.id), {
           name: document.getElementById("eName").value.trim(),
           category: document.getElementById("eCat").value.trim(),
           price: Number(document.getElementById("ePrice").value) || 0,
           image
         });
         toast("Service updated!"); editDlg.close();
-      } catch (err) { toast(err.message); }
+      } catch (err) { toast("Error: " + err.message); }
       finally { sb.disabled = false; }
     };
   }
@@ -858,11 +937,11 @@
     document.getElementById("editTitle").textContent = "Edit Banner";
     editForm.innerHTML = `
       <input id="eTag" class="field" value="${b.tag || ""}" placeholder="Tag">
-      <input id="eTitle" class="field" value="${b.title || ""}" placeholder="Headline" required>
-      <input id="eHigh" class="field" value="${b.highlight || ""}" placeholder="Highlight Line">
+      <input id="eTitle" class="field" value="${b.title || ""}" required>
+      <input id="eHigh" class="field" value="${b.highlight || ""}" placeholder="Highlight">
       <input id="eSub" class="field" value="${b.subtitle || ""}" placeholder="Subtitle">
       <input id="eBtn" class="field" value="${b.btnText || ""}" placeholder="Button Text">
-      <input id="eLink" class="field" value="${b.link || ""}" placeholder="Banner Link">
+      <input id="eLink" class="field" value="${b.link || ""}" placeholder="Link">
       <input id="eFile" class="field" type="file" accept="image/*">
       <button type="submit" id="eSave" class="btn btn-primary" style="width:100%">Update Banner</button>`;
     editDlg.showModal();
@@ -870,10 +949,11 @@
       ev.preventDefault();
       const sb = document.getElementById("eSave"); sb.disabled = true;
       try {
+        const d = getDb();
         let image = b.image || "";
         const f = document.getElementById("eFile").files[0];
-        if (f) image = await uploadToCloudinary(await compressImageTo100KB(f));
-        await updateDoc(doc(db, "banners", b.id), {
+        if (f) image = await uploadImageFile(f);
+        await updateDoc(doc(d, "banners", b.id), {
           tag: document.getElementById("eTag").value.trim(),
           title: document.getElementById("eTitle").value.trim(),
           highlight: document.getElementById("eHigh").value.trim(),
@@ -883,54 +963,48 @@
           image
         });
         toast("Banner updated!"); editDlg.close();
-      } catch (err) { toast(err.message); }
+      } catch (err) { toast("Error: " + err.message); }
       finally { sb.disabled = false; }
     };
   }
 
-  // TIMER
-  onSnapshot(doc(db, "store_settings", "timer"), snap => {
-    if (!snap.exists()) return;
-    const t = snap.data();
-    document.getElementById("tEnabled").checked = !!t.enabled;
-    document.getElementById("tTitle").value = t.title || "";
-    document.getElementById("tSub").value = t.subtitle || "";
-    if (t.endTime) document.getElementById("tEnd").value = t.endTime.slice(0, 16);
-  }, () => {});
+  // SAVE TIMER
   document.getElementById("timerForm").onsubmit = async e => {
     e.preventDefault();
-    await setDoc(doc(db, "store_settings", "timer"), {
-      enabled: document.getElementById("tEnabled").checked,
-      title: document.getElementById("tTitle").value.trim(),
-      subtitle: document.getElementById("tSub").value.trim(),
-      endTime: document.getElementById("tEnd").value
-    });
-    toast("Sale timer saved!");
+    const btn = document.getElementById("tSubmit");
+    btn.disabled = true; btn.textContent = "Saving…";
+    try {
+      const d = getDb();
+      await setDoc(doc(d, "store_settings", "timer"), {
+        enabled: document.getElementById("tEnabled").checked,
+        title: document.getElementById("tTitle").value.trim(),
+        subtitle: document.getElementById("tSub").value.trim(),
+        endTime: document.getElementById("tEnd").value
+      });
+      toast("Sale timer saved!");
+    } catch (err) { toast("Error: " + err.message); }
+    finally { btn.disabled = false; btn.textContent = "Save Timer"; }
   };
 
-  // LOGO, CONTACT & FOOTER
-  let currentLogoUrl = "";
-  onSnapshot(doc(db, "store_settings", "config"), snap => {
-    if (!snap.exists()) return;
-    const c = snap.data();
-    currentLogoUrl = c.logoUrl || "";
-    if (c.phone) document.getElementById("cfgPhone").value = c.phone;
-    if (c.whatsapp) document.getElementById("cfgWa").value = c.whatsapp;
-    if (c.email) document.getElementById("cfgEmail").value = c.email;
-    if (c.saleBadge) document.getElementById("cfgSaleBadge").value = c.saleBadge;
-    if (c.saleText) document.getElementById("cfgSaleText").value = c.saleText;
-    if (c.footerAddress) document.getElementById("cfgAddr").value = c.footerAddress;
-    if (c.footerNote) document.getElementById("cfgNote").value = c.footerNote;
-  }, () => {});
+  // SAVE LOGO, KEYS, CONTACT & FOOTER
   document.getElementById("cfgForm").onsubmit = async e => {
     e.preventDefault();
     const btn = document.getElementById("cfgSubmit");
     btn.disabled = true; btn.textContent = "Saving…";
     try {
+      const apiKey = apiKeyInp.value.trim();
+      const appId = appIdInp.value.trim();
+      localStorage.setItem("hpt_fb_apikey", apiKey);
+      localStorage.setItem("hpt_fb_appid", appId);
+      db = null;
+      const d = getDb();
+      attachLiveListeners();
+
       let logoUrl = currentLogoUrl;
       const f = document.getElementById("cfgLogoFile").files[0];
-      if (f) logoUrl = await uploadToCloudinary(await compressImageTo100KB(f));
-      await setDoc(doc(db, "store_settings", "config"), {
+      if (f) logoUrl = await uploadImageFile(f);
+
+      await setDoc(doc(d, "store_settings", "config"), {
         logoUrl,
         phone: document.getElementById("cfgPhone").value.trim(),
         whatsapp: document.getElementById("cfgWa").value.trim(),
@@ -940,10 +1014,11 @@
         footerAddress: document.getElementById("cfgAddr").value.trim(),
         footerNote: document.getElementById("cfgNote").value.trim()
       }, { merge: true });
-      toast("Store settings saved!");
+
+      toast("All settings saved!");
       document.getElementById("cfgLogoFile").value = "";
       document.getElementById("lImgInfo").textContent = "";
-    } catch (err) { toast(err.message); }
+    } catch (err) { toast("Error: " + err.message); }
     finally { btn.disabled = false; btn.textContent = "Save All Settings"; }
   };
 </script>
