@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#f36931">
-<meta name="description" content="Hindustan Pipes & Tools — Latouche Road, Bansmandi Main Chauraha, Kanpur.">
+<meta name="description" content="Hindustan Pipe And tools Company, Shop No. 79/23, Latouche Rd, near Hamraz compilx, Hatia, Kanpur, Uttar Pradesh 208001.">
 <title>Hindustan Pipes &amp; Tools | Hardware Store Kanpur</title>
 <style>
   :root {
     --ink: #181c1b;
     --muted: #626862;
     --line: #e2e5dd;
-    --paper: #f5f6f1;
+    --paper: #f6f7f2;
     --card: #ffffff;
     --dark: #141d20;
     --orange: #ff733c;
@@ -19,13 +19,13 @@
     --rust: #ae3c13;
     --wa: #25d366;
     --green: #16a34a;
+    --blue: #0b6ef3;
     --blinkit-yellow: #f8cb46;
-    --shadow: 0 10px 26px rgba(20, 29, 32, 0.08);
-    --nav-card-shadow: 0 6px 20px rgba(20, 29, 32, 0.07);
+    --shadow: 0 10px 28px rgba(20, 29, 32, 0.08);
     --display: "Arial Narrow", "Impact", system-ui, sans-serif;
   }
   *, *::before, *::after { box-sizing: border-box; }
-  html { scroll-behavior: smooth; scroll-padding-top: 20px; }
+  html { scroll-behavior: smooth; }
   body {
     margin: 0;
     background: var(--paper);
@@ -42,78 +42,63 @@
 
   .wrap { max-width: 1400px; width: calc(100% - 6%); margin: auto; }
 
-  /* Blinkit Android-Style Top Navigation Card */
-  .blinkit-top-sticky {
-    position: sticky;
-    top: 0;
-    z-index: 40;
-    padding: 10px 0 6px;
-    background: linear-gradient(to bottom, rgba(245,246,241,0.96), rgba(245,246,241,0.75) 80%, transparent);
-    backdrop-filter: blur(8px);
+  /* 1. Brand Header (scrolls out of view naturally when scrolling) */
+  .top-brand-bar {
+    background: #ffffff;
+    padding: 12px 0 8px;
   }
-  .nav-card {
-    background: var(--card);
-    border: 1px solid var(--line);
-    border-radius: 16px;
-    padding: 10px 14px;
-    box-shadow: var(--nav-card-shadow);
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-  }
-  .nav-card-row {
+  .brand-row {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 10px;
-  }
-  .nav-left {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    min-width: 0;
+    gap: 12px;
   }
   .logo {
     display: inline-flex;
     align-items: center;
-    gap: 9px;
+    gap: 10px;
   }
   .brandmark {
-    width: 38px;
-    height: 38px;
+    width: 40px;
+    height: 40px;
     border-radius: 11px;
     background: var(--orange);
     display: grid;
     place-items: center;
+    overflow: hidden;
     transform: rotate(-2deg);
-    box-shadow: 0 5px 12px rgba(255, 115, 60, 0.28);
+    box-shadow: 0 5px 14px rgba(255, 115, 60, 0.28);
   }
-  .brandmark svg { width: 24px; height: 24px; fill: #141d20; }
+  .brandmark svg { width: 25px; height: 25px; fill: #141d20; }
+  .brandmark img { width: 100%; height: 100%; object-fit: cover; display: block; }
   .word { display: flex; flex-direction: column; }
-  .word strong { font: 800 21px/0.92 var(--display); letter-spacing: -.02em; }
+  .word strong { font: 800 22px/0.92 var(--display); letter-spacing: -.02em; }
   .word small { font: 700 9px/1.2 system-ui, sans-serif; letter-spacing: .18em; color: var(--muted); margin-top: 2px; }
 
-  .nav-quick-icons {
+  .header-right-btns {
     display: flex;
     align-items: center;
-    gap: 6px;
-    margin-left: 4px;
+    gap: 8px;
+    flex: none;
   }
-  .quick-chip {
+
+  /* Map Icon Button right beside Cart Icon */
+  .map-icon-btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 36px;
-    height: 36px;
-    border-radius: 10px;
-    background: #f5f6f0;
-    border: 1px solid var(--line);
-    color: var(--ink);
-    transition: background .15s, border-color .15s;
+    width: 42px;
+    height: 42px;
+    border-radius: 11px;
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    color: var(--blue);
+    transition: transform .15s, background .15s;
   }
-  .quick-chip:hover { background: #fff2e8; border-color: #f3b598; color: var(--rust); }
+  .map-icon-btn:hover { background: #dbeafe; }
+  .map-icon-btn:active { transform: scale(.96); }
 
-  /* Cart Icon Only + Auto Counter */
+  /* Cart Icon + Auto Counter */
   .cart-icon-btn {
     position: relative;
     display: inline-flex;
@@ -121,7 +106,7 @@
     justify-content: center;
     width: 42px;
     height: 42px;
-    border-radius: 12px;
+    border-radius: 11px;
     background: var(--dark);
     color: #fff;
     flex: none;
@@ -147,16 +132,26 @@
     line-height: 1;
   }
 
-  /* Search Bar inside Top Card */
+  /* 2. Pure CSS Sticky Search Bar (stays pinned at top as you scroll) */
+  .sticky-search-bar {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(10px);
+    padding: 8px 0 10px;
+    border-bottom: 1px solid var(--line);
+    box-shadow: 0 4px 14px rgba(20, 29, 32, 0.05);
+  }
   .search-wrap {
     display: flex;
     align-items: center;
     gap: 8px;
-    background: #f4f5ef;
+    background: #f3f4ee;
     border: 1px solid #dfe2d8;
     border-radius: 11px;
     padding: 4px 6px 4px 12px;
-    height: 42px;
+    height: 43px;
     width: 100%;
   }
   .search-wrap:focus-within {
@@ -178,15 +173,73 @@
     color: #141d20;
     font-weight: 800;
     font-size: 13px;
-    padding: 0 15px;
-    height: 32px;
+    padding: 0 16px;
+    height: 33px;
     border-radius: 8px;
   }
   .search-submit:hover { background: #ff8757; }
 
-  main { padding: 14px 0 36px; }
+  main { padding: 16px 0 32px; }
 
-  /* Hero Banner Carousel (customizable from Admin) */
+  /* Blinkit / Zepto Animated Festival & Sale Strip */
+  .sale-anim-bar {
+    margin-bottom: 16px;
+    border-radius: 14px;
+    background: linear-gradient(120deg, #151c24, #2b182e, #151c24);
+    background-size: 220% 220%;
+    animation: gradShift 5s ease infinite;
+    color: #fff;
+    padding: 11px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    overflow: hidden;
+    border: 1px solid rgba(248, 203, 70, 0.35);
+    box-shadow: var(--shadow);
+  }
+  @keyframes gradShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+  .sale-badge {
+    background: var(--blinkit-yellow);
+    color: #141d20;
+    font-size: 11px;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: .08em;
+    padding: 4px 10px;
+    border-radius: 999px;
+    white-space: nowrap;
+    animation: popPulse 1.8s ease-in-out infinite;
+  }
+  @keyframes popPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.06); }
+  }
+  .sale-marquee {
+    flex: 1;
+    overflow: hidden;
+    white-space: nowrap;
+    position: relative;
+  }
+  .sale-marquee-track {
+    display: inline-block;
+    padding-left: 100%;
+    font-weight: 800;
+    font-size: 14px;
+    letter-spacing: .02em;
+    color: #fff7d6;
+    animation: marqueeMove 13s linear infinite;
+  }
+  @keyframes marqueeMove {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-100%); }
+  }
+
+  /* Hero Banner Carousel */
   .hero {
     isolation: isolate;
     position: relative;
@@ -442,23 +495,72 @@
     color: var(--muted);
   }
 
-  /* Dynamic Footer (editable from Admin) */
-  footer {
-    border-top: 1px solid var(--line);
-    background: #fff;
-    padding: 20px 0;
-    color: #5e655d;
-    font-size: 13px;
+  /* Live Store Map Card */
+  .map-section {
     margin-top: 28px;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 18px;
+    box-shadow: var(--shadow);
   }
-  footer .wrap {
+  .map-top {
     display: flex;
     justify-content: space-between;
     align-items: center;
     gap: 12px;
     flex-wrap: wrap;
+    margin-bottom: 14px;
   }
-  footer strong { display: block; color: var(--ink); font-size: 15px; }
+  .map-frame-wrap {
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    height: 300px;
+    background: #eef1ea;
+  }
+  .map-frame-wrap iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    display: block;
+  }
+
+  /* Attractive Centered Footer */
+  .styled-footer {
+    margin-top: 32px;
+    background: linear-gradient(180deg, #ffffff 0%, #f1f3eb 100%);
+    border-top: 2px solid var(--line);
+    padding: 34px 0 38px;
+    text-align: center;
+  }
+  .footer-center {
+    max-width: 680px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+  }
+  .footer-brand-title {
+    font: 800 32px/1 var(--display);
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    color: var(--ink);
+  }
+  .footer-brand-title span { color: var(--orange-dark); }
+  .footer-addr { font-size: 14px; font-weight: 600; color: #374151; }
+  .footer-contacts {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    margin-top: 4px;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .footer-copy { margin-top: 8px; font-size: 12px; color: var(--muted); }
 
   /* Enquiry Modal */
   dialog {
@@ -473,13 +575,7 @@
   dialog::backdrop { background: rgba(20, 29, 32, 0.65); }
   .dhead { display: flex; justify-content: space-between; align-items: center; padding: 14px 18px; border-bottom: 1px solid var(--line); }
   .dbody { padding: 18px; display: flex; flex-direction: column; gap: 10px; }
-  .dinput {
-    width: 100%;
-    padding: 10px 12px;
-    border: 1px solid var(--line);
-    border-radius: 9px;
-    outline: none;
-  }
+  .dinput { width: 100%; padding: 10px 12px; border: 1px solid var(--line); border-radius: 9px; outline: none; }
   .dinput:focus { border-color: var(--orange); }
 
   /* Floating Circular Call Us Button (Bottom-Left) */
@@ -528,14 +624,14 @@
     right: 0;
     z-index: 45;
     padding: 6px 0 10px;
-    background: linear-gradient(to top, rgba(245,246,241,0.96), rgba(245,246,241,0.75) 75%, transparent);
+    background: linear-gradient(to top, rgba(246,247,242,0.96), rgba(246,247,242,0.75) 75%, transparent);
     backdrop-filter: blur(8px);
   }
   .bottom-card {
     background: #fff;
     border: 1px solid var(--line);
     border-radius: 16px;
-    box-shadow: var(--nav-card-shadow);
+    box-shadow: 0 6px 20px rgba(20, 29, 32, 0.08);
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     padding: 6px 4px;
@@ -584,8 +680,8 @@
   }
   @media (max-width: 720px) {
     .word strong { font-size: 19px; }
-    .brandmark { width: 34px; height: 34px; }
-    .quick-chip { width: 34px; height: 34px; }
+    .brandmark { width: 35px; height: 35px; }
+    .map-icon-btn, .cart-icon-btn { width: 38px; height: 38px; }
     .productgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
     .picwrap { height: 145px; padding: 10px; }
     .pbody { padding: 10px; }
@@ -594,55 +690,70 @@
     .herocopy { padding: 22px 16px; }
     .call-fab-label { display: none; }
     .bottom-card a, .bottom-card button { font-size: 10px; }
+    .footer-brand-title { font-size: 26px; }
   }
 </style>
 </head>
 <body>
 
-<!-- Blinkit Android-Style Top Navigation Card -->
-<header class="blinkit-top-sticky">
-  <div class="wrap">
-    <div class="nav-card">
-      <div class="nav-card-row">
-        <div class="nav-left">
-          <a href="index.html" class="logo" aria-label="Hindustan Pipes & Tools Home">
-            <span class="brandmark">
-              <svg viewBox="0 0 36 36" aria-hidden="true"><path d="M6 5h8v9h8V5h8v26h-8V21h-8v10H6z"/><path d="M4 4h12v3H4zm16 25h12v3H20z"/></svg>
-            </span>
-            <span class="word"><strong>HINDUSTAN</strong><small>PIPES &amp; TOOLS</small></span>
-          </a>
+<!-- 1. Brand Header (scrolls out of view naturally when scrolling) -->
+<div class="top-brand-bar">
+  <div class="wrap brand-row">
+    <a href="index.html" class="logo" aria-label="Hindustan Pipes & Tools Home">
+      <span class="brandmark" id="headerLogoBox">
+        <svg id="defaultLogoSvg" viewBox="0 0 36 36" aria-hidden="true"><path d="M6 5h8v9h8V5h8v26h-8V21h-8v10H6z"/><path d="M4 4h12v3H4zm16 25h12v3H20z"/></svg>
+        <img id="customLogoImg" src="" alt="Logo" style="display:none">
+      </span>
+      <span class="word"><strong>HINDUSTAN</strong><small>PIPES &amp; TOOLS</small></span>
+    </a>
 
-          <div class="nav-quick-icons">
-            <a href="products.html" class="quick-chip" title="All Products" aria-label="All Products">
-              <svg class="icon" viewBox="0 0 24 24"><path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
-            </a>
-            <a href="#categories" class="quick-chip" title="Categories" aria-label="Categories">
-              <svg class="icon" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
-            </a>
-          </div>
-        </div>
+    <div class="header-right-btns">
+      <a
+        href="https://www.google.com/maps/dir//Hindustan+Pipe+And+tools+Company,+Shop+No,+79%2F23,+Latouche+Rd,+near+Hamraz+compilx,+Hatia,+Kanpur,+Uttar+Pradesh+208001/@26.4567237,80.3324507,15z/data=!4m8!4m7!1m0!1m5!1m1!1s0x399c47671d629f6f:0x9104e140ddca26e7!2m2!1d80.3433601!2d26.4626452?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D"
+        target="_blank"
+        rel="noopener"
+        class="map-icon-btn"
+        title="Hindustan Pipe And tools Company, Latouche Rd, Bansmandi, Kanpur"
+        aria-label="Open Shop Location on Google Maps"
+      >
+        <svg class="icon" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+      </a>
 
-        <a href="cart.html" class="cart-icon-btn" aria-label="Cart">
-          <svg class="icon" viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/></svg>
-          <span class="cart-badge js-cart-count">0</span>
-        </a>
-      </div>
-
-      <form class="search-wrap" id="searchForm">
-        <svg class="icon" viewBox="0 0 24 24" style="color:#626862"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-        <input type="search" id="searchInput" placeholder="Search pipes, fittings, valves, tools…" autocomplete="off">
-        <button type="submit" class="search-submit">Search</button>
-      </form>
+      <a href="cart.html" class="cart-icon-btn" aria-label="Cart">
+        <svg class="icon" viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/></svg>
+        <span class="cart-badge js-cart-count">0</span>
+      </a>
     </div>
   </div>
-</header>
+</div>
+
+<!-- 2. Pure CSS Sticky Search Bar (stays pinned at top as you scroll) -->
+<div class="sticky-search-bar">
+  <div class="wrap">
+    <form class="search-wrap" id="searchForm">
+      <svg class="icon" viewBox="0 0 24 24" style="color:#626862"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+      <input type="search" id="searchInput" placeholder="Search pipes, fittings, valves, tools…" autocomplete="off">
+      <button type="submit" class="search-submit">Search</button>
+    </form>
+  </div>
+</div>
 
 <main class="wrap" id="top">
-  <!-- Dynamic Hero Banner Carousel (fully customizable from Admin) -->
+  <!-- Blinkit / Zepto Style Animated Festival & Sale Strip -->
+  <section class="sale-anim-bar" id="saleAnimBar">
+    <span class="sale-badge" id="saleBadgeText">⚡ LIVE OFFER</span>
+    <div class="sale-marquee">
+      <div class="sale-marquee-track" id="saleMarqueeText">
+        Hindustan Pipe And tools Company · Shop No. 79/23, Latouche Rd, near Hamraz compilx, Hatia, Kanpur 208001
+      </div>
+    </div>
+  </section>
+
+  <!-- Dynamic Hero Banner Carousel -->
   <section class="hero" id="hero">
     <div class="hero-media" id="heroMedia"></div>
     <div class="herocopy" aria-live="polite">
-      <div class="eyebrow" id="campaign">Latouche Road · Bansmandi Main Chauraha</div>
+      <div class="eyebrow" id="campaign">Latouche Rd · Bansmandi Main Chauraha · Kanpur</div>
       <h1><span id="headline1" style="color:#fff">Built for the job.</span><span id="headline2">Delivered fast.</span></h1>
       <p class="sub" id="herosub">Pipes, brass fittings, valves &amp; workshop tools at best rates in Kanpur.</p>
       <a class="primary" id="herobtn" href="products.html">Shop All Products →</a>
@@ -668,7 +779,7 @@
     </div>
   </section>
 
-  <!-- Shop by Category (images & names editable from Admin) -->
+  <!-- Shop by Category -->
   <section class="section" id="categories-section" aria-labelledby="cathead">
     <div class="sectionhead">
       <h2 id="cathead">Shop by category</h2>
@@ -694,18 +805,44 @@
       <div class="empty">Loading products…</div>
     </div>
   </section>
+
+  <!-- Live Store Map Section -->
+  <section class="map-section" id="store-map" aria-labelledby="maphead">
+    <div class="map-top">
+      <div>
+        <h2 id="maphead">📍 Hindustan Pipe And tools Company</h2>
+        <p style="font-size:13px;color:var(--muted);margin-top:4px">Shop No. 79/23, Latouche Rd, near Hamraz compilx, Hatia, Kanpur, Uttar Pradesh 208001</p>
+      </div>
+      <a
+        href="https://www.google.com/maps/dir//Hindustan+Pipe+And+tools+Company,+Shop+No,+79%2F23,+Latouche+Rd,+near+Hamraz+compilx,+Hatia,+Kanpur,+Uttar+Pradesh+208001/@26.4567237,80.3324507,15z/data=!4m8!4m7!1m0!1m5!1m1!1s0x399c47671d629f6f:0x9104e140ddca26e7!2m2!1d80.3433601!2d26.4626452?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D"
+        target="_blank"
+        rel="noopener"
+        class="primary"
+        style="background:var(--blue);color:#fff"
+      >🗺️ Get Directions on Google Maps →</a>
+    </div>
+    <div class="map-frame-wrap">
+      <iframe
+        title="Hindustan Pipe And tools Company Latouche Rd Hatia Kanpur Map"
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        src="https://maps.google.com/maps?q=26.4626452,80.3433601&z=16&output=embed"
+      ></iframe>
+    </div>
+  </section>
 </main>
 
-<!-- Footer (editable from Admin) -->
-<footer>
+<!-- Attractive Centered Footer -->
+<footer class="styled-footer">
   <div class="wrap">
-    <div>
-      <strong id="footerBrand">Hindustan Pipes &amp; Tools</strong>
-      <span id="footerAddress">Latouche Road, Bansmandi Main Chauraha, Kanpur</span>
-    </div>
-    <div style="text-align:right">
-      <span id="footerPhoneText">Phone: +91 88403 64550</span><br>
-      <small id="footerNote">Quality Pipes, Fittings &amp; Tools · All Rights Reserved</small>
+    <div class="footer-center">
+      <div class="footer-brand-title" id="footerBrandTitle">HINDUSTAN <span>PIPES &amp; TOOLS</span></div>
+      <p class="footer-addr" id="footerAddress">Shop No. 79/23, Latouche Rd, near Hamraz compilx, Hatia, Kanpur, Uttar Pradesh 208001</p>
+      <div class="footer-contacts">
+        <span id="footerPhone">📞 +91 88403 64550</span>
+        <span id="footerEmail">✉️ hindustanpipeandtools@gmail.com</span>
+      </div>
+      <small class="footer-copy" id="footerNote">Quality Pipes, Fittings &amp; Workshop Tools · All Rights Reserved</small>
     </div>
   </div>
 </footer>
@@ -728,7 +865,7 @@
   </div>
 </div>
 
-<!-- Customer Contact Modal for Product Enquiry (saves to Admin + opens WhatsApp) -->
+<!-- Enquiry Modal -->
 <dialog id="enqDialog">
   <div class="dhead">
     <h3>Product Enquiry</h3>
@@ -757,29 +894,41 @@
   let storePhone = ADMIN_PHONE_TEL;
   let storeWhatsapp = ADMIN_WHATSAPP;
 
-  // Dynamic Store Settings (Phone, WhatsApp, Footer) from Admin
   onSnapshot(doc(db, "store_settings", "config"), snap => {
     if (!snap.exists()) return;
     const cfg = snap.data();
+
+    if (cfg.logoUrl) {
+      const img = document.getElementById("customLogoImg");
+      const svg = document.getElementById("defaultLogoSvg");
+      const box = document.getElementById("headerLogoBox");
+      img.src = cfg.logoUrl;
+      img.style.display = "block";
+      svg.style.display = "none";
+      box.style.background = "#ffffff";
+      box.style.border = "1px solid var(--line)";
+    }
+
+    if (cfg.saleBadge) document.getElementById("saleBadgeText").textContent = cfg.saleBadge;
+    if (cfg.saleText) document.getElementById("saleMarqueeText").textContent = cfg.saleText;
+
     if (cfg.phone) {
       storePhone = cfg.phone;
       document.getElementById("callFab").href = `tel:${cfg.phone}`;
-      document.getElementById("footerPhoneText").textContent = `Phone: ${cfg.phone}`;
+      document.getElementById("footerPhone").textContent = `📞 ${cfg.phone}`;
     }
     if (cfg.whatsapp) storeWhatsapp = String(cfg.whatsapp).replace(/\D/g, "");
-    if (cfg.footerBrand) document.getElementById("footerBrand").textContent = cfg.footerBrand;
+    if (cfg.email) document.getElementById("footerEmail").textContent = `✉️ ${cfg.email}`;
     if (cfg.footerAddress) document.getElementById("footerAddress").textContent = cfg.footerAddress;
     if (cfg.footerNote) document.getElementById("footerNote").textContent = cfg.footerNote;
   }, () => {});
 
-  // Search -> dedicated products.html page
   document.getElementById("searchForm").onsubmit = e => {
     e.preventDefault();
     const q = document.getElementById("searchInput").value.trim();
     window.location.href = q ? `products.html?q=${encodeURIComponent(q)}` : "products.html";
   };
 
-  // Wishlist (in bottom navigation card)
   let wishOnly = false;
   function getWish() { return JSON.parse(localStorage.getItem("hpf_wish") || "[]"); }
   function saveWish(list) {
@@ -796,7 +945,6 @@
     document.getElementById("products").scrollIntoView({ behavior: "smooth" });
   };
 
-  // Dynamic Hero Banner Carousel from Admin
   let banners = [];
   let slideIdx = 0;
   let slideTimer = null;
@@ -840,7 +988,6 @@
     }
   }, () => {});
 
-  // Live Countdown Timer
   let cdInt = null;
   onSnapshot(doc(db, "store_settings", "timer"), snap => {
     const strip = document.getElementById("timerStrip");
@@ -854,7 +1001,6 @@
     cdInt = startCountdown(t.endTime, { d: "tD", h: "tH", m: "tM", s: "tS" });
   }, () => {});
 
-  // Dynamic Categories from Admin (custom images & names)
   let activeCat = "All";
   const defaultCats = [
     { name: "All", label: "All Items", icon: "🧰", image: "" },
@@ -905,7 +1051,6 @@
     renderCategories();
   }, () => {});
 
-  // Enquiry Modal -> saves to Admin Inquiries + redirects to WhatsApp
   const enqDialog = document.getElementById("enqDialog");
   let pendingEnqProduct = null;
   document.getElementById("closeEnq").onclick = () => enqDialog.close();
@@ -954,7 +1099,6 @@
     window.open(url, "_blank");
   };
 
-  // Live Products
   let allProducts = [];
   const grid = document.getElementById("grid");
 
