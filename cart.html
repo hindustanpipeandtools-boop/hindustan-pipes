@@ -1,0 +1,733 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" id="metaThemeColor" content="#ff733c">
+<meta name="description" content="Hindustan Pipe And tools Company Cart & Delivery Address — Shop No. 79/23, Latouche Rd, near Hamraz compilx, Hatia, Kanpur, Uttar Pradesh 208001.">
+<title>Cart &amp; Checkout | Hindustan Pipes &amp; Tools</title>
+<script>
+  (function() {
+    try {
+      var cached = JSON.parse(localStorage.getItem("hpt_theme_cache") || "null");
+      if (cached) {
+        if (cached.themeAccent) {
+          document.documentElement.style.setProperty("--orange", cached.themeAccent);
+          document.documentElement.style.setProperty("--orange-dark", cached.themeAccent);
+        }
+        if (cached.themeSoft) {
+          document.documentElement.style.setProperty("--orange-soft", cached.themeSoft);
+        }
+        var meta = document.getElementById("metaThemeColor");
+        if (meta && (cached.themeMeta || cached.themeAccent)) {
+          meta.setAttribute("content", cached.themeMeta || cached.themeAccent);
+        }
+      }
+    } catch (e) {}
+  })();
+</script>
+<style>
+  :root {
+    --ink: #181c1b;
+    --muted: #5c635c;
+    --line: #e2e5dd;
+    --paper: #f6f7f2;
+    --card: #ffffff;
+    --dark: #141d20;
+    --orange: #ff733c;
+    --orange-dark: #df5018;
+    --orange-soft: #fff2e8;
+    --wa: #25d366;
+    --green: #16a34a;
+    --red: #dc2626;
+    --blinkit-yellow: #f8cb46;
+    --shadow: 0 10px 28px rgba(20, 29, 32, 0.08);
+    --display: "Arial Narrow", "Impact", system-ui, sans-serif;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font: 15px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    padding-bottom: 96px;
+    overflow-x: hidden;
+  }
+  a { color: inherit; text-decoration: none; }
+  button, input, select, textarea { font: inherit; }
+  button { cursor: pointer; color: inherit; border: none; background: none; }
+  h1, h2, h3, p { margin: 0; }
+  svg.icon { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+
+  .wrap { max-width: 1180px; width: calc(100% - 24px); margin: auto; }
+  @media (min-width: 721px) {
+    .wrap { width: calc(100% - 6%); }
+  }
+
+  /* Header */
+  .top-header {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+    padding: 10px 0;
+    box-shadow: 0 4px 14px rgba(20, 29, 32, 0.05);
+  }
+  .head-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .logo { display: inline-flex; align-items: center; gap: 10px; min-width: 0; }
+  .brandmark {
+    width: 38px; height: 38px; border-radius: 10px;
+    background: var(--orange); display: grid; place-items: center;
+    overflow: hidden; flex: none;
+  }
+  .brandmark svg { width: 23px; height: 23px; fill: #141d20; }
+  .brandmark img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .word strong { font: 800 20px/0.95 var(--display); letter-spacing: -.01em; display: block; }
+  .word small { font: 700 9px/1.2 system-ui, sans-serif; letter-spacing: .16em; color: var(--muted); display: block; margin-top: 2px; }
+
+  .head-actions { display: flex; align-items: center; gap: 8px; }
+  .pill-link {
+    background: #f3f4ee;
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    padding: 7px 11px;
+    font-size: 12px;
+    font-weight: 800;
+    white-space: nowrap;
+  }
+
+  main { padding: 16px 0 32px; }
+  .page-title { font-size: clamp(1.3rem, 2.2vw, 1.75rem); font-weight: 900; margin-bottom: 14px; }
+
+  .cart-layout {
+    display: grid;
+    grid-template-columns: 1.25fr 1fr;
+    gap: 18px;
+    align-items: start;
+  }
+
+  .card {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 16px;
+    box-shadow: var(--shadow);
+  }
+  .card h2 {
+    font-size: 16px;
+    font-weight: 900;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  /* Cart Items */
+  .cart-list { display: flex; flex-direction: column; gap: 12px; }
+  .cart-item {
+    display: grid;
+    grid-template-columns: 72px 1fr auto;
+    gap: 12px;
+    align-items: center;
+    padding: 10px;
+    background: #fafbf7;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+  }
+  .cart-item img {
+    width: 72px; height: 72px;
+    object-fit: contain;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 4px;
+  }
+  .ci-info { min-width: 0; }
+  .ci-name {
+    font-size: 14px; font-weight: 800; color: var(--ink);
+    line-height: 1.3; word-break: break-word; overflow-wrap: anywhere;
+  }
+  .ci-unit { font-size: 11px; color: var(--muted); margin-top: 2px; }
+  .ci-price { font-size: 15px; font-weight: 900; color: var(--ink); margin-top: 4px; }
+
+  .ci-controls {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 8px;
+  }
+  .qty-box {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    padding: 3px 6px;
+  }
+  .qty-btn {
+    width: 26px; height: 26px; border-radius: 6px;
+    background: #f3f4ee; font-weight: 900; font-size: 15px;
+    display: grid; place-items: center;
+  }
+  .qty-val { min-width: 22px; text-align: center; font-weight: 900; font-size: 13px; }
+  .rm-btn {
+    font-size: 11px; font-weight: 800; color: var(--red);
+    background: #fee2e2; padding: 4px 8px; border-radius: 6px;
+  }
+
+  .empty-cart {
+    text-align: center;
+    padding: 32px 16px;
+    color: var(--muted);
+  }
+  .empty-cart .big-ico { font-size: 40px; margin-bottom: 8px; }
+
+  /* Bill Summary */
+  .bill-rows {
+    margin-top: 14px;
+    border-top: 1px dashed var(--line);
+    padding-top: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 13px;
+  }
+  .bill-row { display: flex; justify-content: space-between; align-items: center; }
+  .bill-total {
+    font-size: 17px; font-weight: 900; color: var(--ink);
+    border-top: 1px solid var(--line);
+    padding-top: 8px; margin-top: 4px;
+  }
+
+  /* Address Form */
+  .form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .field-wrap { display: flex; flex-direction: column; gap: 4px; margin-bottom: 10px; }
+  .field-wrap label { font-size: 12px; font-weight: 800; color: #374151; }
+  .field {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: #fff;
+    outline: none;
+    font-size: 14px;
+    color: var(--ink);
+  }
+  .field:focus { border-color: var(--orange); box-shadow: 0 0 0 3px rgba(255, 115, 60, 0.12); }
+
+  .saved-addr-pill {
+    display: none;
+    background: var(--orange-soft);
+    border: 1px solid var(--orange);
+    color: var(--orange-dark);
+    font-size: 12px;
+    font-weight: 700;
+    border-radius: 10px;
+    padding: 8px 11px;
+    margin-bottom: 12px;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .btn {
+    border-radius: 10px;
+    min-height: 44px;
+    padding: 10px 16px;
+    font-size: 14px;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    width: 100%;
+  }
+  .btn:disabled { opacity: .6; cursor: not-allowed; }
+  .btn-primary { background: var(--orange); color: #fff; }
+  .btn-wa { background: var(--wa); color: #fff; margin-top: 8px; }
+  .btn-outline { background: #fff; border: 1px solid var(--line); color: var(--ink); width: auto; min-height: 34px; padding: 6px 10px; font-size: 12px; }
+
+  .order-success {
+    display: none;
+    text-align: center;
+    padding: 24px 16px;
+    background: #f0fdf4;
+    border: 1px solid #86efac;
+    border-radius: 14px;
+    color: #14532d;
+  }
+  .order-success h3 { font-size: 18px; margin-bottom: 6px; }
+
+  /* Bottom Nav */
+  .bottom-sticky {
+    position: fixed;
+    bottom: 0; left: 0; right: 0;
+    z-index: 45;
+    padding: 6px 0 10px;
+    background: linear-gradient(to top, rgba(246,247,242,0.98), rgba(246,247,242,0.82) 75%, transparent);
+    backdrop-filter: blur(8px);
+  }
+  .bottom-card {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    box-shadow: 0 6px 20px rgba(20, 29, 32, 0.08);
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    padding: 6px 4px;
+  }
+  .bottom-card a {
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    font-size: 11px; font-weight: 700; color: var(--muted); gap: 2px;
+    padding: 4px 2px; border-radius: 10px;
+  }
+  .bottom-card a.active { color: var(--orange); background: var(--orange-soft); }
+  .b-ico { font-size: 17px; line-height: 1.1; }
+
+  .toast {
+    position: fixed; bottom: 88px; left: 50%; transform: translate(-50%, 10px);
+    opacity: 0; pointer-events: none; z-index: 80;
+    background: var(--dark); color: #fff; border-radius: 999px;
+    padding: 9px 18px; font-size: 13px; font-weight: 700; transition: .18s;
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+  @media (max-width: 860px) {
+    .cart-layout { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 560px) {
+    .form-grid { grid-template-columns: 1fr; }
+    .cart-item { grid-template-columns: 60px 1fr; }
+    .cart-item img { width: 60px; height: 60px; }
+    .ci-controls {
+      grid-column: 1 / -1;
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+    }
+    .pill-link { padding: 6px 8px; font-size: 11px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="top-header">
+  <div class="wrap head-row">
+    <a href="index.html" class="logo">
+      <span class="brandmark" id="headerLogoBox">
+        <svg id="defaultLogoSvg" viewBox="0 0 36 36" aria-hidden="true"><path d="M6 5h8v9h8V5h8v26h-8V21h-8v10H6z"/><path d="M4 4h12v3H4zm16 25h12v3H20z"/></svg>
+        <img id="customLogoImg" src="" alt="Logo" style="display:none">
+      </span>
+      <span class="word"><strong>HINDUSTAN</strong><small>PIPES &amp; TOOLS</small></span>
+    </a>
+
+    <div class="head-actions">
+      <a href="index.html" class="pill-link">🏠 Home</a>
+      <a href="products.html" class="pill-link">📦 Products</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <h1 class="page-title">🛒 Your Cart &amp; Delivery Address</h1>
+
+  <div class="order-success" id="orderSuccess">
+    <h3>✅ Order Place Ho Gaya!</h3>
+    <p id="orderSuccessMsg">Aapka order successfully save ho gaya hai.</p>
+    <div style="margin-top:12px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
+      <a href="index.html" class="btn btn-primary" style="width:auto">🏠 Home Par Jayein</a>
+    </div>
+  </div>
+
+  <div class="cart-layout" id="cartLayout">
+    <!-- Left: Cart Items + Bill -->
+    <section class="card">
+      <h2>
+        <span>Selected Items (<span class="js-cart-count">0</span>)</span>
+        <button type="button" class="btn-outline" id="clearCartBtn">Clear Cart</button>
+      </h2>
+      <div class="cart-list" id="cartList"></div>
+
+      <div class="bill-rows" id="billBox" style="display:none">
+        <div class="bill-row"><span>Items Subtotal</span><strong id="subTotal">₹0</strong></div>
+        <div class="bill-row"><span>Delivery Charges</span><span style="color:var(--green);font-weight:800">As per location</span></div>
+        <div class="bill-row bill-total"><span>Total Amount</span><span id="grandTotal">₹0</span></div>
+      </div>
+    </section>
+
+    <!-- Right: Delivery Address & Checkout Form -->
+    <section class="card">
+      <h2>📍 Delivery Address</h2>
+
+      <div class="saved-addr-pill" id="savedAddrPill">
+        <span>Saved address loaded!</span>
+        <button type="button" id="clearSavedAddr" style="font-weight:800;text-decoration:underline">Change</button>
+      </div>
+
+      <form id="checkoutForm">
+        <div class="form-grid">
+          <div class="field-wrap">
+            <label for="custName">Full Name *</label>
+            <input type="text" id="custName" class="field" placeholder="Aapka Poora Naam" required>
+          </div>
+          <div class="field-wrap">
+            <label for="custPhone">Mobile Number *</label>
+            <input type="tel" id="custPhone" class="field" placeholder="10-digit Phone Number" required>
+          </div>
+        </div>
+
+        <div class="field-wrap">
+          <label for="custHouse">House / Shop No. &amp; Building *</label>
+          <input type="text" id="custHouse" class="field" placeholder="e.g. Shop No. 12, Main Market" required>
+        </div>
+
+        <div class="field-wrap">
+          <label for="custArea">Street / Area / Landmark *</label>
+          <input type="text" id="custArea" class="field" placeholder="e.g. Latouche Rd, near Hamraz Complex" required>
+        </div>
+
+        <div class="form-grid">
+          <div class="field-wrap">
+            <label for="custCity">City *</label>
+            <input type="text" id="custCity" class="field" value="Kanpur" required>
+          </div>
+          <div class="field-wrap">
+            <label for="custPincode">Pincode *</label>
+            <input type="text" id="custPincode" class="field" maxlength="6" placeholder="208001" required>
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <div class="field-wrap">
+            <label for="custState">State *</label>
+            <input type="text" id="custState" class="field" value="Uttar Pradesh" required>
+          </div>
+          <div class="field-wrap">
+            <label for="payMethod">Payment Mode</label>
+            <select id="payMethod" class="field">
+              <option value="Cash on Delivery">Cash on Delivery</option>
+              <option value="UPI / Online on Delivery">UPI on Delivery</option>
+              <option value="Store Pickup">Store Pickup (Kanpur)</option>
+            </select>
+          </div>
+        </div>
+
+        <button type="submit" id="placeOrderBtn" class="btn btn-primary">Place Order Now →</button>
+        <button type="button" id="waOnlyBtn" class="btn btn-wa">💬 Order via WhatsApp</button>
+      </form>
+    </section>
+  </div>
+</main>
+
+<div class="bottom-sticky">
+  <div class="wrap">
+    <nav class="bottom-card">
+      <a href="index.html"><span class="b-ico">🏠</span><span>Home</span></a>
+      <a href="products.html"><span class="b-ico">📦</span><span>Products</span></a>
+      <a href="servicesproduct.html"><span class="b-ico">🛠️</span><span>Services</span></a>
+      <a href="cart.html" class="active"><span class="b-ico">🛒</span><span>Cart (<span class="js-cart-count">0</span>)</span></a>
+    </nav>
+  </div>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script type="module">
+  import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+  import {
+    getFirestore, collection, addDoc, doc, onSnapshot, serverTimestamp
+  } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyB-frmR8pkC17Xq_J7Wtw9rsFVp9w2LoTI",
+    authDomain: "hindustan-pipes.firebaseapp.com",
+    projectId: "hindustan-pipes",
+    storageBucket: "hindustan-pipes.firebasestorage.app",
+    messagingSenderId: "967277393237",
+    appId: "1:967277393237:web:44aa59858b7b40408febdc"
+  };
+  const app = getApps().length ? getApps()[0] : initializeApp(firebaseConfig);
+  const db = getFirestore(app);
+
+  let storeWhatsapp = "918840364550";
+
+  function getCart() {
+    try { return JSON.parse(localStorage.getItem("hpf_cart") || "[]"); } catch (_) { return []; }
+  }
+  function saveCart(cart) {
+    localStorage.setItem("hpf_cart", JSON.stringify(cart));
+    renderCart();
+  }
+  function showToast(msg) {
+    const t = document.getElementById("toast");
+    if (!t) return;
+    t.textContent = msg;
+    t.classList.add("show");
+    clearTimeout(window.__toastT);
+    window.__toastT = setTimeout(() => t.classList.remove("show"), 2400);
+  }
+
+  // Theme & Logo Sync
+  onSnapshot(doc(db, "store_settings", "config"), snap => {
+    if (!snap.exists()) return;
+    const cfg = snap.data();
+    if (cfg.themeAccent) {
+      document.documentElement.style.setProperty("--orange", cfg.themeAccent);
+      document.documentElement.style.setProperty("--orange-dark", cfg.themeAccent);
+    }
+    if (cfg.themeSoft) {
+      document.documentElement.style.setProperty("--orange-soft", cfg.themeSoft);
+    }
+    const metaEl = document.getElementById("metaThemeColor");
+    const mColor = cfg.themeMeta || cfg.themeAccent;
+    if (metaEl && mColor) metaEl.setAttribute("content", mColor);
+
+    if (cfg.logoUrl) {
+      const img = document.getElementById("customLogoImg");
+      const svg = document.getElementById("defaultLogoSvg");
+      const box = document.getElementById("headerLogoBox");
+      img.src = cfg.logoUrl;
+      img.style.display = "block";
+      svg.style.display = "none";
+      box.style.background = "#ffffff";
+      box.style.border = "1px solid var(--line)";
+    }
+    if (cfg.whatsapp) storeWhatsapp = String(cfg.whatsapp).replace(/\D/g, "");
+  }, () => {});
+
+  // Load saved address from localStorage
+  function loadSavedAddress() {
+    try {
+      const addr = JSON.parse(localStorage.getItem("hpf_address") || "null");
+      const cname = localStorage.getItem("hpf_cname") || "";
+      const cphone = localStorage.getItem("hpf_cphone") || "";
+      if (cname) document.getElementById("custName").value = cname;
+      if (cphone) document.getElementById("custPhone").value = cphone;
+      if (addr) {
+        if (addr.house) document.getElementById("custHouse").value = addr.house;
+        if (addr.area) document.getElementById("custArea").value = addr.area;
+        if (addr.city) document.getElementById("custCity").value = addr.city;
+        if (addr.pincode) document.getElementById("custPincode").value = addr.pincode;
+        if (addr.state) document.getElementById("custState").value = addr.state;
+        document.getElementById("savedAddrPill").style.display = "flex";
+      }
+    } catch (_) {}
+  }
+  loadSavedAddress();
+
+  document.getElementById("clearSavedAddr").onclick = () => {
+    document.getElementById("custHouse").value = "";
+    document.getElementById("custArea").value = "";
+    document.getElementById("custPincode").value = "";
+    document.getElementById("savedAddrPill").style.display = "none";
+    document.getElementById("custHouse").focus();
+  };
+
+  function renderCart() {
+    const cart = getCart();
+    const totalCount = cart.reduce((s, i) => s + (i.qty || 1), 0);
+    document.querySelectorAll(".js-cart-count").forEach(el => { el.textContent = totalCount; });
+
+    const listEl = document.getElementById("cartList");
+    const billBox = document.getElementById("billBox");
+
+    if (!cart.length) {
+      listEl.innerHTML = `
+        <div class="empty-cart">
+          <div class="big-ico">🛒</div>
+          <p><strong>Aapka cart khali hai</strong></p>
+          <p style="font-size:13px;margin-top:4px">Home ya Products page se items add karein.</p>
+          <a href="index.html" class="btn btn-primary" style="width:auto;margin-top:12px">Shop Now →</a>
+        </div>`;
+      billBox.style.display = "none";
+      return;
+    }
+
+    let subtotal = 0;
+    listEl.innerHTML = cart.map((item, idx) => {
+      const qty = item.qty || 1;
+      const lineTotal = (Number(item.price) || 0) * qty;
+      subtotal += lineTotal;
+      return `
+        <div class="cart-item">
+          <img src="${item.image || ""}" alt="${item.name || "Item"}">
+          <div class="ci-info">
+            <div class="ci-name">${item.name || "Product"}</div>
+            <div class="ci-unit">${item.unit || "Per piece"}</div>
+            <div class="ci-price">₹${item.price || 0} × ${qty} = ₹${lineTotal}</div>
+          </div>
+          <div class="ci-controls">
+            <div class="qty-box">
+              <button type="button" class="qty-btn" data-dec="${idx}">−</button>
+              <span class="qty-val">${qty}</span>
+              <button type="button" class="qty-btn" data-inc="${idx}">+</button>
+            </div>
+            <button type="button" class="rm-btn" data-rm="${idx}">Remove</button>
+          </div>
+        </div>
+      `;
+    }).join("");
+
+    document.getElementById("subTotal").textContent = `₹${subtotal}`;
+    document.getElementById("grandTotal").textContent = `₹${subtotal}`;
+    billBox.style.display = "flex";
+
+    listEl.querySelectorAll("[data-dec]").forEach(btn => {
+      btn.onclick = () => {
+        const i = Number(btn.dataset.dec);
+        const c = getCart();
+        if (!c[i]) return;
+        if ((c[i].qty || 1) > 1) c[i].qty -= 1;
+        else c.splice(i, 1);
+        saveCart(c);
+      };
+    });
+    listEl.querySelectorAll("[data-inc]").forEach(btn => {
+      btn.onclick = () => {
+        const i = Number(btn.dataset.inc);
+        const c = getCart();
+        if (!c[i]) return;
+        c[i].qty = (c[i].qty || 1) + 1;
+        saveCart(c);
+      };
+    });
+    listEl.querySelectorAll("[data-rm]").forEach(btn => {
+      btn.onclick = () => {
+        const i = Number(btn.dataset.rm);
+        const c = getCart();
+        c.splice(i, 1);
+        saveCart(c);
+        showToast("Item removed from cart");
+      };
+    });
+  }
+
+  document.getElementById("clearCartBtn").onclick = () => {
+    if (!getCart().length) return;
+    if (confirm("Poora cart clear karna hai?")) {
+      saveCart([]);
+      showToast("Cart cleared");
+    }
+  };
+
+  function readAddressForm() {
+    const customerName = document.getElementById("custName").value.trim();
+    const phone = document.getElementById("custPhone").value.trim();
+    const house = document.getElementById("custHouse").value.trim();
+    const area = document.getElementById("custArea").value.trim();
+    const city = document.getElementById("custCity").value.trim() || "Kanpur";
+    const pincode = document.getElementById("custPincode").value.trim();
+    const state = document.getElementById("custState").value.trim() || "Uttar Pradesh";
+    const paymentMethod = document.getElementById("payMethod").value;
+
+    const fullAddress = [house, area].filter(Boolean).join(", ");
+    return { customerName, phone, house, area, address: fullAddress, city, pincode, state, paymentMethod };
+  }
+
+  function buildWhatsAppMessage(info, cart, total) {
+    const lines = [
+      "Hello Hindustan Pipes & Tools, mera naya order hai:",
+      "",
+      `Name: ${info.customerName}`,
+      `Phone: ${info.phone}`,
+      `Address: ${info.address}, ${info.city}, ${info.state} - ${info.pincode}`,
+      `Payment: ${info.paymentMethod}`,
+      "",
+      "Items:"
+    ];
+    cart.forEach(i => {
+      lines.push(`- ${i.name} ×${i.qty || 1} = ₹${(Number(i.price) || 0) * (i.qty || 1)}`);
+    });
+    lines.push("", `Total Amount: ₹${total}`);
+    return lines.join("\n");
+  }
+
+  document.getElementById("checkoutForm").onsubmit = async e => {
+    e.preventDefault();
+    const cart = getCart();
+    if (!cart.length) {
+      showToast("Cart khali hai! Pehle product add karein.");
+      return;
+    }
+
+    const btn = document.getElementById("placeOrderBtn");
+    btn.disabled = true;
+    btn.textContent = "Placing Order…";
+
+    try {
+      const info = readAddressForm();
+      const total = cart.reduce((s, i) => s + (Number(i.price) || 0) * (i.qty || 1), 0);
+
+      // Save address for next time
+      localStorage.setItem("hpf_cname", info.customerName);
+      localStorage.setItem("hpf_cphone", info.phone);
+      localStorage.setItem("hpf_address", JSON.stringify({
+        house: info.house,
+        area: info.area,
+        city: info.city,
+        pincode: info.pincode,
+        state: info.state
+      }));
+
+      await addDoc(collection(db, "orders"), {
+        customerName: info.customerName,
+        phone: info.phone,
+        address: info.address,
+        city: info.city,
+        state: info.state,
+        pincode: info.pincode,
+        paymentMethod: info.paymentMethod,
+        items: cart,
+        total,
+        status: "Pending",
+        createdAt: serverTimestamp()
+      });
+
+      const waUrl = `https://wa.me/${storeWhatsapp}?text=${encodeURIComponent(buildWhatsAppMessage(info, cart, total))}`;
+      localStorage.setItem("hpf_cart", "[]");
+      renderCart();
+
+      document.getElementById("cartLayout").style.display = "none";
+      document.getElementById("orderSuccessMsg").textContent =
+        `Shukriya ${info.customerName}! Aapka ₹${total} ka order receive ho gaya hai.`;
+      document.getElementById("orderSuccess").style.display = "block";
+      showToast("Order placed successfully!");
+      window.open(waUrl, "_blank");
+    } catch (err) {
+      showToast("Order error: " + err.message);
+    } finally {
+      btn.disabled = false;
+      btn.textContent = "Place Order Now →";
+    }
+  };
+
+  document.getElementById("waOnlyBtn").onclick = () => {
+    const cart = getCart();
+    if (!cart.length) { showToast("Cart khali hai!"); return; }
+    const info = readAddressForm();
+    if (!info.customerName || !info.phone) {
+      showToast("Kripya apna Naam aur Phone Number daalein.");
+      return;
+    }
+    const total = cart.reduce((s, i) => s + (Number(i.price) || 0) * (i.qty || 1), 0);
+    window.open(`https://wa.me/${storeWhatsapp}?text=${encodeURIComponent(buildWhatsAppMessage(info, cart, total))}`, "_blank");
+  };
+
+  renderCart();
+</script>
+</body>
+</html>
