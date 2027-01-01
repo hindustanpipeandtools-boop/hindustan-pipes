@@ -5,15 +5,16 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Create Collections | Hindustan Pipes &amp; Tools</title>
 <style>
+  * { box-sizing: border-box; }
   body {
     margin: 0;
     background: #f4f5f0;
     color: #181c1b;
     font: 14px/1.5 system-ui, -apple-system, sans-serif;
-    padding: 24px;
+    padding: 20px;
   }
   .box {
-    max-width: 680px;
+    max-width: 720px;
     margin: 0 auto;
     background: #fff;
     border: 1px solid #e2e5dd;
@@ -23,15 +24,26 @@
   }
   h1 { margin: 0 0 8px; font-size: 20px; }
   p { margin: 0 0 14px; color: #5b625b; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+  .field {
+    width: 100%;
+    padding: 9px 11px;
+    border: 1px solid #d5d9cf;
+    border-radius: 9px;
+    font-size: 13px;
+  }
   .btn {
     border: 0;
     border-radius: 9px;
-    padding: 11px 18px;
-    font-weight: 700;
+    padding: 12px 18px;
+    font-weight: 800;
+    font-size: 14px;
     cursor: pointer;
     background: #ff733c;
     color: #fff;
+    width: 100%;
   }
+  .btn:hover { background: #e85a22; }
   .btn:disabled { opacity: .6; cursor: not-allowed; }
   .log {
     margin-top: 16px;
@@ -42,33 +54,83 @@
     font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
     font-size: 12px;
     white-space: pre-wrap;
-    min-height: 150px;
+    min-height: 160px;
+  }
+  @media (max-width: 600px) {
+    .grid2 { grid-template-columns: 1fr; }
   }
 </style>
 </head>
 <body>
   <div class="box">
     <h1>Hindustan Pipes &amp; Tools — Create All Collections</h1>
-    <p>Bina kisi email ya password ke ek click mein saare collections aur starter documents ban jayenge.</p>
+    <p>Ek click mein saare collections aur starter documents create karein.</p>
+
+    <div class="grid2">
+      <div>
+        <label style="font-size:12px;font-weight:700;display:block;margin-bottom:4px">Firebase API Key</label>
+        <input type="text" id="cfgApiKey" class="field" placeholder="AIzaSy... (Project Settings se)">
+      </div>
+      <div>
+        <label style="font-size:12px;font-weight:700;display:block;margin-bottom:4px">Firebase App ID</label>
+        <input type="text" id="cfgAppId" class="field" placeholder="1:967277393237:web:...">
+      </div>
+    </div>
+
     <button type="button" id="createBtn" class="btn">Create All Collections Now</button>
-    <div class="log" id="logBox">Button click karein...</div>
+    <div class="log" id="logBox">Ready. "Create All Collections Now" button click karein.</div>
   </div>
 
   <script type="module">
-    import { db, collection, doc, setDoc, addDoc, serverTimestamp } from "./store-config.js";
+    import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+      getFirestore, collection, doc, setDoc, addDoc, serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
     const logBox = document.getElementById("logBox");
-    const log = msg => {
+    const btn = document.getElementById("createBtn");
+    const apiKeyInput = document.getElementById("cfgApiKey");
+    const appIdInput = document.getElementById("cfgAppId");
+
+    // LocalStorage mein save/restore karein taaki baar-baar na bharna pade
+    apiKeyInput.value = localStorage.getItem("hpt_fb_apikey") || "";
+    appIdInput.value = localStorage.getItem("hpt_fb_appid") || "";
+
+    function log(msg) {
       logBox.textContent += "\n" + msg;
       logBox.scrollTop = logBox.scrollHeight;
-    };
+    }
 
-    document.getElementById("createBtn").onclick = async () => {
-      const btn = document.getElementById("createBtn");
+    async function runCreateCollections() {
       btn.disabled = true;
-      logBox.textContent = "Creating collections...";
+      btn.textContent = "Creating Collections...";
+      logBox.textContent = "Button clicked! Initializing Firestore...";
 
       try {
+        const apiKey = apiKeyInput.value.trim();
+        const appId = appIdInput.value.trim();
+
+        if (!apiKey || !appId) {
+          throw new Error("Kripya upar Firebase API Key aur App ID daalein (Firebase Console -> Project Settings -> Your Apps).");
+        }
+
+        localStorage.setItem("hpt_fb_apikey", apiKey);
+        localStorage.setItem("hpt_fb_appid", appId);
+
+        const firebaseConfig = {
+          apiKey,
+          authDomain: "hindustan-pipes.firebaseapp.com",
+          projectId: "hindustan-pipes",
+          storageBucket: "hindustan-pipes.firebasestorage.app",
+          messagingSenderId: "967277393237",
+          appId
+        };
+
+        const app = getApps().length ? getApps()[0] : initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+        log("✓ Connected to project: hindustan-pipes");
+
+        // 1. store_settings / config
         await setDoc(doc(db, "store_settings", "config"), {
           phone: "+918840364550",
           whatsapp: "918840364550",
@@ -81,6 +143,7 @@
         }, { merge: true });
         log("✓ Created: store_settings / config");
 
+        // 2. store_settings / timer
         await setDoc(doc(db, "store_settings", "timer"), {
           enabled: false,
           title: "🔥 Limited Time Hardware Offer",
@@ -89,6 +152,7 @@
         }, { merge: true });
         log("✓ Created: store_settings / timer");
 
+        // 3. categories
         const cats = [
           { id: "pipes", name: "Pipes", icon: "🛠️" },
           { id: "fittings", name: "Fittings", icon: "🔩" },
@@ -101,6 +165,7 @@
         }
         log("✓ Created: categories");
 
+        // 4. Remaining collections
         for (const colName of ["products", "services", "banners", "orders", "inquiries", "admins"]) {
           const ref = await addDoc(collection(db, colName), {
             _init: true,
@@ -109,13 +174,16 @@
           log(`✓ Created: ${colName} (doc: ${ref.id})`);
         }
 
-        log("\nSab collections ban gaye! Firestore refresh karke check karein.");
+        log("\nSUCCESS! Saare collections Firestore mein ban gaye.");
       } catch (err) {
-        log("✗ Error: " + err.message);
+        log("✗ Error: " + (err && err.message ? err.message : String(err)));
       } finally {
         btn.disabled = false;
+        btn.textContent = "Create All Collections Now";
       }
-    };
+    }
+
+    btn.addEventListener("click", runCreateCollections);
   </script>
 </body>
 </html>
