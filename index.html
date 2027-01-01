@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#f36931">
+<meta name="theme-color" id="metaThemeColor" content="#ff733c">
 <meta name="description" content="Hindustan Pipe And tools Company, Shop No. 79/23, Latouche Rd, near Hamraz compilx, Hatia, Kanpur, Uttar Pradesh 208001.">
 <title>Hindustan Pipes &amp; Tools | Hardware &amp; Services Kanpur</title>
 <style>
@@ -16,6 +16,7 @@
     --dark: #141d20;
     --orange: #ff733c;
     --orange-dark: #df5018;
+    --orange-soft: #fff2e8;
     --rust: #ae3c13;
     --wa: #25d366;
     --green: #16a34a;
@@ -42,7 +43,7 @@
 
   .wrap { max-width: 1400px; width: calc(100% - 6%); margin: auto; }
 
-  /* 1. Brand Header (scrolls away naturally) */
+  /* 1. Brand Header (scrolls out of view naturally when scrolling) */
   .top-brand-bar {
     background: #ffffff;
     padding: 12px 0 8px;
@@ -63,7 +64,8 @@
     place-items: center;
     overflow: hidden;
     transform: rotate(-2deg);
-    box-shadow: 0 5px 14px rgba(255, 115, 60, 0.28);
+    box-shadow: 0 5px 14px rgba(20, 29, 32, 0.16);
+    transition: background .25s ease;
   }
   .brandmark svg { width: 25px; height: 25px; fill: #141d20; }
   .brandmark img { width: 100%; height: 100%; object-fit: cover; display: block; }
@@ -145,7 +147,7 @@
   .search-wrap:focus-within {
     background: #fff;
     border-color: var(--orange);
-    box-shadow: 0 0 0 3px rgba(255, 115, 60, 0.14);
+    box-shadow: 0 0 0 3px rgba(20, 29, 32, 0.08);
   }
   .search-wrap input {
     flex: 1;
@@ -158,22 +160,23 @@
   }
   .search-submit {
     background: var(--orange);
-    color: #141d20;
+    color: #fff;
     font-weight: 800;
     font-size: 13px;
     padding: 0 16px;
     height: 33px;
     border-radius: 8px;
+    transition: background .2s ease;
   }
-  .search-submit:hover { background: #ff8757; }
+  .search-submit:hover { filter: brightness(0.95); }
 
   main { padding: 16px 0 32px; }
 
-  /* Animated Festival & Sale Strip */
+  /* Animated Live Offer Strip (editable from Admin) */
   .sale-anim-bar {
     margin-bottom: 16px;
     border-radius: 14px;
-    background: linear-gradient(120deg, #151c24, #2b182e, #151c24);
+    background: linear-gradient(120deg, #141d20, var(--orange), #141d20);
     background-size: 220% 220%;
     animation: gradShift 5s ease infinite;
     color: #fff;
@@ -183,7 +186,7 @@
     justify-content: space-between;
     gap: 12px;
     overflow: hidden;
-    border: 1px solid rgba(248, 203, 70, 0.35);
+    border: 1px solid rgba(255, 255, 255, 0.25);
     box-shadow: var(--shadow);
   }
   @keyframes gradShift {
@@ -213,7 +216,7 @@
     padding-left: 100%;
     font-weight: 800;
     font-size: 14px;
-    color: #fff7d6;
+    color: #fff;
     animation: marqueeMove 13s linear infinite;
   }
   @keyframes marqueeMove {
@@ -250,7 +253,7 @@
   }
   .herocopy { padding: 28px clamp(20px, 4vw, 52px); max-width: 620px; }
   .eyebrow {
-    color: #ffad84;
+    color: var(--blinkit-yellow);
     text-transform: uppercase;
     font-size: 11px;
     letter-spacing: .13em;
@@ -260,19 +263,19 @@
     gap: 8px;
     margin-bottom: 8px;
   }
-  .eyebrow::before { content: ""; width: 22px; height: 3px; background: #ff8049; }
+  .eyebrow::before { content: ""; width: 22px; height: 3px; background: var(--orange); }
   h1 {
     font: 800 clamp(36px, 4.8vw, 64px)/0.95 var(--display);
     letter-spacing: -.02em;
     text-transform: uppercase;
   }
-  h1 span { display: block; color: #ff8049; }
+  h1 span { display: block; color: var(--orange); }
   .sub { margin: 12px 0 18px; color: #dee3df; font-size: 14px; max-width: 460px; }
   .primary {
     border-radius: 8px;
     background: var(--orange);
     min-height: 40px;
-    color: #141d20;
+    color: #fff;
     padding: 8px 16px;
     font-weight: 800;
     font-size: 13px;
@@ -280,8 +283,9 @@
     align-items: center;
     justify-content: center;
     gap: 6px;
+    transition: background .2s ease;
   }
-  .primary:hover { background: #ff8b5c; }
+  .primary:hover { filter: brightness(0.95); }
   .slidecontrols {
     position: absolute;
     right: 18px;
@@ -308,7 +312,7 @@
   /* Sale Countdown Timer */
   .timer-strip {
     margin-top: 16px;
-    background: linear-gradient(135deg, #1b2429, #2f1e16);
+    background: linear-gradient(135deg, #141d20, #232b30);
     color: #fff;
     border-radius: 14px;
     padding: 13px 18px;
@@ -317,20 +321,21 @@
     justify-content: space-between;
     gap: 12px;
     flex-wrap: wrap;
-    border: 1px solid rgba(255, 115, 60, 0.35);
+    border: 2px solid var(--orange);
+    box-shadow: var(--shadow);
   }
   .timer-left strong { display: block; font-size: 16px; }
-  .timer-left small { color: #ffd1bb; font-size: 12px; }
+  .timer-left small { color: #e5e7eb; font-size: 12px; }
   .timer-boxes { display: flex; gap: 7px; }
   .tbox {
-    background: rgba(255,255,255,0.09);
-    border: 1px solid rgba(255,255,255,0.16);
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
     border-radius: 9px;
     min-width: 50px;
     padding: 5px 7px;
     text-align: center;
   }
-  .tbox b { display: block; font-size: 17px; color: #ff8c57; line-height: 1.1; }
+  .tbox b { display: block; font-size: 17px; color: var(--blinkit-yellow); line-height: 1.1; }
   .tbox span { font-size: 9px; text-transform: uppercase; color: #d1d5db; }
 
   .section { margin-top: 26px; }
@@ -342,9 +347,9 @@
     margin-bottom: 14px;
     flex-wrap: wrap;
   }
-  .subaction { font-size: 13px; color: var(--rust); font-weight: 700; }
+  .subaction { font-size: 13px; color: var(--orange-dark); font-weight: 800; }
 
-  /* Slider Category Row (Swipeable on Mobile & Desktop) */
+  /* Slider Category Row */
   .cat-slider {
     display: flex;
     gap: 12px;
@@ -356,7 +361,7 @@
   .cat-slider::-webkit-scrollbar { height: 6px; }
   .cat-slider::-webkit-scrollbar-thumb { background: #d4d8ce; border-radius: 999px; }
   .cat-slide {
-    --tint: #eeede3;
+    --tint: var(--orange-soft);
     flex: 0 0 124px;
     scroll-snap-align: start;
     border: 1px solid #dcded5;
@@ -386,15 +391,10 @@
     place-items: center;
     font-size: 28px;
   }
-  .cat-slide:hover { transform: translateY(-3px); border-color: #9da096; }
-  .cat-slide[aria-pressed="true"] { box-shadow: 0 0 0 2px #c45b2a inset; border-color: #c45b2a; }
-  .cat-slide:nth-child(2n) { --tint: #eee6db; }
-  .cat-slide:nth-child(3n) { --tint: #f4e9d6; }
-  .cat-slide:nth-child(4n) { --tint: #efe3d9; }
-  .cat-slide:nth-child(5n) { --tint: #e7ecdf; }
-  .cat-slide:nth-child(6n) { --tint: #e5eaec; }
+  .cat-slide:hover { transform: translateY(-3px); border-color: var(--orange); }
+  .cat-slide[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--orange) inset; border-color: var(--orange); }
 
-  /* Services Section: 6 Category Chips + Vertical Stack of Service Cards (Price + Image + Title + Enquiry + Share) */
+  /* Services Section */
   .services-box {
     background: #fff;
     border: 1px solid var(--line);
@@ -424,13 +424,9 @@
   }
   .srv-cat-chip img { width: 44px; height: 44px; object-fit: contain; border-radius: 8px; }
   .srv-cat-chip .srv-ico { font-size: 22px; line-height: 1; }
-  .srv-cat-chip.active { background: #fff2e8; border-color: var(--orange); color: var(--rust); }
+  .srv-cat-chip.active { background: var(--orange-soft); border-color: var(--orange); color: var(--orange-dark); }
 
-  .srv-stack {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-  }
+  .srv-stack { display: flex; flex-direction: column; gap: 12px; }
   .srv-card {
     display: grid;
     grid-template-columns: 112px 1fr auto;
@@ -452,7 +448,7 @@
     border: 1px solid var(--line);
   }
   .srv-meta { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
-  .srv-tag { font-size: 11px; font-weight: 800; text-transform: uppercase; color: var(--rust); letter-spacing: .05em; }
+  .srv-tag { font-size: 11px; font-weight: 800; text-transform: uppercase; color: var(--orange-dark); letter-spacing: .05em; }
   .srv-title { font-size: 16px; font-weight: 800; color: var(--ink); }
   .srv-price { font-size: 18px; font-weight: 900; color: var(--green); }
   .srv-actions { display: flex; gap: 8px; flex-wrap: wrap; }
@@ -495,7 +491,7 @@
     flex-direction: column;
     transition: box-shadow .18s, border-color .18s, transform .18s;
   }
-  .pcard:hover { border-color: #b4b8ad; box-shadow: var(--shadow); transform: translateY(-2px); }
+  .pcard:hover { border-color: var(--orange); box-shadow: var(--shadow); transform: translateY(-2px); }
   .picwrap {
     position: relative;
     padding: 14px;
@@ -509,27 +505,29 @@
     position: absolute;
     left: 10px;
     top: 10px;
-    background: #ffebdb;
-    color: #943408;
+    background: var(--orange-soft);
+    color: var(--orange-dark);
     font-size: 11px;
     font-weight: 800;
     padding: 3px 7px;
     border-radius: 5px;
   }
-  .heart-btn {
+  .share-corner-btn {
     position: absolute;
     top: 8px;
     right: 8px;
     border-radius: 50%;
-    width: 32px;
-    height: 32px;
+    width: 34px;
+    height: 34px;
     background: #f5f6f0;
+    border: 1px solid var(--line);
     display: grid;
     place-items: center;
-    color: #586159;
+    color: #1e293b;
+    font-size: 14px;
+    transition: background .15s, transform .15s;
   }
-  .heart-btn[aria-pressed="true"] { color: #ae3c13; background: #ffebe1; }
-  .heart-btn[aria-pressed="true"] svg { fill: #ff733c; stroke: #ae3c13; }
+  .share-corner-btn:hover { background: var(--orange-soft); transform: scale(1.06); }
 
   .pbody { display: flex; flex-direction: column; flex: 1; padding: 12px 14px 14px; gap: 4px; }
   .dept { font-size: 11px; font-weight: 800; letter-spacing: .06em; color: #66705f; text-transform: uppercase; }
@@ -556,8 +554,8 @@
     justify-content: center;
     gap: 4px;
   }
-  .add-btn { border: 1px solid #c95b2d; background: #fff2e8; color: #94380e; }
-  .add-btn:hover { background: #ffe1cc; }
+  .add-btn { border: 1px solid var(--orange); background: var(--orange-soft); color: var(--orange-dark); }
+  .add-btn:hover { filter: brightness(0.97); }
   .enq-btn { background: var(--wa); color: #fff; }
   .enq-btn:hover { filter: brightness(0.95); }
 
@@ -619,7 +617,7 @@
     text-transform: uppercase;
     color: var(--ink);
   }
-  .footer-brand-title span { color: var(--orange-dark); }
+  .footer-brand-title span { color: var(--orange); }
   .footer-addr { font-size: 14px; font-weight: 600; color: #374151; }
   .footer-contacts {
     display: flex;
@@ -721,8 +719,8 @@
     white-space: nowrap;
   }
   .bottom-card a.active, .bottom-card button.active {
-    color: var(--orange-dark);
-    background: #fff3ec;
+    color: var(--orange);
+    background: var(--orange-soft);
   }
   .b-ico { font-size: 17px; line-height: 1.1; }
 
@@ -801,7 +799,7 @@
   </div>
 </div>
 
-<!-- 2. Pure CSS Sticky Search Bar (stays pinned at top as you scroll) -->
+<!-- 2. Pure CSS Sticky Search Bar -->
 <div class="sticky-search-bar">
   <div class="wrap">
     <form class="search-wrap" id="searchForm">
@@ -813,12 +811,12 @@
 </div>
 
 <main class="wrap" id="top">
-  <!-- Blinkit / Zepto Style Animated Festival & Sale Strip -->
+  <!-- Editable Live Offer Strip -->
   <section class="sale-anim-bar" id="saleAnimBar">
     <span class="sale-badge" id="saleBadgeText">⚡ LIVE OFFER</span>
     <div class="sale-marquee">
       <div class="sale-marquee-track" id="saleMarqueeText">
-        Hindustan Pipe And tools Company · Shop No. 79/23, Latouche Rd, near Hamraz compilx, Hatia, Kanpur 208001
+        Shop No. 79/23, Latouche Rd, near Hamraz compilx, Hatia, Kanpur, Uttar Pradesh 208001
       </div>
     </div>
   </section>
@@ -862,7 +860,7 @@
     <div id="categories" class="cat-slider"></div>
   </section>
 
-  <!-- Services Section (6 service categories + dynamic services stack below with Price, Image, Title, Enquiry & Share) -->
+  <!-- Services Section -->
   <section class="section" id="services-section" aria-labelledby="srvhead">
     <div class="sectionhead">
       <h2 id="srvhead">Services</h2>
@@ -946,14 +944,14 @@
   </div>
 </div>
 
-<!-- Enquiry Modal (for both Products & Services) -->
+<!-- Enquiry Modal -->
 <dialog id="enqDialog">
   <div class="dhead">
     <h3>Send Enquiry</h3>
     <button type="button" id="closeEnq" style="font-weight:800;font-size:17px">✕</button>
   </div>
   <form class="dbody" id="enqForm">
-    <p id="enqItemLabel" style="font-size:13px;font-weight:700;color:var(--rust)"></p>
+    <p id="enqItemLabel" style="font-size:13px;font-weight:700;color:var(--orange-dark)"></p>
     <input type="text" id="enqName" class="dinput" placeholder="Aapka Naam *" required>
     <input type="tel" id="enqPhone" class="dinput" placeholder="Aapka Phone Number *" required>
     <button type="submit" class="primary" style="background:var(--wa);color:#fff;width:100%">Send on WhatsApp &amp; Submit Enquiry</button>
@@ -974,9 +972,27 @@
 
   let storeWhatsapp = ADMIN_WHATSAPP;
 
+  function applyLiveTheme(cfg) {
+    if (cfg.themeAccent) {
+      document.documentElement.style.setProperty("--orange", cfg.themeAccent);
+      document.documentElement.style.setProperty("--orange-dark", cfg.themeAccent);
+    }
+    if (cfg.themeSoft) {
+      document.documentElement.style.setProperty("--orange-soft", cfg.themeSoft);
+    }
+    const metaEl = document.getElementById("metaThemeColor");
+    const mColor = cfg.themeMeta || cfg.themeAccent;
+    if (metaEl && mColor) {
+      metaEl.setAttribute("content", mColor);
+    }
+  }
+
   onSnapshot(doc(db, "store_settings", "config"), snap => {
     if (!snap.exists()) return;
     const cfg = snap.data();
+
+    applyLiveTheme(cfg);
+
     if (cfg.logoUrl) {
       const img = document.getElementById("customLogoImg");
       const svg = document.getElementById("defaultLogoSvg");
@@ -987,8 +1003,10 @@
       box.style.background = "#ffffff";
       box.style.border = "1px solid var(--line)";
     }
+
     if (cfg.saleBadge) document.getElementById("saleBadgeText").textContent = cfg.saleBadge;
     if (cfg.saleText) document.getElementById("saleMarqueeText").textContent = cfg.saleText;
+
     if (cfg.phone) {
       document.getElementById("callFab").href = `tel:${cfg.phone}`;
       document.getElementById("footerPhone").textContent = `📞 ${cfg.phone}`;
@@ -1004,6 +1022,39 @@
     const q = document.getElementById("searchInput").value.trim();
     window.location.href = q ? `products.html?q=${encodeURIComponent(q)}` : "products.html";
   };
+
+  // Share helper: shares product/service details + image link across social apps / clipboard
+  async function shareItemDetails(item, isService = false) {
+    const page = isService ? "services.html" : "products.html";
+    const param = isService ? "service" : "product";
+    const itemUrl = `${window.location.origin}/${page}?${param}=${encodeURIComponent(item.id)}`;
+    const lines = [
+      `${item.name}`,
+      `Category: ${item.category || (isService ? "Service" : "Hardware")}`,
+      `Price: ₹${item.price || 0}${item.unit ? " (" + item.unit + ")" : ""}`
+    ];
+    if (item.image) lines.push(`Photo: ${item.image}`);
+    lines.push(`Link: ${itemUrl}`);
+    const shareText = lines.join("\n");
+
+    if (navigator.share) {
+      try {
+        await navigator.share({
+          title: `${item.name} — Hindustan Pipes & Tools`,
+          text: shareText,
+          url: itemUrl
+        });
+        return;
+      } catch (_) {}
+    }
+
+    try {
+      await navigator.clipboard.writeText(shareText);
+      showToast("Product details & image link copy ho gaya! Kisi bhi app mein paste karke share karein.");
+    } catch (_) {
+      window.open(`https://wa.me/?text=${encodeURIComponent(shareText)}`, "_blank");
+    }
+  }
 
   // Dynamic Banners
   let banners = [], slideIdx = 0, slideTimer = null;
@@ -1026,7 +1077,7 @@
   document.getElementById("prevSlide").onclick = () => { if (banners.length) { slideIdx = (slideIdx - 1 + banners.length) % banners.length; renderBanner(); } };
   document.getElementById("nextSlide").onclick = () => { if (banners.length) { slideIdx = (slideIdx + 1) % banners.length; renderBanner(); } };
   onSnapshot(query(collection(db, "banners"), orderBy("createdAt", "desc")), snap => {
-    banners = snap.docs.map(d => ({ id: d.id, ...d.data() })).filter(b => b.active !== false);
+    banners = snap.docs.map(d => ({ id: d.id, ...d.data() })).filter(b => !b._init && b.title && b.active !== false);
     if (banners.length) {
       renderBanner();
       clearInterval(slideTimer);
@@ -1042,7 +1093,7 @@
     const t = snap.data();
     if (!t.enabled || !t.endTime) { strip.style.display = "none"; return; }
     document.getElementById("timerTitle").textContent = t.title || "🔥 Limited Time Hardware Offer";
-    document.getElementById("timerSub").textContent = t.subtitle || "Special discount prices ending soon!";
+    document.getElementById("timerSub").textContent = t.subtitle || "Special discount prices ending soon — order now!";
     strip.style.display = "flex";
     clearInterval(cdInt);
     cdInt = startCountdown(t.endTime, { d: "tD", h: "tH", m: "tM", s: "tS" });
@@ -1083,11 +1134,11 @@
   }
   renderCategories();
   onSnapshot(collection(db, "categories"), snap => {
-    adminCats = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+    adminCats = snap.docs.map(d => ({ id: d.id, ...d.data() })).filter(c => !c._init && c.name);
     renderCategories();
   }, () => {});
 
-  // Services: 6 initial service categories + dynamic services below (Price + Image + Title + Enquiry + Share)
+  // Services
   const initialSrvCats = [
     { name: "All", label: "All Services", icon: "🧰", image: "" },
     { name: "Plumbing", label: "Plumbing", icon: "🔧", image: "" },
@@ -1155,26 +1206,15 @@
       };
     });
     stack.querySelectorAll("[data-srvshare]").forEach(btn => {
-      btn.onclick = async () => {
+      btn.onclick = () => {
         const srv = allServices.find(x => x.id === btn.dataset.srvshare);
-        if (!srv) return;
-        const shareUrl = `${window.location.origin}/services.html?service=${encodeURIComponent(srv.id)}`;
-        const shareText = `${srv.name} — ₹${srv.price || 0} | Hindustan Pipes & Tools\n${shareUrl}`;
-        if (navigator.share) {
-          try { await navigator.share({ title: srv.name, text: shareText, url: shareUrl }); return; } catch (_) {}
-        }
-        try {
-          await navigator.clipboard.writeText(shareText);
-          showToast("Service link copy ho gaya!");
-        } catch (_) {
-          window.open(`https://wa.me/?text=${encodeURIComponent(shareText)}`, "_blank");
-        }
+        if (srv) shareItemDetails(srv, true);
       };
     });
   }
 
-  onSnapshot(query(collection(db, "services"), orderBy("name")), snap => {
-    allServices = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+  onSnapshot(collection(db, "services"), snap => {
+    allServices = snap.docs.map(d => ({ id: d.id, ...d.data() })).filter(s => !s._init && s.name);
     renderServiceCats();
     renderServices();
   }, () => {
@@ -1230,7 +1270,7 @@
     window.open(url, "_blank");
   };
 
-  // Products Grid
+  // Products Grid (with Add to Cart + Enquiry + Share)
   let allProducts = [];
   const grid = document.getElementById("grid");
 
@@ -1248,6 +1288,7 @@
         <article class="pcard">
           <div class="picwrap">
             ${off > 0 ? `<span class="discount">${off}% OFF</span>` : ""}
+            <button type="button" class="share-corner-btn" data-share="${p.id}" title="Share product" aria-label="Share product">🔗</button>
             <img src="${p.image || ""}" alt="${p.name}">
           </div>
           <div class="pbody">
@@ -1281,10 +1322,16 @@
         if (prod) startEnquiry(prod);
       };
     });
+    grid.querySelectorAll("[data-share]").forEach(btn => {
+      btn.onclick = () => {
+        const prod = allProducts.find(x => x.id === btn.dataset.share);
+        if (prod) shareItemDetails(prod, false);
+      };
+    });
   }
 
-  onSnapshot(query(collection(db, "products"), orderBy("name")), snap => {
-    allProducts = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+  onSnapshot(collection(db, "products"), snap => {
+    allProducts = snap.docs.map(d => ({ id: d.id, ...d.data() })).filter(p => !p._init && p.name);
     renderProducts();
   }, () => {
     grid.innerHTML = `<div class="empty">Abhi catalog load nahi ho paya. Kripya thodi der baad try karein.</div>`;
