@@ -1742,10 +1742,12 @@
     slider.onclick = e => {
       const b = e.target.closest("[data-cat]");
       if (!b) return;
-      activeCat = b.dataset.cat;
-      document.getElementById("prodhead").textContent = activeCat === "All" ? "Workshop essentials" : activeCat;
-      renderCategories();
-      renderProducts();
+      const chosenCat = b.dataset.cat || "All";
+      if (chosenCat.toLowerCase() === "all") {
+        window.location.href = "products.html";
+      } else {
+        window.location.href = `products.html?cat=${encodeURIComponent(chosenCat)}`;
+      }
     };
   }
   renderCategories();
@@ -1778,9 +1780,8 @@
     box.onclick = e => {
       const b = e.target.closest("[data-srvcat]");
       if (!b) return;
-      activeSrvCat = activeSrvCat.toLowerCase() === b.dataset.srvcat.toLowerCase() ? "" : b.dataset.srvcat;
-      renderServiceCats();
-      renderServices();
+      const srvCatName = b.dataset.srvcat || "";
+      window.location.href = `product.html?type=service&cat=${encodeURIComponent(srvCatName)}`;
     };
   }
 
@@ -1794,7 +1795,7 @@
       return;
     }
     stack.innerHTML = list.map(s => {
-      const srvUrl = `servicesproduct.html?id=${encodeURIComponent(s.id)}`;
+      const srvUrl = `product.html?type=service&id=${encodeURIComponent(s.id)}`;
       return `
         <div class="srv-card">
           <a href="${srvUrl}"><img src="${s.image || ""}" alt="${s.name}"></a>
@@ -1948,6 +1949,65 @@
       };
     });
   }
+
+
+  // Visitor Analytics Tracker -> Firestore `visitors` collection
+  (async function trackStoreVisitor() {
+    try {
+      let visitorId = "";
+      try {
+        visitorId = localStorage.getItem("hpt_visitor_id") || "";
+        if (!visitorId) {
+          visitorId = "vis_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 8);
+          localStorage.setItem("hpt_visitor_id", visitorId);
+        }
+      } catch (_) {
+        visitorId = "vis_" + Date.now().toString(36);
+      }
+
+      let geoInfo = { ip: "", city: "", region: "", country: "", postal: "", loc: "" };
+      try {
+        const ctrl = new AbortController();
+        const tid = setTimeout(() => ctrl.abort(), 2200);
+        const r = await fetch("https://ipapi.co/json/", { signal: ctrl.signal });
+        clearTimeout(tid);
+        if (r.ok) {
+          const g = await r.json();
+          geoInfo = {
+            ip: g.ip || "",
+            city: g.city || "",
+            region: g.region || "",
+            country: g.country_name || g.country || "",
+            postal: g.postal || "",
+            loc: (g.latitude && g.longitude) ? `${g.latitude}, ${g.longitude}` : ""
+          };
+        }
+      } catch (_) {}
+
+      const ua = navigator.userAgent || "";
+      const isMobile = /Android|iPhone|iPad|iPod|Mobile/i.test(ua);
+
+      await addDoc(collection(db, "visitors"), {
+        visitorId,
+        page: window.location.pathname || "index.html",
+        fullUrl: window.location.href,
+        referrer: document.referrer || "Direct",
+        deviceType: isMobile ? "Mobile" : "Desktop",
+        platform: navigator.platform || "",
+        language: navigator.language || "",
+        screen: `${window.screen.width}x${window.screen.height}`,
+        userAgent: ua,
+        ip: geoInfo.ip,
+        city: geoInfo.city,
+        region: geoInfo.region,
+        country: geoInfo.country,
+        postal: geoInfo.postal,
+        loc: geoInfo.loc,
+        visitedAt: serverTimestamp(),
+        visitedAtClient: new Date().toISOString()
+      });
+    } catch (_) {}
+  })();
 
   onSnapshot(collection(db, "products"), snap => {
     allProducts = snap.docs.map(d => ({ id: d.id, ...d.data() })).filter(p => !p._init && p.name);
