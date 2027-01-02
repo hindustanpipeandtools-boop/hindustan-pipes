@@ -1805,9 +1805,8 @@
       const pCatSel = document.getElementById("pCat");
       if (pCatSel) {
         const prevP = pCatSel.value;
-        const baseProdNames = ["Pipes", "Fittings", "Valves", "Tools", "Sanitary"];
         const mergedProd = Array.from(new Map(
-          [...baseProdNames.map(n => [n.toLowerCase(), n]), ...prodCats.map(c => [c.name.trim().toLowerCase(), c.name.trim()])]
+          prodCats.map(c => [c.name.trim().toLowerCase(), c.name.trim()])
         ).values());
         pCatSel.innerHTML = `<option value="">Select Product Category *</option>` +
           mergedProd.map(name => `<option value="${name}">${name}</option>`).join("");
@@ -1821,9 +1820,8 @@
       const sCatSel = document.getElementById("sCat");
       if (sCatSel) {
         const prevS = sCatSel.value;
-        const baseSrvNames = ["Plumbing", "Pipe Fitting", "Leak Repair", "Tank & Motor", "Tool Rental"];
         const mergedSrv = Array.from(new Map(
-          [...srvCats.map(c => [c.name.trim().toLowerCase(), c.name.trim()]), ...baseSrvNames.map(n => [n.toLowerCase(), n])]
+          srvCats.map(c => [c.name.trim().toLowerCase(), c.name.trim()])
         ).values());
         sCatSel.innerHTML = `<option value="">Select Service Category *</option>` +
           mergedSrv.map(name => `<option value="${name}">${name}</option>`).join("");
@@ -1842,8 +1840,17 @@
               ${c.image ? `<img src="${c.image}" alt="">` : `<span style="font-size:24px">${c.icon || "🛠️"}</span>`}
               <div><b>${c.name}</b> <span class="${c.type === "service" ? "pill-srv" : "pill"}">${c.type === "service" ? "Service" : "Product"}</span></div>
             </div>
-            <button type="button" class="btn btn-danger" data-delc="${c.id}">Delete</button>
+            <div style="display:flex;gap:6px">
+              <button type="button" class="btn btn-edit" data-editc="${c.id}">Edit</button>
+              <button type="button" class="btn btn-danger" data-delc="${c.id}">Delete</button>
+            </div>
           </div>`).join("");
+        box.querySelectorAll("[data-editc]").forEach(b => {
+          b.onclick = () => {
+            const foundCat = allCats.find(x => x.id === b.dataset.editc);
+            if (foundCat) openEditCategory(foundCat);
+          };
+        });
         box.querySelectorAll("[data-delc]").forEach(b => {
           b.onclick = async () => {
             if (confirm("Delete this category?")) {
@@ -2105,6 +2112,44 @@
         toast("Service updated!"); editDlg.close();
       } catch (err) { toast("Error: " + err.message); }
       finally { sb.disabled = false; }
+    };
+  }
+
+  function openEditCategory(c) {
+    if (!c) return;
+    document.getElementById("editTitle").textContent = "Edit Category";
+    editForm.innerHTML = `
+      <select id="eCatType" class="field">
+        <option value="product" ${c.type !== "service" ? "selected" : ""}>Product Category</option>
+        <option value="service" ${c.type === "service" ? "selected" : ""}>Service Category</option>
+      </select>
+      <input id="eCatName" class="field" value="${(c.name || "").replace(/"/g, "&quot;")}" placeholder="Category Name *" required>
+      <input id="eCatIcon" class="field" value="${(c.icon || "🛠️").replace(/"/g, "&quot;")}" placeholder="Fallback Emoji">
+      <input id="eCatFile" class="field" type="file" accept="image/*">
+      <button type="submit" id="eCatSave" class="btn btn-primary" style="width:100%">Update Category</button>`;
+    editDlg.showModal();
+    editForm.onsubmit = async ev => {
+      ev.preventDefault();
+      const sb = document.getElementById("eCatSave");
+      sb.disabled = true;
+      try {
+        const d = getDb();
+        let image = c.image || "";
+        const f = document.getElementById("eCatFile").files[0];
+        if (f) image = await uploadImageFile(f);
+        await updateDoc(doc(d, "categories", c.id), {
+          type: document.getElementById("eCatType").value || "product",
+          name: document.getElementById("eCatName").value.trim(),
+          icon: document.getElementById("eCatIcon").value.trim() || "🛠️",
+          image
+        });
+        toast("Category updated!");
+        editDlg.close();
+      } catch (err) {
+        toast("Error: " + err.message);
+      } finally {
+        sb.disabled = false;
+      }
     };
   }
 
