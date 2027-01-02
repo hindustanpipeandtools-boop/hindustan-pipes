@@ -472,6 +472,107 @@
     .oc-actions .btn { flex: 1; justify-content: center; padding: 8px 10px; font-size: 12px; }
   }
 
+
+  /* Attractive 2-Column KPI Grid on Mobile */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+  @media (min-width: 900px) {
+    .kpi-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+  }
+  .kpi-card {
+    background: linear-gradient(145deg, #ffffff 0%, #f8fafc 100%);
+    border: 1px solid var(--line);
+    border-top: 4px solid var(--primary);
+    border-radius: 15px;
+    padding: 14px 13px;
+    box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 100%;
+    position: relative;
+    overflow: hidden;
+    transition: transform .16s, box-shadow .16s, border-color .16s;
+  }
+  .kpi-card:hover { transform: translateY(-2px); box-shadow: 0 12px 26px rgba(15, 23, 42, 0.12); border-color: var(--primary); }
+  .kpi-card:active { transform: scale(.98); }
+  .kpi-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+  .kpi-ico {
+    width: 34px; height: 34px; border-radius: 10px;
+    background: var(--primary-soft); color: var(--primary);
+    display: grid; place-items: center; font-size: 17px; flex: none;
+  }
+  .kpi-card small { color: var(--muted); font-weight: 800; font-size: 11.5px; line-height: 1.25; }
+  .kpi-card b { display: block; font-size: 24px; margin-top: 6px; color: #0f172a; line-height: 1.1; }
+  .kpi-card .go-hint { display: inline-block; margin-top: 7px; font-size: 10.5px; font-weight: 800; color: var(--primary); }
+  .kpi-card.k-orders { border-top-color: #2563eb; }
+  .kpi-card.k-orders .kpi-ico { background: #eff6ff; color: #2563eb; }
+  .kpi-card.k-pending { border-top-color: #f59e0b; }
+  .kpi-card.k-pending .kpi-ico { background: #fffbeb; color: #d97706; }
+  .kpi-card.k-enq { border-top-color: #16a34a; }
+  .kpi-card.k-enq .kpi-ico { background: #f0fdf4; color: #16a34a; }
+  .kpi-card.k-prod { border-top-color: #7c3aed; }
+  .kpi-card.k-prod .kpi-ico { background: #f5f3ff; color: #7c3aed; }
+  .kpi-card.k-srv { border-top-color: #ea580c; }
+  .kpi-card.k-srv .kpi-ico { background: #fff7ed; color: #ea580c; }
+  .kpi-card.k-cat { border-top-color: #0891b2; }
+  .kpi-card.k-cat .kpi-ico { background: #ecfeff; color: #0891b2; }
+  .kpi-card.k-rev { border-top-color: #059669; }
+  .kpi-card.k-rev .kpi-ico { background: #ecfdf5; color: #059669; }
+  .kpi-card.k-ban { border-top-color: #db2777; }
+  .kpi-card.k-ban .kpi-ico { background: #fdf2f8; color: #db2777; }
+
+  /* Number-wise Order Badge & Clickable Card */
+  .order-card { cursor: pointer; transition: transform .14s, box-shadow .14s; }
+  .order-card:hover { transform: translateY(-1px); box-shadow: 0 8px 22px rgba(15, 23, 42, 0.1); }
+  .order-num-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 30px;
+    height: 26px;
+    padding: 0 8px;
+    border-radius: 8px;
+    background: var(--primary);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 900;
+    margin-right: 6px;
+    flex: none;
+  }
+  .oc-head-left { display: flex; align-items: flex-start; gap: 6px; min-width: 0; flex: 1; }
+  .btn-back-bar {
+    display: none;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .btn-back-bar.show { display: flex; }
+
+  /* Order Detail & Exit Dialogs */
+  #orderDetailDialog { width: min(540px, calc(100% - 20px)); max-height: 88vh; }
+  #orderDetailDialog .dbody { max-height: 74vh; overflow-y: auto; }
+  .od-section {
+    background: #f8fafc;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 12px;
+    margin-bottom: 10px;
+    font-size: 13px;
+    line-height: 1.5;
+  }
+  .od-section h4 { margin: 0 0 6px; font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+  .exit-actions { display: flex; gap: 10px; margin-top: 14px; }
+  .exit-actions .btn { flex: 1; }
+
 </style>
 </head>
 <body>
@@ -545,34 +646,53 @@
   </aside>
 
   <main class="content">
+    <div class="btn-back-bar" id="adminBackBar">
+      <button type="button" class="btn btn-outline" id="adminBackBtn">← Back</button>
+      <span id="adminCrumb" style="font-size:12px;font-weight:800;color:var(--muted)">Dashboard</span>
+    </div>
     <!-- CLICKABLE DASHBOARD KPI CARDS -->
     <section id="sec-dash" class="tab active">
       <h1 style="margin:0 0 14px;font-size:22px">Store Overview</h1>
       <div class="kpi-grid">
-        <button type="button" class="kpi-card" data-goto="orders">
-          <small>Total Orders</small>
+        <button type="button" class="kpi-card k-orders" data-goto="orders">
+          <div class="kpi-top"><small>Total Orders</small><span class="kpi-ico">🧾</span></div>
           <b id="kOrders">0</b>
           <span class="go-hint">Open Orders →</span>
         </button>
-        <button type="button" class="kpi-card" data-goto="orders">
-          <small>Pending Orders</small>
+        <button type="button" class="kpi-card k-pending" data-goto="orders">
+          <div class="kpi-top"><small>Pending Orders</small><span class="kpi-ico">⏳</span></div>
           <b id="kPending">0</b>
           <span class="go-hint">View Pending →</span>
         </button>
-        <button type="button" class="kpi-card" data-goto="inquiries">
-          <small>Enquiries</small>
+        <button type="button" class="kpi-card k-enq" data-goto="inquiries">
+          <div class="kpi-top"><small>Enquiries</small><span class="kpi-ico">💬</span></div>
           <b id="kEnq">0</b>
           <span class="go-hint">Open Enquiries →</span>
         </button>
-        <button type="button" class="kpi-card" data-goto="products">
-          <small>Products</small>
+        <button type="button" class="kpi-card k-prod" data-goto="products">
+          <div class="kpi-top"><small>Products</small><span class="kpi-ico">📦</span></div>
           <b id="kProd">0</b>
           <span class="go-hint">Manage Products →</span>
         </button>
-        <button type="button" class="kpi-card" data-goto="services">
-          <small>Services</small>
+        <button type="button" class="kpi-card k-srv" data-goto="services">
+          <div class="kpi-top"><small>Services</small><span class="kpi-ico">🛠️</span></div>
           <b id="kSrv">0</b>
           <span class="go-hint">Manage Services →</span>
+        </button>
+        <button type="button" class="kpi-card k-cat" data-goto="categories">
+          <div class="kpi-top"><small>Categories</small><span class="kpi-ico">🗂️</span></div>
+          <b id="kCats">0</b>
+          <span class="go-hint">Manage Categories →</span>
+        </button>
+        <button type="button" class="kpi-card k-rev" data-goto="orders">
+          <div class="kpi-top"><small>Total Revenue</small><span class="kpi-ico">💰</span></div>
+          <b id="kRev">₹0</b>
+          <span class="go-hint">View Sales →</span>
+        </button>
+        <button type="button" class="kpi-card k-ban" data-goto="banners">
+          <div class="kpi-top"><small>Banners</small><span class="kpi-ico">🖼️</span></div>
+          <b id="kBan">0</b>
+          <span class="go-hint">Edit Banners →</span>
         </button>
       </div>
       <div class="panel">
@@ -833,6 +953,29 @@
   <form class="dbody" id="editForm"></form>
 </dialog>
 
+
+<dialog id="orderDetailDialog">
+  <div class="dhead">
+    <h3 id="odTitle">Order Details</h3>
+    <button type="button" id="closeOrderDetail" class="btn btn-outline" style="padding:4px 10px">✕</button>
+  </div>
+  <div class="dbody" id="odBody"></div>
+</dialog>
+
+<dialog id="exitConfirmDialog">
+  <div class="dhead">
+    <h3>Exit Admin Panel?</h3>
+    <button type="button" id="closeExitDlg" class="btn btn-outline" style="padding:4px 10px">✕</button>
+  </div>
+  <div class="dbody">
+    <p style="margin:0;font-size:14px;color:#334155">Kya aap sach mein Admin Panel se exit karna chahte hain?</p>
+    <div class="exit-actions">
+      <button type="button" class="btn btn-outline" id="cancelExitBtn">Cancel</button>
+      <button type="button" class="btn btn-delete-all" id="confirmExitBtn">Exit Admin</button>
+    </div>
+  </div>
+</dialog>
+
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -852,7 +995,19 @@
       });
     }
 
-    function openSection(secKey) {
+    const SECTION_NAMES = {
+      dash: "Dashboard", orders: "Orders & Bills", inquiries: "Enquiries",
+      products: "Products", services: "Services", categories: "Categories",
+      banners: "Banners", timer: "Sale Timer", notifications: "Notifications",
+      settings: "Offer & Theme", rolecred: "Role & Password", backup: "Backup & Delete"
+    };
+    const navHistory = ["dash"];
+    const adminBackBar = document.getElementById("adminBackBar");
+    const adminBackBtn = document.getElementById("adminBackBtn");
+    const adminCrumb = document.getElementById("adminCrumb");
+    const exitDlg = document.getElementById("exitConfirmDialog");
+
+    function renderActiveSection(secKey) {
       document.querySelectorAll(".tab").forEach(function (t) { t.classList.remove("active"); });
       document.querySelectorAll(".side-btn, .dot-item[data-goto]").forEach(function (b) {
         b.classList.toggle("active", b.dataset.goto === secKey);
@@ -860,10 +1015,62 @@
       const target = document.getElementById("sec-" + secKey);
       if (target) target.classList.add("active");
       if (dotMenu) dotMenu.classList.remove("open");
+      if (adminBackBar) adminBackBar.classList.toggle("show", secKey !== "dash");
+      if (adminCrumb) adminCrumb.textContent = SECTION_NAMES[secKey] || secKey;
+      window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
+    function openSection(secKey, pushHist = true) {
+      if (!secKey) return;
+      if (pushHist && navHistory[navHistory.length - 1] !== secKey) {
+        navHistory.push(secKey);
+        try { history.pushState({ adminTab: secKey }, "", "#" + secKey); } catch (_) {}
+      }
+      renderActiveSection(secKey);
+    }
+
+    function goBackStep() {
+      const openOrderDlg = document.getElementById("orderDetailDialog");
+      if (openOrderDlg && openOrderDlg.open) {
+        openOrderDlg.close();
+        return;
+      }
+      const openEditDlg = document.getElementById("editDialog");
+      if (openEditDlg && openEditDlg.open) {
+        openEditDlg.close();
+        return;
+      }
+      if (navHistory.length > 1) {
+        navHistory.pop();
+        const prev = navHistory[navHistory.length - 1] || "dash";
+        renderActiveSection(prev);
+      } else {
+        if (exitDlg && !exitDlg.open) exitDlg.showModal();
+      }
+    }
+
+    if (adminBackBtn) adminBackBtn.addEventListener("click", goBackStep);
+    window.addEventListener("popstate", function () {
+      goBackStep();
+    });
+
+    try { history.replaceState({ adminTab: "dash" }, "", "#dash"); } catch (_) {}
+
+    const closeExitDlg = document.getElementById("closeExitDlg");
+    const cancelExitBtn = document.getElementById("cancelExitBtn");
+    const confirmExitBtn = document.getElementById("confirmExitBtn");
+    if (closeExitDlg) closeExitDlg.onclick = function () { exitDlg.close(); };
+    if (cancelExitBtn) cancelExitBtn.onclick = function () {
+      exitDlg.close();
+      try { history.pushState({ adminTab: "dash" }, "", "#dash"); } catch (_) {}
+    };
+    if (confirmExitBtn) confirmExitBtn.onclick = function () {
+      exitDlg.close();
+      window.location.href = "index.html";
+    };
+
     document.querySelectorAll("[data-goto]").forEach(function (btn) {
-      btn.addEventListener("click", function () { openSection(btn.dataset.goto); });
+      btn.addEventListener("click", function () { openSection(btn.dataset.goto, true); });
     });
 
     window.applyAdminThemePreview = function (accentHex, metaHex, softHex) {
@@ -1260,8 +1467,14 @@
 
       document.getElementById("kOrders").textContent = ordersCache.length;
       document.getElementById("kPending").textContent = ordersCache.filter(o => (o.status || "Pending") === "Pending").length;
+      const totalRev = ordersCache
+        .filter(o => (o.status || "Pending") !== "Cancelled")
+        .reduce((sum, o) => sum + (Number(o.total) || 0), 0);
+      const revEl = document.getElementById("kRev");
+      if (revEl) revEl.textContent = "₹" + Math.round(totalRev).toLocaleString("en-IN");
 
-      const rowFn = o => {
+      const rowFn = (o, idx) => {
+        const orderNum = idx + 1;
         const items = Array.isArray(o.items) ? o.items : [];
         const addrFull = [o.address, o.city, o.state, o.pincode ? `- ${o.pincode}` : ""].filter(Boolean).join(", ");
         const itemsHtml = items.map(i => `
@@ -1275,11 +1488,14 @@
         `).join("");
 
         return `
-          <article class="order-card">
+          <article class="order-card" data-open-order="${o.id}" data-order-num="${orderNum}">
             <div class="oc-top">
-              <div style="min-width:0;flex:1">
-                <div class="oc-customer">${o.customerName || "Customer"}</div>
-                <div class="oc-phone">📞 ${o.phone || "No phone"}</div>
+              <div class="oc-head-left">
+                <span class="order-num-badge">#${orderNum}</span>
+                <div style="min-width:0;flex:1">
+                  <div class="oc-customer">${o.customerName || "Customer"}</div>
+                  <div class="oc-phone">📞 ${o.phone || "No phone"}</div>
+                </div>
               </div>
               <span class="pill">${o.status || "Pending"}</span>
             </div>
@@ -1294,6 +1510,7 @@
               <div class="oc-total">Total: ₹${Number(o.total || 0).toFixed(2)}</div>
               <div class="oc-actions">
                 <button type="button" class="btn btn-bill" data-bill="${o.id}">🧾 Bill / PDF</button>
+                <button type="button" class="btn btn-danger" data-cancel-ord="${o.id}">✕ Cancel</button>
                 <select data-ost="${o.id}" class="field">
                   ${["Pending","Confirmed","Packed","Dispatched","Delivered","Cancelled"].map(s => `<option ${o.status === s ? "selected" : ""}>${s}</option>`).join("")}
                 </select>
@@ -1304,19 +1521,88 @@
       };
 
       document.getElementById("ordersList").innerHTML = ordersCache.length
-        ? `<div class="orders-grid">${ordersCache.map(rowFn).join("")}</div>`
+        ? `<div class="orders-grid">${ordersCache.map((o, i) => rowFn(o, i)).join("")}</div>`
         : "<p style='color:var(--muted)'>Abhi koi order nahi hai.</p>";
       document.getElementById("dashOrders").innerHTML = ordersCache.length
-        ? `<div class="orders-grid">${ordersCache.slice(0, 4).map(rowFn).join("")}</div>`
+        ? `<div class="orders-grid">${ordersCache.slice(0, 4).map((o, i) => rowFn(o, i)).join("")}</div>`
         : "<p style='color:var(--muted)'>Abhi koi order nahi hai.</p>";
 
       document.querySelectorAll("[data-ost]").forEach(sel => {
+        sel.onclick = e => e.stopPropagation();
         sel.onchange = async () => { await updateDoc(doc(d, "orders", sel.dataset.ost), { status: sel.value }); toast("Order status updated!"); };
       });
       document.querySelectorAll("[data-bill]").forEach(btn => {
-        btn.onclick = () => {
+        btn.onclick = e => {
+          e.stopPropagation();
           const found = ordersCache.find(x => x.id === btn.dataset.bill);
           if (found) openGstBillPdf(found);
+        };
+      });
+      document.querySelectorAll("[data-cancel-ord]").forEach(btn => {
+        btn.onclick = async e => {
+          e.stopPropagation();
+          if (!confirm("Is order ko Cancel karna hai?")) return;
+          await updateDoc(doc(d, "orders", btn.dataset.cancelOrd), { status: "Cancelled" });
+          toast("Order cancelled!");
+        };
+      });
+      document.querySelectorAll(".oc-actions a").forEach(a => {
+        a.onclick = e => e.stopPropagation();
+      });
+
+      const odDlg = document.getElementById("orderDetailDialog");
+      const closeOd = document.getElementById("closeOrderDetail");
+      if (closeOd && odDlg) closeOd.onclick = () => odDlg.close();
+
+      document.querySelectorAll("[data-open-order]").forEach(card => {
+        card.onclick = () => {
+          const found = ordersCache.find(x => x.id === card.dataset.openOrder);
+          const num = card.dataset.orderNum || "1";
+          if (!found || !odDlg) return;
+          const items = Array.isArray(found.items) ? found.items : [];
+          const addrFull = [found.address, found.city, found.state, found.pincode ? `- ${found.pincode}` : ""].filter(Boolean).join(", ");
+          document.getElementById("odTitle").textContent = `Order #${num} — ${found.customerName || "Customer"}`;
+          document.getElementById("odBody").innerHTML = `
+            <div class="od-section">
+              <h4>Customer Details</h4>
+              <b>Name:</b> ${found.customerName || "N/A"}<br>
+              <b>Phone:</b> <a href="tel:${found.phone || ""}" style="color:var(--primary);font-weight:800">${found.phone || "N/A"}</a><br>
+              <b>Address:</b> ${addrFull || "Not provided"}<br>
+              <b>Payment:</b> ${found.paymentMethod || "COD"}<br>
+              <b>Status:</b> <span class="pill">${found.status || "Pending"}</span><br>
+              <b>Order ID:</b> <span style="font-family:monospace">${found.id}</span>
+            </div>
+            <div class="od-section">
+              <h4>Ordered Items (${items.length})</h4>
+              <div class="oc-items-box">
+                ${items.map(i => `
+                  <div class="oc-item-row">
+                    ${i.image ? `<img src="${i.image}" alt="${i.name || ""}">` : ""}
+                    <div class="oc-item-meta">
+                      <div class="oc-item-name">${i.name || "Product"}</div>
+                      <div class="oc-item-sub">Qty: <b>${i.qty || 1}</b> · ₹${i.price || 0} · GST ${i.gst ?? 18}% · Subtotal: ₹${((Number(i.price)||0)*(Number(i.qty)||1)).toFixed(2)}</div>
+                    </div>
+                  </div>
+                `).join("")}
+              </div>
+              <div style="margin-top:10px;font-size:16px;font-weight:900;text-align:right">
+                Total: ₹${Number(found.total || 0).toFixed(2)}
+              </div>
+            </div>
+            <div class="oc-actions" style="width:100%">
+              <button type="button" class="btn btn-bill" id="odBillBtn">🧾 Bill / PDF</button>
+              <a href="tel:${found.phone || ""}" class="btn btn-wa">📞 Call Customer</a>
+              <button type="button" class="btn btn-danger" id="odCancelBtn">✕ Cancel Order</button>
+            </div>
+          `;
+          odDlg.showModal();
+          document.getElementById("odBillBtn").onclick = () => openGstBillPdf(found);
+          document.getElementById("odCancelBtn").onclick = async () => {
+            if (!confirm("Is order ko Cancel karna hai?")) return;
+            await updateDoc(doc(d, "orders", found.id), { status: "Cancelled" });
+            toast("Order cancelled!");
+            odDlg.close();
+          };
         };
       });
     }, err => toast("Orders error: " + err.message));
@@ -1399,6 +1685,7 @@
     // PRODUCT & SERVICE CATEGORIES
     onSnapshot(collection(d, "categories"), snap => {
       const allCats = snap.docs.map(x => ({ id: x.id, ...x.data() })).filter(x => isValidDoc(x) && x.name);
+      const kCatsEl = document.getElementById("kCats"); if (kCatsEl) kCatsEl.textContent = allCats.length;
       const srvCats = allCats.filter(c => c.type === "service");
       const prodCats = allCats.filter(c => c.type !== "service");
 
@@ -1430,6 +1717,7 @@
     // BANNERS
     onSnapshot(collection(d, "banners"), snap => {
       bannersCache = snap.docs.map(x => ({ id: x.id, ...x.data() })).filter(x => isValidDoc(x) && x.title);
+      const kBanEl = document.getElementById("kBan"); if (kBanEl) kBanEl.textContent = bannersCache.length;
       const box = document.getElementById("bannerList");
       if (!bannersCache.length) { box.innerHTML = "<p style='color:var(--muted)'>Koi banner nahi hai.</p>"; return; }
       box.innerHTML = bannersCache.map(b => `
