@@ -573,6 +573,50 @@
   .exit-actions { display: flex; gap: 10px; margin-top: 14px; }
   .exit-actions .btn { flex: 1; }
 
+
+  .visitors-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .visitor-card {
+    background: #ffffff;
+    border: 1px solid var(--line);
+    border-left: 4px solid #0284c7;
+    border-radius: 14px;
+    padding: 13px 14px;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    word-break: break-word;
+  }
+  .vc-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .vc-city {
+    font-size: 14.5px;
+    font-weight: 900;
+    color: #0f172a;
+  }
+  .vc-meta {
+    font-size: 12px;
+    color: #334155;
+    line-height: 1.5;
+  }
+  .vc-sub {
+    font-size: 11.5px;
+    color: var(--muted);
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 9px;
+    padding: 7px 9px;
+  }
+
 </style>
 </head>
 <body>
@@ -613,6 +657,7 @@
     <div class="dot-menu" id="dotMenu">
       <button type="button" class="dot-item active" data-goto="dash">📊 Dashboard</button>
       <button type="button" class="dot-item" data-goto="orders">🧾 Orders &amp; Bills</button>
+      <button type="button" class="dot-item" data-goto="visitors">👁️ Visitors &amp; Location</button>
       <button type="button" class="dot-item" data-goto="inquiries">💬 Enquiries</button>
       <button type="button" class="dot-item" data-goto="products">📦 Products (GST / Add / Edit)</button>
       <button type="button" class="dot-item" data-goto="services">🛠️ Services &amp; Service Products</button>
@@ -633,6 +678,7 @@
   <aside class="sidebar" id="sideNav">
     <button type="button" class="side-btn active" data-goto="dash">📊 Dashboard</button>
     <button type="button" class="side-btn" data-goto="orders">🧾 Orders &amp; Bills</button>
+    <button type="button" class="side-btn" data-goto="visitors">👁️ Visitors</button>
     <button type="button" class="side-btn" data-goto="inquiries">💬 Enquiries</button>
     <button type="button" class="side-btn" data-goto="products">📦 Products</button>
     <button type="button" class="side-btn" data-goto="services">🛠️ Services</button>
@@ -689,6 +735,11 @@
           <b id="kRev">₹0</b>
           <span class="go-hint">View Sales →</span>
         </button>
+        <button type="button" class="kpi-card k-cat" data-goto="visitors">
+          <div class="kpi-top"><small>Total Visitors</small><span class="kpi-ico">👁️</span></div>
+          <b id="kVisitors">0</b>
+          <span class="go-hint">View Visitors →</span>
+        </button>
         <button type="button" class="kpi-card k-ban" data-goto="banners">
           <div class="kpi-top"><small>Banners</small><span class="kpi-ico">🖼️</span></div>
           <b id="kBan">0</b>
@@ -698,6 +749,17 @@
       <div class="panel">
         <h3>Latest Orders</h3>
         <div id="dashOrders">Loading…</div>
+      </div>
+    </section>
+
+    <!-- MOBILE-RESPONSIVE VISITORS & LOCATION LOG -->
+    <section id="sec-visitors" class="tab">
+      <div class="panel">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px">
+          <h2 style="margin:0">👁️ Store Visitors &amp; City / IP Details</h2>
+          <span class="pill" id="visitorBadgeCount">0 Visits</span>
+        </div>
+        <div id="visitorsList">Loading visitors…</div>
       </div>
     </section>
 
@@ -723,7 +785,9 @@
         <form id="prodForm">
           <div class="form-grid">
             <input id="pName" class="field" placeholder="Product Title *" required>
-            <input id="pCat" class="field" list="catSuggestions" placeholder="Category (e.g. Pipes, Fittings) *" required>
+            <select id="pCat" class="field" required>
+              <option value="">Select Product Category *</option>
+            </select>
             <input id="pPrice" class="field" type="number" step="0.01" placeholder="Price (₹) *" required>
             <input id="pOldPrice" class="field" type="number" step="0.01" placeholder="Old / MRP Price (₹)">
             <select id="pGst" class="field">
@@ -752,7 +816,9 @@
         <form id="srvForm">
           <div class="form-grid">
             <input id="sName" class="field" placeholder="Service / Service Product Name *" required>
-            <input id="sCat" class="field" list="srvCatSuggestions" placeholder="Service Category (e.g. Plumbing) *" required>
+            <select id="sCat" class="field" required>
+              <option value="">Select Service Category *</option>
+            </select>
             <input id="sPrice" class="field" type="number" placeholder="Service Price / Charge (₹) *" required>
             <input id="sDesc" class="field" placeholder="Service Details / Scope (optional)">
             <input id="sFile" class="field" type="file" accept="image/*" required>
@@ -997,7 +1063,7 @@
 
     const SECTION_NAMES = {
       dash: "Dashboard", orders: "Orders & Bills", inquiries: "Enquiries",
-      products: "Products", services: "Services", categories: "Categories",
+      products: "Products", services: "Services", categories: "Categories", visitors: "Visitors & Location",
       banners: "Banners", timer: "Sale Timer", notifications: "Notifications",
       settings: "Offer & Theme", rolecred: "Role & Password", backup: "Backup & Delete"
     };
@@ -1682,12 +1748,90 @@
       });
     }, () => {});
 
-    // PRODUCT & SERVICE CATEGORIES
+    // VISITORS ANALYTICS LISTENER
+    onSnapshot(collection(d, "visitors"), snap => {
+      const vList = snap.docs
+        .map(x => ({ id: x.id, ...x.data() }))
+        .filter(x => isValidDoc(x) && (x.visitorId || x.city || x.ip || x.page))
+        .sort((a, b) => {
+          const ta = a.visitedAt?.toMillis ? a.visitedAt.toMillis() : (Date.parse(a.visitedAtClient || 0) || 0);
+          const tb = b.visitedAt?.toMillis ? b.visitedAt.toMillis() : (Date.parse(b.visitedAtClient || 0) || 0);
+          return tb - ta;
+        });
+
+      const kVisEl = document.getElementById("kVisitors");
+      if (kVisEl) kVisEl.textContent = vList.length;
+      const badgeEl = document.getElementById("visitorBadgeCount");
+      if (badgeEl) badgeEl.textContent = `${vList.length} Visits`;
+
+      const vBox = document.getElementById("visitorsList");
+      if (!vBox) return;
+      if (!vList.length) {
+        vBox.innerHTML = "<p style='color:var(--muted)'>Abhi koi visitor data record nahi hua.</p>";
+        return;
+      }
+
+      vBox.innerHTML = `<div class="visitors-grid">${vList.map((v, i) => {
+        const locStr = [v.city, v.region, v.country, v.postal ? `(${v.postal})` : ""].filter(Boolean).join(", ") || "Location Unknown";
+        const timeStr = v.visitedAt?.toDate
+          ? v.visitedAt.toDate().toLocaleString("en-IN")
+          : (v.visitedAtClient ? new Date(v.visitedAtClient).toLocaleString("en-IN") : "Recent");
+        return `
+          <article class="visitor-card">
+            <div class="vc-top">
+              <div class="vc-city"><span class="order-num-badge">#${i + 1}</span>📍 ${locStr}</div>
+              <span class="pill">${v.deviceType || "Device"}</span>
+            </div>
+            <div class="vc-meta">
+              🌐 <b>IP Address:</b> <span style="font-family:monospace">${v.ip || "N/A"}</span> · 🕒 <b>Time:</b> ${timeStr}<br>
+              📄 <b>Page:</b> ${v.page || "index.html"} · 🔗 <b>Source:</b> ${v.referrer || "Direct"}
+            </div>
+            <div class="vc-sub">
+              <b>Visitor ID:</b> <span style="font-family:monospace">${v.visitorId || v.id}</span> · <b>Screen:</b> ${v.screen || "N/A"} · <b>Lang:</b> ${v.language || "N/A"}
+            </div>
+          </article>
+        `;
+      }).join("")}</div>`;
+    }, () => {});
+
+    // PRODUCT & SERVICE CATEGORIES + POPULATE DROPDOWNS
     onSnapshot(collection(d, "categories"), snap => {
       const allCats = snap.docs.map(x => ({ id: x.id, ...x.data() })).filter(x => isValidDoc(x) && x.name);
       const kCatsEl = document.getElementById("kCats"); if (kCatsEl) kCatsEl.textContent = allCats.length;
       const srvCats = allCats.filter(c => c.type === "service");
       const prodCats = allCats.filter(c => c.type !== "service");
+
+      // Populate #pCat select with all product categories
+      const pCatSel = document.getElementById("pCat");
+      if (pCatSel) {
+        const prevP = pCatSel.value;
+        const baseProdNames = ["Pipes", "Fittings", "Valves", "Tools", "Sanitary"];
+        const mergedProd = Array.from(new Map(
+          [...baseProdNames.map(n => [n.toLowerCase(), n]), ...prodCats.map(c => [c.name.trim().toLowerCase(), c.name.trim()])]
+        ).values());
+        pCatSel.innerHTML = `<option value="">Select Product Category *</option>` +
+          mergedProd.map(name => `<option value="${name}">${name}</option>`).join("");
+        if (prevP && mergedProd.some(m => m.toLowerCase() === prevP.toLowerCase())) {
+          const match = mergedProd.find(m => m.toLowerCase() === prevP.toLowerCase());
+          pCatSel.value = match;
+        }
+      }
+
+      // Populate #sCat select with all service categories
+      const sCatSel = document.getElementById("sCat");
+      if (sCatSel) {
+        const prevS = sCatSel.value;
+        const baseSrvNames = ["Plumbing", "Pipe Fitting", "Leak Repair", "Tank & Motor", "Tool Rental"];
+        const mergedSrv = Array.from(new Map(
+          [...srvCats.map(c => [c.name.trim().toLowerCase(), c.name.trim()]), ...baseSrvNames.map(n => [n.toLowerCase(), n])]
+        ).values());
+        sCatSel.innerHTML = `<option value="">Select Service Category *</option>` +
+          mergedSrv.map(name => `<option value="${name}">${name}</option>`).join("");
+        if (prevS && mergedSrv.some(m => m.toLowerCase() === prevS.toLowerCase())) {
+          const matchS = mergedSrv.find(m => m.toLowerCase() === prevS.toLowerCase());
+          sCatSel.value = matchS;
+        }
+      }
 
       const renderCatRows = (list, targetId, emptyMsg) => {
         const box = document.getElementById(targetId);
@@ -2094,7 +2238,7 @@
     backupLog.textContent = "Exporting full backup...";
     try {
       const d = getDb();
-      const cols = ["products", "services", "categories", "banners", "orders", "inquiries"];
+      const cols = ["products", "services", "categories", "banners", "orders", "inquiries", "visitors"];
       const backupPayload = { exportedAt: new Date().toISOString(), collections: {}, store_settings: {} };
       for (const cName of cols) {
         const snap = await getDocs(collection(d, cName));
@@ -2153,7 +2297,7 @@
     backupLog.textContent = "Deleting all store data...";
     try {
       const d = getDb();
-      for (const cName of ["products", "services", "categories", "banners", "orders", "inquiries"]) {
+      for (const cName of ["products", "services", "categories", "banners", "orders", "inquiries", "visitors"]) {
         const snap = await getDocs(collection(d, cName));
         for (const docItem of snap.docs) await deleteDoc(doc(d, cName, docItem.id));
         logBackup(`✓ Cleared ${cName} (${snap.size} docs)`);
