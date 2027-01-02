@@ -1915,25 +1915,17 @@
     cdInt = startCountdown(t.endTime, { d: "tD", h: "tH", m: "tM", s: "tS" });
   }, () => {});
 
-  // Product Categories Slider
+  // Product Categories Slider (Strictly synced with Admin Firestore categories; no hardcoded old categories)
   let activeCat = "All";
-  const defaultCats = [
-    { name: "All", label: "All Items", icon: "🧰", image: "" },
-    { name: "Pipes", label: "Pipes", icon: "🛠️", image: "" },
-    { name: "Fittings", label: "Fittings", icon: "🔩", image: "" },
-    { name: "Valves", label: "Valves", icon: "🚰", image: "" },
-    { name: "Tools", label: "Tools", icon: "🔧", image: "" },
-    { name: "Sanitary", label: "Sanitary", icon: "🚿", image: "" }
-  ];
   let adminProdCats = [];
   function renderCategories() {
     const slider = document.getElementById("categories");
-    const map = new Map(defaultCats.map(c => [c.name.toLowerCase(), { ...c }]));
-    adminProdCats.forEach(c => {
-      if (!c.name) return;
-      map.set(c.name.toLowerCase(), { name: c.name, label: c.name, icon: c.icon || "📦", image: c.image || "" });
-    });
-    const merged = Array.from(map.values());
+    const merged = [
+      { name: "All", label: "All Items", icon: "🧰", image: "" },
+      ...adminProdCats
+        .filter(c => c && c.name)
+        .map(c => ({ name: c.name, label: c.name, icon: c.icon || "📦", image: c.image || "" }))
+    ];
     slider.innerHTML = merged.map(c => {
       const pressed = activeCat.toLowerCase() === c.name.toLowerCase();
       const media = c.image ? `<img src="${c.image}" alt="${c.label}" loading="lazy">` : `<span class="cat-fallback">${c.icon || "📦"}</span>`;
